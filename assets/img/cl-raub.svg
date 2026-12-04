@@ -1,0 +1,48 @@
+<svg id="Groupe_362" data-name="Groupe 362" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="96.183" height="112.344" viewBox="0 0 96.183 112.344">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_227" data-name="Rectangle 227" width="96.183" height="112.344" fill="none"/>
+    </clipPath>
+    <clipPath id="clip-path-4">
+      <rect id="Rectangle_225" data-name="Rectangle 225" width="30.117" height="48.839" fill="none"/>
+    </clipPath>
+    <clipPath id="clip-path-5">
+      <path id="Tracé_360" data-name="Tracé 360" d="M83.872,29.79l30.117,11.584v25.67L83.872,78.629Z" transform="translate(-83.872 -29.79)" fill="none" clip-rule="evenodd"/>
+    </clipPath>
+  </defs>
+  <g id="Groupe_361" data-name="Groupe 361" clip-path="url(#clip-path)">
+    <g id="Groupe_352" data-name="Groupe 352">
+      <g id="Groupe_351" data-name="Groupe 351" clip-path="url(#clip-path)">
+        <path id="Tracé_359" data-name="Tracé 359" d="M88.325,112.344H7.858A7.882,7.882,0,0,1,0,104.486V7.858A7.882,7.882,0,0,1,7.858,0H88.325a7.882,7.882,0,0,1,7.858,7.858v96.627a7.882,7.882,0,0,1-7.858,7.858" fill="#c80010"/>
+      </g>
+    </g>
+    <g id="Groupe_360" data-name="Groupe 360">
+      <g id="Groupe_359" data-name="Groupe 359" clip-path="url(#clip-path)">
+        <g id="Groupe_358" data-name="Groupe 358" transform="translate(48.236 17.132)" opacity="0.55" style="mix-blend-mode: multiply;isolation: isolate">
+          <g id="Groupe_357" data-name="Groupe 357">
+            <g id="Groupe_356" data-name="Groupe 356" clip-path="url(#clip-path-4)">
+              <g id="Groupe_355" data-name="Groupe 355" transform="translate(0)">
+                <g id="Groupe_354" data-name="Groupe 354" clip-path="url(#clip-path-5)">
+                  <image id="Rectangle_224" data-name="Rectangle 224" width="40.258" height="55.21" transform="translate(-5.102 -3.132)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEYAAABgCAYAAACg2wSvAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAFsSURBVHhe7dxBcoJAEEDRhpO50jMnq9wMFyQRcT4zaGmN9v9LitWrKegBimGapqj19f2DJ52Oh2F97BMaHoVp7d0AXwazpx4Qu4Rp7ZmAVZheUfZ0D2AKmNaWgMJA4/qAzQkDCQMJAwlT6HQ8DMJAwkCbMFlnmKjBZE4YSBhIGEgYSBhImFV/z2SEgYSBECbz1BtbMNkTBhIGEgYSBhIGEgYSZtHyFa0wUBEm+9QbBGPCYMJAwkDCQMJAwkDC/Lb+slMYSBjoBsbtwNwNjM0JAwkDCQMJAwkDCVOYekMYThjoCsap95IrBhIGEgYSBhIGEgZKD1OaekMYThjoH8ap9zpXDCQMJAwkDCQMJAwkDJQahrYDkR1mK2GgMdwOFHPFQMJAwkDCQMJAwkBpYbam3sgMU0sYaHTqLeeKgYSBhIGK/wzPcN2p3a6LMK29M+BTYVrrEbALmNZeBVhDid5g9vQI4kfDtFYCbIE5A7heer/A88irAAAAAElFTkSuQmCC"/>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+        <path id="Tracé_361" data-name="Tracé 361" d="M90.538,135.909H88.014a.488.488,0,0,0-.512.462v6.785c0,4.789,4.54,5.315,6.125,5.315h.162c1.584,0,6.125-.526,6.125-5.315v-6.785a.488.488,0,0,0-.51-.462H96.877a.488.488,0,0,0-.51.462v6.785c0,2.284-1.021,2.812-2.578,2.812h-.162c-1.557,0-2.579-.528-2.579-2.812v-6.785a.488.488,0,0,0-.51-.462" transform="translate(-37.179 -57.747)" fill="#fff"/>
+        <path id="Tracé_362" data-name="Tracé 362" d="M85.282,131.289a25.081,25.081,0,0,0-2.579.153v-3.02h7.491a1.513,1.513,0,0,0,0-3.026H32.224a1.477,1.477,0,0,0-1.477,1.477v16.469a.515.515,0,0,0,.538.486h2.686a.49.49,0,0,0,.51-.486v-6.579c.618.025,1.693.1,2.392.1h.376l5.308,8.879H32.224a1.375,1.375,0,1,0,0,2.751H89.985a1.375,1.375,0,1,0,0-2.751H46.565l-5.583-9.486a4.957,4.957,0,0,0,3.627-4.954v-.219a5.15,5.15,0,0,0-.662-2.66H79.156v14.419c0,.329.108.461.726.594a27.734,27.734,0,0,0,5.4.571c4.324,0,6.421-2.086,6.421-5.512V136.8c0-3.425-2.1-5.512-6.421-5.512M40.9,131.3c0,2.137-1.263,2.817-4.03,2.817-.457,0-1.961-.049-2.392-.074V128.58c.484-.048,1.828-.1,2.392-.1,2.686,0,4.03.777,4.03,2.6Zm47.254,7.193c0,1.8-.564,3.141-2.874,3.141a19.009,19.009,0,0,1-2.579-.155v-7.665c.752-.087,1.935-.154,2.579-.154,2.31,0,2.874,1.341,2.874,3.141Z" transform="translate(-13.064 -53.28)" fill="#fff"/>
+        <path id="Tracé_363" data-name="Tracé 363" d="M66.27,135.643c-4.325,0-6.421,2.086-6.421,5.512v1.692c0,3.425,2.1,5.512,6.421,5.512a27.76,27.76,0,0,0,5.4-.571c.618-.132.725-.265.725-.594V136.806c0-.329-.107-.461-.725-.593a27.8,27.8,0,0,0-5.4-.57m2.579,10.19a19,19,0,0,1-2.579.155c-2.311,0-2.874-1.34-2.874-3.141v-1.692c0-1.8.563-3.141,2.874-3.141a19.225,19.225,0,0,1,2.579.154Z" transform="translate(-25.429 -57.634)" fill="#fff"/>
+        <path id="Tracé_364" data-name="Tracé 364" d="M61.622,36.2,31.5,44.746V41.374L61.622,29.79Z" transform="translate(-13.386 -12.658)" fill="#fff"/>
+        <path id="Tracé_365" data-name="Tracé 365" d="M61.622,54.646,31.5,58.156V54.786l30.117-6.555Z" transform="translate(-13.386 -20.493)" fill="#fff"/>
+        <path id="Tracé_366" data-name="Tracé 366" d="M61.622,73.09,31.5,71.567V68.2l30.117-1.521Z" transform="translate(-13.386 -28.33)" fill="#fff"/>
+        <path id="Tracé_367" data-name="Tracé 367" d="M61.622,88.937,31.5,82.385V79.014l30.117,3.509Z" transform="translate(-13.386 -33.572)" fill="#fff"/>
+        <path id="Tracé_368" data-name="Tracé 368" d="M61.622,103.661,31.5,92.077V88.7l30.117,8.542Z" transform="translate(-13.386 -37.69)" fill="#fff"/>
+        <path id="Tracé_369" data-name="Tracé 369" d="M83.872,36.2l30.117,8.542V41.374L83.872,29.79Z" transform="translate(-35.637 -12.658)" fill="#afafae"/>
+        <path id="Tracé_370" data-name="Tracé 370" d="M83.872,54.646l30.117,3.51V54.786L83.872,48.231Z" transform="translate(-35.637 -20.493)" fill="#afafae"/>
+        <path id="Tracé_371" data-name="Tracé 371" d="M83.872,73.09l30.117-1.522V68.2L83.872,66.675Z" transform="translate(-35.637 -28.33)" fill="#afafae"/>
+        <path id="Tracé_372" data-name="Tracé 372" d="M83.872,88.937l30.117-6.552V79.014L83.872,82.522Z" transform="translate(-35.637 -33.572)" fill="#afafae"/>
+        <path id="Tracé_373" data-name="Tracé 373" d="M83.872,103.661,113.99,92.077V88.7L83.872,97.247Z" transform="translate(-35.637 -37.69)" fill="#afafae"/>
+      </g>
+    </g>
+  </g>
+</svg>

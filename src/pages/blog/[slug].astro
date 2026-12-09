@@ -29,7 +29,7 @@ const jsonLd = [
   breadcrumbLd([["Accueil", "/"], ["Blog", "/blog/"], [d.title, path]]),
 ];
 ---
-<BaseLayout title={`${d.title} | Confluence`.length <= 62 ? `${d.title} | Confluence` : d.title} description={d.description} path={path} jsonLd={jsonLd} nav="none" contactId="ar">
+<BaseLayout title={`${d.title} | Confluence`.length <= 62 ? `${d.title} | Confluence` : d.title} description={d.description} path={path} jsonLd={jsonLd} nav="blog" contactId="ar">
 <main id="contenu">
   <PageHero crumbs={[{ name: "Accueil", href: "/" }, { name: "Blog", href: "/blog/" }, { name: d.category }]} lines={[d.title]} lead={d.description}
     chips={[d.category, `${readingTime(post.body)} min de lecture`, `Par ${d.author}`]} />

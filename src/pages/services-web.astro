@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Arrow from "../components/icons/Arrow.astro";
 import { ORGANIZATION, breadcrumbLd } from "../config/site";
-import MethodSection from "../components/MethodSection.astro";
+import ServiceMethod from "../components/ServiceMethod.astro";
 import Faq from "../components/Faq.astro";
 import { faqLd } from "../lib/faq";
 import { WEB_STEPS, WEB_INCLUDED, WEB_FAQ } from "../data/services-web";
@@ -130,11 +130,7 @@ const jsonLd = [
       <div class="svc-end"><p>Nouveau site ou site Webflow à faire évoluer : chaque projet commence par un échange pour comprendre vos besoins.</p><a class="btn" href="#contact" data-magnetic=".2">Démarrer mon projet <span class="arr"><Arrow /></span></a></div>
     </div>
   </section>
-  <MethodSection id="methode-web" pill="Notre méthode" title='Votre site, <span class="red">étape par étape.</span>' lead="Un site qui rapporte des clients se prépare avant de se construire. Voici comment nous menons chaque projet, de Pornic à Nantes, du premier échange au suivi après la mise en ligne." steps={WEB_STEPS}>
-    <h3>Ce qui est inclus dans chaque site</h3>
-    <ul>{WEB_INCLUDED.map((x) => <li>{x}</li>)}</ul>
-    <p>Une question avant de vous lancer ? <a href="#contact">Parlons de votre projet</a> ou découvrez <a href="/realisations/">nos réalisations</a>.</p>
-  </MethodSection>
+  <ServiceMethod id="methode-web" title='Votre site, <span class="red">étape par étape.</span>' steps={WEB_STEPS} included={WEB_INCLUDED} includedTitle="Dans chaque site" />
   <Faq items={WEB_FAQ} title='Vos questions sur <span class="red">votre futur site</span>' id="faq-web" />
 </main>
 </BaseLayout>

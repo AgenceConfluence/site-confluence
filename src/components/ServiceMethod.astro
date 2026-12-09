@@ -1,0 +1,19 @@
+---
+/** Méthode d'un service : étapes en cartes courtes + liste « inclus » optionnelle. */
+interface Props { id: string; title: string; steps: { title: string; text: string }[]; included?: string[]; includedTitle?: string }
+const { id, title, steps, included = [], includedTitle = "Toujours inclus" } = Astro.props;
+---
+<section class="svc-method" aria-labelledby={id}>
+  <div class="wrap">
+    <div class="sm-head"><span class="pill">Notre méthode</span><h2 id={id} data-lines set:html={title} /></div>
+    <ol class="sm-steps" data-stagger>
+      {steps.map((s, i) => <li><span class="sm-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}
+    </ol>
+    {included.length > 0 && (
+      <div class="sm-inc" data-reveal>
+        <p class="sm-inc-t">{includedTitle}</p>
+        <ul>{included.map((x) => <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{x}</li>)}</ul>
+      </div>
+    )}
+  </div>
+</section>

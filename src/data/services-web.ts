@@ -1,36 +1,20 @@
 /** Contenus de la page « Sites web » (méthode, livrables, FAQ). Modifiable sans toucher au code de la page. */
 
 export const WEB_STEPS = [
-  {
-    title: "Échange et cadrage",
-    text: "Un premier rendez-vous, gratuit, à Pornic ou en visio, pour comprendre votre activité, vos clients et ce que le site doit vous apporter : plus de demandes de devis, de réservations, de candidatures ou simplement une image à la hauteur de votre travail. Nous en sortons avec une arborescence, une liste de pages et un devis clair.",
-  },
-  {
-    title: "Contenus et maquette",
-    text: "Nous rédigeons ou reprenons vos textes en pensant à la fois à vos visiteurs, à Google et aux assistants IA. Puis nous concevons la maquette : couleurs, typographies, mise en page sur ordinateur et sur mobile. Vous validez avant toute mise en ligne.",
-  },
-  {
-    title: "Création avec l’IA, contrôle par l’équipe",
-    text: "L’intelligence artificielle nous fait gagner du temps sur la production du code. Chaque page est ensuite relue, testée et vérifiée par nos soins : vitesse, affichage sur tous les écrans, accessibilité, liens et formulaires.",
-  },
-  {
-    title: "Mise en ligne et référencement",
-    text: "Nom de domaine, hébergement, redirections depuis votre ancien site, déclaration à Google Search Console, fiche Google Business Profile reliée au site : votre site part en ligne prêt à être trouvé.",
-  },
-  {
-    title: "Suivi et évolutions",
-    text: "Statistiques de visite sans cookie, mises à jour, nouvelles pages, articles de blog : nous restons à vos côtés après la livraison, ponctuellement ou dans le cadre d’un contrat de maintenance.",
-  },
+  { title: "Échange et cadrage", text: "Un premier rendez-vous offert, chez vous ou en visio, pour fixer objectifs, pages et devis." },
+  { title: "Contenus et maquette", text: "Textes pensés pour vos clients, Google et les IA, puis une maquette à valider." },
+  { title: "Création avec l’IA", text: "L’IA accélère la production ; chaque page est relue et testée par notre équipe." },
+  { title: "Mise en ligne", text: "Domaine, redirections, Search Console et fiche Google : votre site part prêt à être trouvé." },
+  { title: "Suivi", text: "Statistiques, mises à jour et nouvelles pages, ponctuellement ou en maintenance." },
 ];
 
 export const WEB_INCLUDED = [
-  "Un site rapide, conçu d’abord pour le mobile",
-  "Des textes structurés pour Google et pour les assistants IA (ChatGPT, Perplexity, Gemini)",
-  "Les données structurées de votre entreprise : adresse, horaires, zone d’intervention, avis",
-  "Un formulaire de contact relié à votre boîte e-mail, protégé contre le spam",
-  "Une mesure d’audience respectueuse de la vie privée, sans bandeau cookies",
-  "Les mentions légales et la politique de confidentialité",
-  "Un espace pour modifier vous-même vos actualités, photos ou horaires, si vous le souhaitez",
+  "Rapide et pensé mobile",
+  "Optimisé Google et IA",
+  "Formulaire anti-spam",
+  "Statistiques sans cookie",
+  "Mentions légales et RGPD",
+  "Espace d’édition en option",
 ];
 
 export const WEB_FAQ = [

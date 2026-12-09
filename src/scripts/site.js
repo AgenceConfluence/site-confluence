@@ -135,7 +135,7 @@
     const lock = () => { root.classList.add("intro-lock"); scrollTo0(); lenis && lenis.stop(); addEventListener("keydown", stopKeys); };
     const unlock = () => { root.classList.remove("intro-lock"); scrollTo0(); lenis && lenis.start(); removeEventListener("keydown", stopKeys); };
     function scrollTo0() { window.scrollTo(0, 0); lenis && lenis.scrollTo(0, { immediate: true, force: true }); }
-    lock(); setTimeout(unlock, 2500);
+    lock(); setTimeout(unlock, 3500);
     const a = intro.querySelector(".a"), b = intro.querySelector(".b"), word = intro.querySelector(".iword"), count = intro.querySelector(".count"), im = intro.querySelector(".im");
     const n = { v: 0 };
     const tl = G.timeline({ defaults: { ease: "expo.out" } });
@@ -159,8 +159,8 @@
       .to(intro, { clipPath: "circle(0% at 50% 50%)", duration: 1.1, ease: "expo.inOut" }, "+=.05")
       .call(() => { intro.remove(); unlock(); });
     G.set(intro, { clipPath: "circle(150% at 50% 50%)" });
-    // intro courte (~1,5 s) et interrompue au premier geste du visiteur
-    tl.timeScale(3.2);
+    // intro courte (~2,4 s) et interrompue au premier geste du visiteur
+    tl.timeScale(2);
     const skipEvents = ["pointerdown", "wheel", "touchstart", "keydown"];
     const skip = () => { skipEvents.forEach((ev) => removeEventListener(ev, skip)); if (tl.progress() < 1) tl.progress(1, false); };
     skipEvents.forEach((ev) => addEventListener(ev, skip, { once: true, passive: true }));

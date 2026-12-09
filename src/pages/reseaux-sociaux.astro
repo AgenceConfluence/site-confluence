@@ -3,10 +3,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Arrow from "../components/icons/Arrow.astro";
 import Monogram from "../components/icons/Monogram.astro";
 import { ORGANIZATION, breadcrumbLd } from "../config/site";
-import MethodSection from "../components/MethodSection.astro";
+import ServiceMethod from "../components/ServiceMethod.astro";
 import Faq from "../components/Faq.astro";
 import { faqLd } from "../lib/faq";
-import { RS_STEPS, RS_FORMULAS, RS_FAQ } from "../data/reseaux-sociaux";
+import { RS_STEPS, RS_FAQ } from "../data/reseaux-sociaux";
 
 const jsonLd = [
   ORGANIZATION,
@@ -146,11 +146,7 @@ const jsonLd = [
       <div class="svc-end"><p>Vous ne savez pas par où commencer ? On fait le point ensemble, puis on vous conseille la formule adaptée.</p><a class="btn" href="#contact" data-magnetic=".2">Faire le point sur mes réseaux <span class="arr"><Arrow /></span></a></div>
     </div>
   </section>
-  <MethodSection id="methode-rs" pill="Notre méthode" title='Des réseaux qui travaillent <span class="red">pour vous.</span>' lead="Que vous soyez commerçant à Pornic, entreprise du bâtiment en Loire-Atlantique ou acteur du tourisme sur la Côte de Jade, nous suivons la même méthode, adaptée à vos moyens." steps={RS_STEPS}>
-    <h3>Quelle formule pour vous ?</h3>
-    <div class="cards">{RS_FORMULAS.map((f) => <div><h3>{f.title}</h3><p>{f.text}</p></div>)}</div>
-    <p>Pas sûr de la formule ? <a href="#contact">Faisons le point ensemble</a>, ou voyez ce que nous avons fait pour <a href="/realisations/">nos clients</a>.</p>
-  </MethodSection>
+  <ServiceMethod id="methode-rs" title='Des réseaux qui travaillent <span class="red">pour vous.</span>' steps={RS_STEPS} />
   <Faq items={RS_FAQ} title='Vos questions sur <span class="red">les réseaux sociaux</span>' id="faq-rs" />
 </main>
 </BaseLayout>

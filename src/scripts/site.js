@@ -127,7 +127,7 @@
   const seen = store.get("cfl-intro") === "1";
   store.set("cfl-intro", "1");
   if (leaving) { intro && intro.remove(); root.classList.remove("intro-lock"); playPageIn(); }
-  else if (intro && G && !reduce && !seen) {
+  else if (intro && G && !reduce && !seen && !matchMedia("(max-width: 899px)").matches) {  // intro réservée aux écrans larges : sur mobile, la page s'affiche tout de suite
     root.classList.remove("pt-in");
     // pas de défilement pendant l'intro : on démarre toujours en haut de la page
     try { history.scrollRestoration = "manual"; } catch (e) {}

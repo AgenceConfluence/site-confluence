@@ -135,7 +135,7 @@
     const lock = () => { root.classList.add("intro-lock"); scrollTo0(); lenis && lenis.stop(); addEventListener("keydown", stopKeys); };
     const unlock = () => { root.classList.remove("intro-lock"); scrollTo0(); lenis && lenis.start(); removeEventListener("keydown", stopKeys); };
     function scrollTo0() { window.scrollTo(0, 0); lenis && lenis.scrollTo(0, { immediate: true, force: true }); }
-    lock(); setTimeout(unlock, 7000);
+    lock(); setTimeout(unlock, 2500);
     const a = intro.querySelector(".a"), b = intro.querySelector(".b"), word = intro.querySelector(".iword"), count = intro.querySelector(".count"), im = intro.querySelector(".im");
     const n = { v: 0 };
     const tl = G.timeline({ defaults: { ease: "expo.out" } });
@@ -159,6 +159,11 @@
       .to(intro, { clipPath: "circle(0% at 50% 50%)", duration: 1.1, ease: "expo.inOut" }, "+=.05")
       .call(() => { intro.remove(); unlock(); });
     G.set(intro, { clipPath: "circle(150% at 50% 50%)" });
+    // intro courte (~1,5 s) et interrompue au premier geste du visiteur
+    tl.timeScale(3.2);
+    const skipEvents = ["pointerdown", "wheel", "touchstart", "keydown"];
+    const skip = () => { skipEvents.forEach((ev) => removeEventListener(ev, skip)); if (tl.progress() < 1) tl.progress(1, false); };
+    skipEvents.forEach((ev) => addEventListener(ev, skip, { once: true, passive: true }));
   } else {
     intro && intro.remove(); root.classList.remove("pt-in"); root.classList.remove("intro-lock"); fire();
   }
@@ -277,10 +282,22 @@
       el.addEventListener("blur", () => { if (el.value.trim() !== "" || el.dataset.touched) check(el); el.dataset.touched = "1"; });
       el.addEventListener("input", () => { if (el.closest(".field").classList.contains("bad")) check(el); });
     });
-    f.addEventListener("submit", (e) => {
+    const t = f.querySelector("[name=t]"); if (t) t.value = String(Date.now());
+    const err = f.querySelector(".form-err"), btn = f.querySelector("[type=submit]");
+    f.addEventListener("submit", async (e) => {
       e.preventDefault();
       const bad = fields.filter((el) => !check(el));
       if (bad.length) { bad[0].focus(); return; }
+      if (err) err.hidden = true;
+      btn.disabled = true; btn.setAttribute("aria-busy", "true");
+      let sent = false;
+      try {
+        const r = await fetch(f.getAttribute("action"), { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } });
+        sent = r.ok && (await r.json()).ok === true;
+      } catch (e2) { sent = false; }
+      btn.disabled = false; btn.removeAttribute("aria-busy");
+      if (!sent) { if (err) { err.hidden = false; err.focus && err.setAttribute("tabindex", "-1"); err.focus(); } return; }
+      try { window.umami && window.umami.track("formulaire-envoye"); } catch (e3) {}
       const nm = (f.querySelector("[name=nom]").value.trim().split(/\s+/)[0] || "");
       const ok = f.querySelector(".ok"); ok.querySelector(".ok-name").textContent = nm ? " " + nm : "";
       f.classList.add("sent"); ok.hidden = false; ok.focus({ preventScroll: true });

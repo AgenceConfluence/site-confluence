@@ -6,7 +6,8 @@
  */
 import Arrow from "./icons/Arrow.astro";
 import Socials from "./Socials.astro";
-import { MAIL, PHONES } from "../config/site";
+import { MAIL, PHONES, telHref, OFFICE_LINE } from "../config/site";
+import GoogleRating from "./GoogleRating.astro";
 
 interface Props { id: string; preselect?: "rs" | "site" }
 const { id, preselect } = Astro.props;
@@ -30,7 +31,10 @@ const needs = [["rs", "Réseaux sociaux"], ["site", "Nouveau site"], ["webflow",
       </ol>
     </div>
     <div class="contact-main">
-      <form class="form" novalidate aria-labelledby={`ft-${id}`} data-reveal>
+      <form class="form" action="/api/contact" method="post" novalidate aria-labelledby={`ft-${id}`} data-reveal>
+        <div class="hp" aria-hidden="true"><label>Ne pas remplir <input name="site_web" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="t" value="">
+        <input type="hidden" name="page" value={Astro.url.pathname}>
         <div class="form-head"><h3 id={`ft-${id}`}>Parlez-nous de votre projet</h3><span class="form-time">2 min · sans engagement</span></div>
         <fieldset class="need">
           <legend>Votre besoin <span class="opt">(facultatif)</span></legend>
@@ -44,15 +48,17 @@ const needs = [["rs", "Réseaux sociaux"], ["site", "Nouveau site"], ["webflow",
         <div class="field"><label for={`msg-${id}`}>Votre projet en quelques lignes</label><textarea id={`msg-${id}`} name="message" required placeholder="Votre activité, ce que vous aimeriez changer, vos délais éventuels…" aria-describedby={`e-msg-${id}`}></textarea><small class="err" id={`e-msg-${id}`}>Quelques mots suffisent pour que l’on prépare notre échange.</small></div>
         <div class="send"><button class="btn red" type="submit" data-magnetic=".2">Envoyer ma demande <span class="arr"><Arrow /></span></button><span class="send-note">Réponse sous 24 h ouvrées · sans engagement</span></div>
         <p class="form-legal">Tous les champs sont obligatoires, sauf mention contraire. Vos données servent uniquement à vous répondre : elles ne sont ni cédées, ni utilisées à d’autres fins. Voir notre <a href="/politique-de-confidentialite/">politique de confidentialité</a>.</p>
+        <p class="form-err" hidden role="alert">L’envoi n’a pas abouti. Écrivez-nous directement à <a href={`mailto:${MAIL}`}>{MAIL}</a> ou appelez le <a href={telHref(PHONES[0])}>{PHONES[0]}</a>.</p>
         <div class="ok" hidden role="status" tabindex="-1">
           <strong>Merci<span class="ok-name"></span> ! Votre demande est bien partie.</strong>
           <p>Emilie ou Simon vous répond sous 24 h ouvrées. En attendant, jetez un œil à <a href="/realisations/">nos réalisations</a>.</p>
         </div>
       </form>
       <address class="coords" data-stagger>
-        <div class="row"><span class="val" id={`mail-${id}`}>{MAIL}</span><button class="copy" type="button" data-copy={`mail-${id}`}>Copier</button></div>
-        {PHONES.map((phone, i) => <div class="row"><span class="val" id={`t${i + 1}-${id}`}>{phone}</span><button class="copy" type="button" data-copy={`t${i + 1}-${id}`}>Copier</button></div>)}
-        <p class="addr">Basés à Pornic, sur la Côte de Jade.</p>
+        <div class="row"><a class="val" id={`mail-${id}`} href={`mailto:${MAIL}`} data-umami-event="clic-email">{MAIL}</a><button class="copy" type="button" data-copy={`mail-${id}`}>Copier</button></div>
+        {PHONES.map((phone, i) => <div class="row"><a class="val" id={`t${i + 1}-${id}`} href={telHref(phone)} data-umami-event="clic-telephone">{phone}</a><button class="copy" type="button" data-copy={`t${i + 1}-${id}`}>Copier</button></div>)}
+        <p class="addr">{OFFICE_LINE}<br>Sur la Côte de Jade, au service de toute la Loire-Atlantique.</p>
+        <GoogleRating />
         <Socials />
       </address>
     </div>

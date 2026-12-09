@@ -1406,3 +1406,17 @@ html.rm .ab-plus svg{animation:none}
 .bk-sign{justify-self:end;font:600 1.05rem/1 var(--f-display);color:var(--red);rotate:-3deg}
 @media (max-width:760px){.ab-book{grid-template-columns:1fr;rotate:0deg}.ab-book::before{display:none}.bk-r{padding-top:0}}
 .rv.r1,.rv.r2{stroke-width:9}.rv.r3{stroke-width:13}
+
+/* ---------- Liens de contact cliquables + note Google ---------- */
+.coords a.val{color:inherit;text-decoration:none}
+.coords a.val:hover,.coords a.val:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.mobile-menu .mm-foot a{color:inherit;text-decoration:none}
+.g-rating{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none;font-size:.95rem}
+.g-rating:hover b,.g-rating:focus-visible b{text-decoration:underline}
+.g-stars{color:#F5A623;letter-spacing:2px;font-size:1.05rem}
+.coords .g-rating{margin-top:4px}
+.hero-rating{margin-top:18px}
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-err{margin-top:14px;padding:12px 14px;border-radius:12px;background:#fdecea;color:#8a1c12;font-size:.95rem}
+.form-err a{color:inherit;font-weight:600}
+.form [aria-busy=true]{opacity:.6;cursor:progress}

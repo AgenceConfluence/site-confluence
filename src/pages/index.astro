@@ -6,7 +6,8 @@ import Instagram from "../components/icons/Instagram.astro";
 import Linkedin from "../components/icons/Linkedin.astro";
 import Monogram from "../components/icons/Monogram.astro";
 import Intro from "../components/Intro.astro";
-import { ORGANIZATION, PERSONS } from "../config/site";
+import { ORGANIZATION, PERSONS, SOCIALS } from "../config/site";
+import GoogleRating from "../components/GoogleRating.astro";
 
 const jsonLd = [
   ORGANIZATION,
@@ -107,22 +108,23 @@ const jsonLd = [
     <span class="shape s-blue" aria-hidden="true"></span>
     <span class="shape s-red" aria-hidden="true"></span>
     <div class="hero-film" id="showreel">
-      <video poster="/assets/media/showreel-poster.jpg" data-poster-v="assets/media/showreel-v-poster.jpg" muted loop playsinline autoplay preload="auto" aria-label="Showreel de l'Agence Confluence : stratégie, réseaux sociaux, sites web"><source src="/assets/media/showreel-v.mp4" type="video/mp4" media="(max-aspect-ratio: 1/1)"><source src="/assets/media/showreel-v.webm" type="video/webm" media="(max-aspect-ratio: 1/1)"><source src="/assets/media/showreel.mp4" type="video/mp4"><source src="/assets/media/showreel.webm" type="video/webm"></video>
+      <video poster="/assets/media/showreel-poster.jpg" data-poster-v="assets/media/showreel-v-poster.jpg" muted loop playsinline preload="none" aria-label="Showreel de l'Agence Confluence : stratégie, réseaux sociaux, sites web"><source src="/assets/media/showreel-v.mp4" type="video/mp4" media="(max-aspect-ratio: 1/1)"><source src="/assets/media/showreel-v.webm" type="video/webm" media="(max-aspect-ratio: 1/1)"><source src="/assets/media/showreel.mp4" type="video/mp4"><source src="/assets/media/showreel.webm" type="video/webm"></video>
       <a class="film-tag" href="#showreel" data-showreel data-cursor="Play"><i>▶</i>Showreel 2026</a>
     </div>
     <ul class="hero-socials" aria-label="Suivez-nous">
-      <li><a href="https://www.instagram.com/agence.confluence/" rel="noopener" aria-label="Instagram"><Instagram /></a></li>
-      <li><a href="https://www.linkedin.com/company/agence-confluence-communication-digitale-web/" rel="noopener" aria-label="LinkedIn"><Linkedin /></a></li>
+      <li><a href={SOCIALS.instagram} rel="noopener" aria-label="Instagram"><Instagram /></a></li>
+      <li><a href={SOCIALS.linkedin} rel="noopener" aria-label="LinkedIn"><Linkedin /></a></li>
     </ul>
     <div class="hero-inner">
       <div>
-        <p class="kicker">Agence de communication digitale · Pornic</p>
+        <p class="kicker">Agence de communication digitale · Pornic, Côte de Jade</p>
         <h1 id="h1" data-split>
           <span class="ln"><span>Des réseaux qui</span></span>
           <span class="ln"><span class="accent">engagent.</span></span>
           <span class="ln"><span>Des sites qui</span></span>
           <span class="ln"><span class="accent">convertissent.</span></span>
         </h1>
+        <GoogleRating class="hero-rating" />
       </div>
     </div>
     <div class="hero-foot"><a class="scroll-cue" href="#presence" data-magnetic=".25"><span class="m" aria-hidden="true"></span>C'est parti</a></div>

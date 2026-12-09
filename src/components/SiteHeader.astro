@@ -1,7 +1,7 @@
 ---
 /** En-tête + menu mobile. `active` met en évidence la rubrique courante. */
 import Monogram from "./icons/Monogram.astro";
-import { MAIL, PHONES } from "../config/site";
+import { MAIL, PHONES, telHref } from "../config/site";
 
 export type NavKey = "home" | "rs" | "web" | "realis" | "about" | "none";
 interface Props { active: NavKey }
@@ -34,5 +34,5 @@ const cur = (k: NavKey) => (k === active ? "page" : undefined);
   <a href="/#processus">Processus</a>
   <a href="/a-propos/">À propos</a>
   <a href="#contact">Discutons</a>
-  <p class="mm-foot">{MAIL}<br>{PHONES.join(" · ")}</p>
+  <p class="mm-foot"><a href={`mailto:${MAIL}`}>{MAIL}</a><br>{PHONES.map((p, i) => <>{i > 0 && " · "}<a href={telHref(p)} data-umami-event="clic-telephone">{p}</a></>)}</p>
 </nav>

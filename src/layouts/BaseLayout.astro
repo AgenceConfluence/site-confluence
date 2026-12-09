@@ -7,7 +7,7 @@
 import SiteHeader, { type NavKey } from "../components/SiteHeader.astro";
 import ContactSection from "../components/ContactSection.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import { SITE_URL } from "../config/site";
+import { SITE_URL, UMAMI_WEBSITE_ID } from "../config/site";
 import versions from "../generated/asset-versions.json";
 
 interface Props {
@@ -57,7 +57,7 @@ const fontFaces = [
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 <!-- Évite le flash de l'intro / des transitions selon les préférences du visiteur -->
-<script is:inline>(function(){var h=document.documentElement;try{if(sessionStorage.getItem("cfl-pt")==="1")h.classList.add("pt-in");if(sessionStorage.getItem("cfl-intro")==="1"||sessionStorage.getItem("cfl-pt")==="1"||(sessionStorage.getItem("cfl-anim-session")||localStorage.getItem("cfl-anim"))==="off"||(matchMedia("(prefers-reduced-motion: reduce)").matches&&localStorage.getItem("cfl-anim")!=="on"))h.classList.add("no-intro");else{h.classList.add("intro-lock");setTimeout(function(){h.classList.remove("intro-lock")},7500)}}catch(e){}})();</script>
+<script is:inline>(function(){var h=document.documentElement;try{if(sessionStorage.getItem("cfl-pt")==="1")h.classList.add("pt-in");if(sessionStorage.getItem("cfl-intro")==="1"||sessionStorage.getItem("cfl-pt")==="1"||(sessionStorage.getItem("cfl-anim-session")||localStorage.getItem("cfl-anim"))==="off"||(matchMedia("(prefers-reduced-motion: reduce)").matches&&localStorage.getItem("cfl-anim")!=="on"))h.classList.add("no-intro");else{h.classList.add("intro-lock");setTimeout(function(){h.classList.remove("intro-lock")},3000)}}catch(e){}})();</script>
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <slot name="head" />
@@ -76,5 +76,6 @@ const fontFaces = [
 <script is:inline src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script is:inline src="/assets/vendor/lenis.min.js" defer></script>
 <script is:inline src={`/assets/js/site.js?v=${versions.js}`} defer></script>
+{UMAMI_WEBSITE_ID && <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={UMAMI_WEBSITE_ID} data-domains="www.agence-confluence.com"></script>}
 </body>
 </html>

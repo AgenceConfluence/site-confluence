@@ -44,8 +44,8 @@ export const UMAMI_WEBSITE_ID: string = import.meta.env.PUBLIC_UMAMI_ID || "";
 
 /** Communes de la Côte de Jade et villes du 44 servies (données structurées et page locale). */
 export const AREAS = {
-  coteDeJade: ["Pornic", "Sainte-Marie-sur-Mer", "La Bernerie-en-Retz", "Les Moutiers-en-Retz", "Préfailles", "La Plaine-sur-Mer", "Saint-Michel-Chef-Chef", "Chauvé", "Arthon-en-Retz"],
-  loireAtlantique: ["Nantes", "Saint-Nazaire", "Saint-Brevin-les-Pins", "La Baule", "Machecoul", "Clisson"],
+  coteDeJade: ["Pornic", "Sainte-Marie-sur-Mer", "La Bernerie-en-Retz", "Les Moutiers-en-Retz", "Préfailles", "La Plaine-sur-Mer", "Saint-Michel-Chef-Chef", "Chaumes-en-Retz", "Chauvé"],
+  loireAtlantique: ["Nantes", "Saint-Nazaire", "Saint-Brevin-les-Pins", "La Baule-Escoublac", "Machecoul-Saint-Même", "Clisson"],
 };
 
 /** Organisation (schema.org) : réutilisée dans le JSON-LD de chaque page. */

@@ -1,0 +1,37 @@
+---
+/**
+ * Visuel d'une réalisation (carte de la liste et haut de page client).
+ * - "photo" : composition de vrais visuels (téléphone, imprimés, logo).
+ * - "site"  : ordinateur + mobile dessinés en CSS, aux couleurs du client.
+ */
+import RlImage from "./RlImage.astro";
+import ClientLogo from "./ClientLogo.astro";
+import { media, clientLogo, type Realisation } from "../../lib/realisations";
+
+interface Props { r: Realisation; eager?: boolean }
+const { r, eager = false } = Astro.props;
+const d = r.data;
+const style = `--c:${d.c};--t:${d.t}`;
+const comp = d.media ? (media.comp as Record<string, { phone?: [string, number[]]; prints: [string, number[]][] }>)[d.media] : undefined;
+const isMail = d.media === "vc";
+const prints = comp ? (isMail ? comp.prints.slice(0, 1) : comp.prints) : [];
+---
+{d.mock === "photo" && comp ? (
+  <div class={`mk-stage mk-is-photo mx-${d.media}`} style={style} aria-hidden="true"><span class="mk-arc"></span>
+    {prints.map(([name, [w, h]], i) => <figure class={`mx-pr mx-p${i + 1} ${w > h ? "land" : "port"}`}><RlImage name={name} eager={eager} /></figure>)}
+    <div class="mx-ph"><div class="mx-scr">
+      {isMail
+        ? <div class="mx-mail"><span class="mx-ml-h"><img src={`/assets/img/${d.logo}`} alt=""></span><RlImage name={comp.prints[1][0]} eager={eager} /><i></i><i></i><i class="s"></i><span class="mx-ml-b">Je découvre</span></div>
+        : <RlImage name={comp.phone![0]} eager={eager} />}
+    </div></div>
+    <span class="mx-logo"><img src={`/assets/img/rl/${clientLogo(r)}`} alt=""></span>
+  </div>
+) : (
+  <div class="mk-stage mk-is-site" style={style} aria-hidden="true"><span class="mk-arc"></span>
+    <div class="mk-lap"><div class="lp-lid"><div class="lp-bar"><i></i><i></i><i></i></div><div class="lp-site">
+      <div class="ls-nav"><ClientLogo logo={d.logo} class="ls-logo" /><i></i><i></i><i></i><span></span></div>
+      <div class="ls-hero"><div><i class="h1"></i><i class="h1 s"></i><i></i><i></i><span class="ls-btn"></span></div><span class="ls-pic"></span></div>
+      <div class="ls-cards"><span></span><span></span><span></span></div></div></div><div class="lp-base"></div></div>
+    <div class="mk-mphone"><div class="ls-nav"><ClientLogo logo={d.logo} class="ls-logo" /><span></span></div><i class="h1"></i><i class="h1 s"></i><i></i><span class="ls-pic"></span></div>
+  </div>
+)}

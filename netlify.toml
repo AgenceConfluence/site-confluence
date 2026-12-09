@@ -1,0 +1,8 @@
+# Netlify : construit le site à chaque envoi sur GitHub et publie le dossier dist/.
+# Les en-têtes de sécurité et de cache sont dans public/_headers.
+[build]
+  command = "npm run check"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

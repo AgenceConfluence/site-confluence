@@ -1,0 +1,129 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Arrow from "../components/icons/Arrow.astro";
+import { ORGANIZATION, breadcrumbLd } from "../config/site";
+
+const jsonLd = [
+  ORGANIZATION,
+  {
+    "@type": "Service",
+    "@id": "https://www.agence-confluence.com/services-web/#service",
+    "name": "Création de sites web sur mesure avec l’IA et maintenance Webflow",
+    "serviceType": "Création de site internet",
+    "provider": {
+      "@id": "https://www.agence-confluence.com/#agence"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Pornic"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Loire-Atlantique"
+      }
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Création de sites web sur mesure avec l’IA et maintenance Webflow",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Sur mesure, conçu avec l’IA",
+            "description": "Nous créons des sites sur mesure en nous appuyant sur l’intelligence artificielle : rapides, vivants et sans les limites d’un modèle tout fait. La stratégie, le design et le contrôle qualité restent entre nos mains, pour un site professionnel livré dans des délais plus courts."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Design clair, expérience fluide",
+            "description": "Un bon site, c’est avant tout une navigation intuitive et agréable. Nous créons des interfaces épurées, pensées pour mettre en valeur votre contenu et guider vos visiteurs naturellement jusqu’à l’action souhaitée."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Référencement Google et IA (SEO & GEO)",
+            "description": "Dès la conception, chaque page est optimisée pour Google et pour les assistants IA comme ChatGPT, Perplexity ou Gemini : structure, vitesse, données structurées et contenus clairs, pour être trouvé et cité, sans compromis sur le design."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Experts Webflow",
+            "description": "Maintenance, évolutions, nouvelles pages ou nouvelles fonctionnalités : nous reprenons et faisons évoluer les sites Webflow existants. Et si Webflow est l’outil le plus adapté à votre projet, nous créons aussi votre nouveau site dessus."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Animations et fonctionnalités sur mesure",
+            "description": "Animations subtiles, effets interactifs et outils utiles au quotidien : nous intégrons ce qui donne du relief à votre site et le rend vraiment utile, pour vous comme pour vos visiteurs."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Maintenance et suivi",
+            "description": "Une fois votre site en ligne, nous restons à vos côtés : mises à jour, évolutions, optimisations et suivi des performances, ponctuellement ou dans le cadre d’un contrat de maintenance, pour un site toujours rapide, sûr et actuel."
+          }
+        }
+      ]
+    }
+  },
+  {
+    "@type": "WebPage",
+    "@id": "https://www.agence-confluence.com/services-web/",
+    "url": "https://www.agence-confluence.com/services-web/",
+    "name": "Création de sites web sur mesure avec l’IA et maintenance Webflow",
+    "inLanguage": "fr-FR",
+    "isPartOf": {
+      "@id": "https://www.agence-confluence.com/#site"
+    },
+    "about": {
+      "@id": "https://www.agence-confluence.com/services-web/#service"
+    }
+  },
+  breadcrumbLd([["Accueil", "/"], ["Sites web", "/services-web/"]]),
+];
+---
+<BaseLayout
+  title={"Création de site web à Pornic : IA & Webflow | Confluence"}
+  description={"Sites sur mesure conçus avec l’IA à Pornic : rapides, vivants, optimisés pour Google et les assistants IA. Maintenance et évolutions de sites Webflow."}
+  path="/services-web/"
+  jsonLd={jsonLd}
+  nav="web"
+  contactId="web"
+  contactPreselect="site"
+>
+<main id="contenu">
+  <section class="page-hero alt has-vis" aria-labelledby="h1">
+    <span class="s-blue" aria-hidden="true"></span><span class="s-red" aria-hidden="true"></span>
+    <div class="wrap">
+      <nav aria-label="Fil d'Ariane"><ol class="crumbs"><li><a href="/">Accueil</a></li><li><span aria-current="page">Services</span></li><li><span aria-current="page">Sites web</span></li></ol></nav>
+      <h1 id="h1" data-split><span class="ln"><span>Des sites web qui</span></span><span class="ln"><span><span class="accent">convertissent,</span></span></span><span class="ln"><span>conçus avec l’IA.</span></span></h1>
+      <p class="lead">Nous concevons des sites web adaptés à votre activité et à vos besoins. Conçus avec l’intelligence artificielle et pilotés par notre équipe, nos sites sont rapides, agréables à parcourir et pensés pour être trouvés. Déjà sur Webflow ? Nous assurons aussi la maintenance et les évolutions de votre site.</p>
+      <ul class="chips" aria-label="En bref"><li>Sur mesure</li><li>IA</li><li>Webflow</li><li>SEO & GEO</li></ul>
+      <div class="ph-cta"><a class="btn red" href="#contact" data-magnetic=".2">Parler de mon site <span class="arr"><Arrow /></span></a><span class="send-note">Premier échange gratuit · réponse sous 24 h ouvrées</span></div>
+    </div>
+    <div class="hero-vis"><figure class="lapfilm" aria-hidden="true"><span class="glow"></span><video class="lf-vid" poster="/assets/media/laptop-green-poster.jpg" muted loop playsinline preload="none"><source src="/assets/media/laptop-green.mp4" type="video/mp4"><source src="/assets/media/laptop-green.webm" type="video/webm"></video><figcaption class="lf-tag"><i></i>Site sur mesure · en ligne</figcaption></figure></div>
+  </section>
+  <section class="svc" aria-labelledby="svc-title">
+    <div class="wrap">
+      <div class="svc-intro"><h2 id="svc-title" data-lines>Ce que nous <span class="red">construisons</span> pour vous</h2></div>
+      <div class="svc-grid">
+        <div class="svc-media" aria-hidden="true"><img src="/assets/img/web-webflow.webp" alt="" width="500" height="357"><img src="/assets/img/web-design.webp" alt="" width="500" height="357" loading="lazy"><img src="/assets/img/web-seo.webp" alt="" width="500" height="357" loading="lazy"><img src="/assets/img/web-fonctions.webp" alt="" width="500" height="357" loading="lazy"><img src="/assets/img/web-animations.webp" alt="" width="500" height="357" loading="lazy"><img src="/assets/img/web-suivi.webp" alt="" width="500" height="357" loading="lazy"><span class="arc"></span><span class="badge"></span><span class="idx">01</span></div>
+        <ol class="svc-list" aria-label="Nos services web"><li class="svc-item"><span class="k" aria-hidden="true"></span><h3>Sur mesure, conçu avec l’IA</h3><p class="tagline">L’IA accélère la création, notre équipe pilote.</p><p class="body">Nous créons des sites sur mesure en nous appuyant sur l’<strong>intelligence artificielle</strong> : rapides, vivants et sans les limites d’un modèle tout fait. La <strong>stratégie, le design et le contrôle qualité</strong> restent entre nos mains, pour un site professionnel livré dans des délais plus courts.</p><div class="m-img"><img src="/assets/img/web-webflow.webp" alt="Ciel étoilé et voie lactée au-dessus d'un lac de montagne" loading="lazy" width="500" height="357"></div></li><li class="svc-item"><span class="k" aria-hidden="true"></span><h3>Design clair, expérience fluide</h3><p class="body">Un bon site, c’est avant tout une navigation intuitive et agréable. Nous créons des interfaces épurées, pensées pour mettre en valeur votre contenu et guider vos visiteurs naturellement jusqu’à l’action souhaitée.</p><div class="m-img"><img src="/assets/img/web-design.webp" alt="Reflets dorés sur une eau calme" loading="lazy" width="500" height="357"></div></li><li class="svc-item"><span class="k" aria-hidden="true"></span><h3>Référencement Google et IA (SEO & GEO)</h3><p class="body">Dès la conception, chaque page est optimisée pour Google et pour les assistants IA comme ChatGPT, Perplexity ou Gemini : structure, vitesse, données structurées et contenus clairs, pour être trouvé et cité, sans compromis sur le design.</p><div class="m-img"><img src="/assets/img/web-seo.webp" alt="Route traversant une forêt, éclairée par un rayon de soleil" loading="lazy" width="500" height="357"></div></li><li class="svc-item"><span class="k" aria-hidden="true"></span><h3>Experts Webflow</h3><p class="tagline">Votre site est sur Webflow ? On s’en occupe.</p><p class="body">Maintenance, évolutions, nouvelles pages ou nouvelles fonctionnalités : nous reprenons et faisons évoluer les sites Webflow existants. Et si Webflow est l’outil le plus adapté à votre projet, nous créons aussi votre nouveau site dessus.</p><div class="m-img"><img src="/assets/img/web-fonctions.webp" alt="Méduses lumineuses dans une eau sombre" loading="lazy" width="500" height="357"></div></li><li class="svc-item"><span class="k" aria-hidden="true"></span><h3>Animations et fonctionnalités sur mesure</h3><p class="tagline">Formulaire, blog, réservation… votre site s’adapte à vos besoins.</p><p class="body">Animations subtiles, effets interactifs et outils utiles au quotidien : nous intégrons ce qui donne du relief à votre site et le rend vraiment utile, pour vous comme pour vos visiteurs.</p><div class="m-img"><img src="/assets/img/web-animations.webp" alt="Halo de lumière irisée" loading="lazy" width="500" height="357"></div></li><li class="svc-item"><span class="k" aria-hidden="true"></span><h3>Maintenance et suivi</h3><p class="tagline">On crée votre site, puis on le fait vivre.</p><p class="body">Une fois votre site en ligne, nous restons à vos côtés : mises à jour, évolutions, optimisations et suivi des performances, ponctuellement ou dans le cadre d’un contrat de maintenance, pour un site toujours rapide, sûr et actuel.</p><div class="m-img"><img src="/assets/img/web-suivi.webp" alt="Deux randonneurs gravissent une crête au crépuscule" loading="lazy" width="500" height="357"></div></li></ol>
+      </div>
+      <div class="svc-end"><p>Nouveau site ou site Webflow à faire évoluer : chaque projet commence par un échange pour comprendre vos besoins.</p><a class="btn" href="#contact" data-magnetic=".2">Démarrer mon projet <span class="arr"><Arrow /></span></a></div>
+    </div>
+  </section>
+</main>
+</BaseLayout>

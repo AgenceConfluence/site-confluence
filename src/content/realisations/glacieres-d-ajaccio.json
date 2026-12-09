@@ -1,0 +1,73 @@
+{
+  "order": 1,
+  "name": "Les Glacières d'Ajaccio",
+  "short": "Glacières d'Ajaccio",
+  "media": "gda",
+  "logo": "cl-gda.webp",
+  "c": "#1798d8",
+  "t": "#e2f2fb",
+  "place": "Ajaccio, Corse",
+  "cats": [
+    "social",
+    "print"
+  ],
+  "mock": "photo",
+  "tags": [
+    "Community management",
+    "Catalogue print",
+    "Campagnes ads",
+    "Prise de contenus terrain"
+  ],
+  "exp": [
+    "Stratégie digitale",
+    "Community management",
+    "Création de contenus",
+    "Campagnes Meta",
+    "Print"
+  ],
+  "channels": [
+    "LinkedIn",
+    "Facebook",
+    "Instagram"
+  ],
+  "approach": "Principalement organique, avec des campagnes ads ponctuelles",
+  "url": {
+    "label": "Découvrir Les Glacières d'Ajaccio",
+    "href": "https://www.instagram.com/glacieresdajaccio/"
+  },
+  "lead": "Reprise et animation des réseaux sociaux LinkedIn, Facebook et Instagram, création de contenus et conception de supports imprimés : un accompagnement global, porté par une stratégie majoritairement organique et ponctuellement renforcé par des campagnes publicitaires.",
+  "intro": "Pour Les Glacières d’Ajaccio, nous avons repris les réseaux sociaux et repensé leur stratégie digitale sur LinkedIn, Facebook et Instagram. Notre accompagnement repose principalement sur une communication organique : des contenus réguliers et adaptés à chaque plateforme, des collaborations avec des marques partenaires et des campagnes publicitaires ponctuelles pour renforcer certaines actions. Au-delà des réseaux sociaux, nous intervenons également sur le terrain pour produire des contenus et concevons des supports imprimés, notamment un catalogue festif destiné aux équipes commerciales.",
+  "items": [
+    {
+      "title": "Stratégie & reprise des réseaux",
+      "text": "Reprise / création des comptes LinkedIn, Facebook et Instagram et définition d’une stratégie éditoriale adaptée aux objectifs et aux différentes cibles des Glacières d’Ajaccio."
+    },
+    {
+      "title": "Community management",
+      "text": "Gestion quotidienne des trois réseaux : calendrier éditorial, rédaction, publication et animation des communautés, avec une approche principalement organique."
+    },
+    {
+      "title": "Création de contenus",
+      "text": "Création visuelle (carrousels, Réels, publications…) et éditoriale pour valoriser les produits, mettre en lumière les équipes et partager les actualités des Glacières d’Ajaccio."
+    },
+    {
+      "title": "Production de contenus terrain",
+      "text": "Déplacement sur site pour réaliser des prises de vues photo et vidéo, notamment lors d’un shooting culinaire avec un chef mettant en valeur les produits des Glacières d’Ajaccio."
+    },
+    {
+      "title": "Collaborations & campagnes Meta",
+      "text": "Création de contenus collaboratifs avec des marques et partenaires pour développer la visibilité, complétée par des campagnes publicitaires ponctuelles."
+    },
+    {
+      "title": "Création de supports print",
+      "text": "Conception d’un catalogue festif destiné aux équipes commerciales, pour présenter et valoriser l’offre de produits auprès des clients professionnels."
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Nous souhaitions gagner en visibilité sur nos réseaux sociaux et L’agence Confluence a très vite compris nos attentes et la direction que nous souhaitions prendre. Elle est attentive à notre spécificité métier ainsi qu’à notre saisonnalité, période à laquelle, elle prend complètement le relais. Elle est créative, de bon goût et pro-active. Elle a très clairement valorisé l’identité de notre entreprise et sa marque employeur.",
+      "author": "Katia",
+      "org": "Les Glacières d’Ajaccio"
+    }
+  ]
+}

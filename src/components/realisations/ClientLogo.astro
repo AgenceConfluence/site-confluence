@@ -1,0 +1,5 @@
+---
+interface Props { logo: string; class?: string }
+const { logo, class: cls = "mk-av" } = Astro.props;
+---
+<span class={cls}><img src={`/assets/img/${logo}`} alt="" loading="lazy"></span>

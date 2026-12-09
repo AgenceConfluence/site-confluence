@@ -1,0 +1,73 @@
+{
+  "order": 3,
+  "name": "MoodHouse",
+  "short": "MoodHouse",
+  "media": "mood",
+  "logo": "cl-moodhouse.webp",
+  "c": "#3a6db3",
+  "t": "#e4ecf7",
+  "place": "Arradon, Golfe du Morbihan",
+  "cats": [
+    "social",
+    "ads",
+    "content"
+  ],
+  "mock": "photo",
+  "tags": [
+    "Community management",
+    "Campagnes ads",
+    "Prise de contenus terrain",
+    "Collaborations"
+  ],
+  "exp": [
+    "Community management",
+    "Création de contenus",
+    "Campagnes Meta & LinkedIn",
+    "Production terrain"
+  ],
+  "channels": [
+    "LinkedIn",
+    "Facebook",
+    "Instagram"
+  ],
+  "approach": "Organique & campagnes sponsorisées",
+  "url": {
+    "label": "Découvrir MoodHouse",
+    "href": "https://www.moodhouse.fr/"
+  },
+  "lead": "Reprise et gestion des réseaux sociaux LinkedIn, Facebook et Instagram, création éditoriale et visuelle, production de contenus sur le terrain et campagnes publicitaires ponctuelles sur Meta et LinkedIn. Un accompagnement complet, associant communication organique et sponsorisée.",
+  "intro": "Pour MoodHouse, nous avons repris la gestion des réseaux sociaux LinkedIn, Facebook et Instagram, dans le cadre d’une stratégie de communication déjà définie. Notre accompagnement associe création éditoriale et visuelle, animation des communautés et production de contenus sur le terrain, notamment à travers des interviews et des tournages. Cette présence organique est ponctuellement renforcée par des campagnes publicitaires sur Meta et LinkedIn, dont nous assurons le pilotage, l’optimisation et le suivi des performances.",
+  "items": [
+    {
+      "title": "Community management",
+      "text": "Gestion et animation des réseaux LinkedIn, Facebook et Instagram : calendrier éditorial, programmation, publication et suivi des communautés."
+    },
+    {
+      "title": "Création éditoriale & visuelle",
+      "text": "Création de contenus rédactionnels et visuels (carrousels, reels, publications…) pour valoriser les offres, les actualités et l’univers de MoodHouse."
+    },
+    {
+      "title": "Campagnes publicitaires",
+      "text": "Conception, pilotage et optimisation de campagnes publicitaires ponctuelles sur Meta et LinkedIn, en complément de la stratégie organique."
+    },
+    {
+      "title": "Reporting & analyse",
+      "text": "Suivi des performances des réseaux sociaux et des campagnes publicitaires, avec des bilans réguliers pour analyser les résultats et identifier les axes d’amélioration."
+    },
+    {
+      "title": "Production de contenus terrain",
+      "text": "Déplacements sur site pour réaliser des prises de vues photo et vidéo du lieu, des espaces et de l’environnement."
+    },
+    {
+      "title": "Interviews & tournages",
+      "text": "Réalisation d’interviews filmées pour donner la parole aux équipes et aux intervenants, et valoriser les expériences proposées par MoodHouse."
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Une très belle rencontre professionnelle avec l’agence Confluence. J’ai particulièrement apprécié la qualité des échanges, l’écoute, la créativité et la justesse des propositions, toujours pensées au regard des besoins et des enjeux du projet. Une collaboration aussi fluide qu’agréable, avec Émilie sur les réseaux sociaux et Simon sur Webflow, qui allie intelligence collective, engagement et savoir-faire. Une équipe que je recommande avec grand plaisir.",
+      "author": "Annabelle Cantin",
+      "org": "MoodHouse"
+    }
+  ]
+}

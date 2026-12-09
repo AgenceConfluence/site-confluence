@@ -1,0 +1,145 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Arrow from "../components/icons/Arrow.astro";
+import Monogram from "../components/icons/Monogram.astro";
+import { ORGANIZATION, breadcrumbLd } from "../config/site";
+
+const jsonLd = [
+  ORGANIZATION,
+  {
+    "@type": "Service",
+    "@id": "https://www.agence-confluence.com/reseaux-sociaux/#service",
+    "name": "Accompagnement réseaux sociaux",
+    "serviceType": "Gestion des réseaux sociaux",
+    "provider": {
+      "@id": "https://www.agence-confluence.com/#agence"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Pornic"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Loire-Atlantique"
+      }
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Accompagnement réseaux sociaux",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Audit et Stratégie digitale",
+            "description": "Tout commence par une analyse approfondie de vos comptes Facebook, Instagram et LinkedIn. Nous identifions vos forces, vos points d’amélioration et vos opportunités, avant de bâtir une stratégie claire : positionnement, axes éditoriaux et feuille de route sur mesure pour atteindre vos objectifs."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Conseil & accompagnement",
+            "description": "Sous forme d’ateliers réguliers ou de suivi personnalisé, nous vous accompagnons dans la création de vos contenus, la résolution de vos problématiques et interrogations. Un appui stratégique pour progresser en autonomie, sans être seul·e."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Gestion complète des réseaux",
+            "description": "Rédaction des posts, planification, création visuelle simple, modération et reporting : nous gérons vos pages Facebook, Instagram et LinkedIn pour garantir une présence fluide, active et fidèle à votre image."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Campagnes publicitaires Meta",
+            "description": "Nous concevons, pilotons et optimisons vos campagnes Meta sur Facebook et Instagram. De la sponsorisation organique aux campagnes 100 % payantes, chaque action est pensée pour atteindre vos cibles et maximiser vos résultats."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Formations thématiques",
+            "description": "Nous proposons des formations concrètes et adaptées à vos besoins, sur des sujets précis : comprendre Instagram, créer un calendrier éditorial, booster son engagement… Ces ateliers pratiques sont conçus pour apprendre et appliquer immédiatement."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Assistance à la demande",
+            "description": "Un forfait d’heures à utiliser pour débloquer une situation, valider un contenu, obtenir un retour ou un conseil stratégique. Réservé aux clients déjà accompagnés pour un suivi fluide et réactif."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Remplacement d’urgence",
+            "description": "En cas d’absence ou d’imprévu, nous prenons le relais pour garantir le bon déroulement de votre communication : modération, publication, suivi de campagnes. Une solution flexible, réactive et adaptée à votre organisation."
+          }
+        }
+      ]
+    }
+  },
+  {
+    "@type": "WebPage",
+    "@id": "https://www.agence-confluence.com/reseaux-sociaux/",
+    "url": "https://www.agence-confluence.com/reseaux-sociaux/",
+    "name": "Accompagnement réseaux sociaux",
+    "inLanguage": "fr-FR",
+    "isPartOf": {
+      "@id": "https://www.agence-confluence.com/#site"
+    },
+    "about": {
+      "@id": "https://www.agence-confluence.com/reseaux-sociaux/#service"
+    }
+  },
+  breadcrumbLd([["Accueil", "/"], ["Réseaux sociaux", "/reseaux-sociaux/"]]),
+];
+---
+<BaseLayout
+  title={"Agence réseaux sociaux à Pornic & Meta Ads | Confluence"}
+  description={"Audit, stratégie, gestion d'Instagram et LinkedIn, campagnes Meta et formations. Agence social media à Pornic, sur la Côte de Jade (Loire-Atlantique)."}
+  path="/reseaux-sociaux/"
+  jsonLd={jsonLd}
+  nav="rs"
+  contactId="rs"
+  contactPreselect="rs"
+>
+<main id="contenu">
+  <section class="page-hero has-vis" aria-labelledby="h1">
+    <span class="s-blue" aria-hidden="true"></span><span class="s-red" aria-hidden="true"></span>
+    <div class="wrap">
+      <nav aria-label="Fil d'Ariane"><ol class="crumbs"><li><a href="/">Accueil</a></li><li><span aria-current="page">Services</span></li><li><span aria-current="page">Réseaux sociaux</span></li></ol></nav>
+      <h1 id="h1" data-split><span class="ln"><span>Accompagner</span></span><span class="ln"><span>vos réseaux sociaux</span></span><span class="ln"><span>avec <span class="accent">sens et méthode.</span></span></span></h1>
+      <p class="lead">Audit, stratégie, conseil ou gestion complète : nous adaptons notre accompagnement à vos besoins et à votre organisation. Notre objectif : vous aider à communiquer avec justesse sur Instagram, LinkedIn et Facebook, en plaçant vos valeurs au cœur de chaque publication.</p>
+      <ul class="chips" aria-label="En bref"><li>Facebook</li><li>Instagram</li><li>LinkedIn</li><li>Meta Ads</li></ul>
+      <div class="ph-cta"><a class="btn red" href="#contact" data-magnetic=".2">Parler de mes réseaux <span class="arr"><Arrow /></span></a><span class="send-note">Premier échange gratuit · réponse sous 24 h ouvrées</span></div>
+    </div>
+    <div class="hero-vis"><div class="phone" aria-hidden="true"><div class="ph-frame"><div class="ph-screen"><div class="ig"><div class="ig-scroll">
+      <div class="ig-sb"><span>10:24</span><span>●●● ▮</span></div>
+      <div class="ig-head">agence.confluence</div>
+      <div class="ig-prof"><span class="ig-av"><Monogram /></span><div class="ig-bio"><b>Agence Confluence</b>Agence de communication digitale<br>Réseaux sociaux &amp; sites web<br>Pornic · Côte de Jade</div></div>
+      <div class="ig-btns"><span class="fol">Suivre</span><span>Message</span><span>Contacter</span><span class="sq"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 11.5a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6zM3 20.5c.6-3.6 3.2-5.6 6.5-5.6s5.9 2 6.5 5.6M19 8v6M16 11h6"/></svg></span></div>
+      <div class="ig-hl"><span><i></i>L'agence</span><span><i></i>Réseaux</span><span><i></i>Web</span><span><i></i>Process</span><span><i></i>Clients</span></div>
+      <div class="ig-grid"><img src="/assets/img/mk-post-marque.webp" alt="" loading="lazy"><img src="/assets/img/rs-gestion.webp" alt="" loading="lazy"><span class="t"><Monogram /></span><img src="/assets/img/mk-post-strategie.webp" alt="" loading="lazy"><img src="/assets/img/mk-post-photo.webp" alt="" loading="lazy"><img src="/assets/img/mk-carousel-cles.webp" alt="" loading="lazy"><img src="/assets/img/rs-formations.webp" alt="" loading="lazy"><img src="/assets/img/mk-carousel-01.webp" alt="" loading="lazy"><img src="/assets/img/web-webflow.webp" alt="" loading="lazy"><img src="/assets/img/mk-carousel-02.webp" alt="" loading="lazy"><img src="/assets/img/rs-ads.webp" alt="" loading="lazy"><img src="/assets/img/mk-carousel-03.webp" alt="" loading="lazy"><img src="/assets/img/web-seo.webp" alt="" loading="lazy"><img src="/assets/img/rs-audit.webp" alt="" loading="lazy"><span class="t"><Monogram /></span></div></div>
+      <div class="ig-nav"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.2 12 3.5l8.5 6.7V20.5h-5.6v-5.8H9.1v5.8H3.5z"/></svg><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 17.7a7.1 7.1 0 1 1 0-14.2 7.1 7.1 0 0 1 0 14.2zM15.8 15.8l4.7 4.7"/></svg><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10A3.5 3.5 0 0 1 20.5 7v10a3.5 3.5 0 0 1-3.5 3.5H7A3.5 3.5 0 0 1 3.5 17V7A3.5 3.5 0 0 1 7 3.5zM12 8v8M8 12h8"/></svg><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10A3.5 3.5 0 0 1 20.5 7v10a3.5 3.5 0 0 1-3.5 3.5H7A3.5 3.5 0 0 1 3.5 17V7A3.5 3.5 0 0 1 7 3.5zM3.5 8.5h17M8.5 3.5l3 5M14 3.5l3 5M10.3 11.6v5l4.3-2.5z"/></svg><span class="me"><Monogram /></span></div></div><video class="ig-reel" poster="/assets/media/reel-poster.jpg" muted loop playsinline preload="none"><source src="/assets/media/reel.mp4" type="video/mp4"><source src="/assets/media/reel.webm" type="video/webm"></video></div></div></div><figure class="float pcard-ig post f1"><span class="pc-h"><span class="pc-av"><Monogram /></span><span class="pc-who"><b>agence.confluence</b><small>Pornic, Côte de Jade</small></span><i>···</i></span><span class="pc-img"><img src="/assets/img/rs-gestion.webp" alt="" loading="lazy"></span><span class="pc-act"><svg class="ic lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3s-7.4-4.5-9.1-9.1C1.6 7.8 3.8 4.6 7.1 4.6c2 0 3.5 1.1 4.9 2.9 1.4-1.8 2.9-2.9 4.9-2.9 3.3 0 5.5 3.2 4.2 6.6-1.7 4.6-9.1 9.1-9.1 9.1z"/></svg><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 15.6A8.6 8.6 0 1 0 17 19.7L21 21l-.4-5.4z"/></svg><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3 2.5 10.2l7.3 2.9L12.6 21 21.5 3zM9.8 13.1 21.5 3"/></svg><svg class="ic sv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4.6-5.5 4.6z"/></svg></span><span class="pc-cap"><b>agence.confluence</b> Confiez-nous la barre, naviguez l’esprit tranquille.</span></figure><figure class="float pcard-ig slide f2"><span class="pc-h"><span class="pc-av"><Monogram /></span><span class="pc-who"><b>agence.confluence</b><small>Pornic, Côte de Jade</small></span><i>···</i></span><span class="pc-slide"><small>Conseils</small><strong>3 clés pour un feed qui vous ressemble</strong><span class="dots"><i class="on"></i><i></i><i></i><i></i></span></span></figure><figure class="float pcard-ig post f3"><span class="pc-h"><span class="pc-av"><Monogram /></span><span class="pc-who"><b>agence.confluence</b><small>Pornic, Côte de Jade</small></span><i>···</i></span><span class="pc-img"><img src="/assets/img/rs-formations.webp" alt="" loading="lazy"></span><span class="pc-act"><svg class="ic lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3s-7.4-4.5-9.1-9.1C1.6 7.8 3.8 4.6 7.1 4.6c2 0 3.5 1.1 4.9 2.9 1.4-1.8 2.9-2.9 4.9-2.9 3.3 0 5.5 3.2 4.2 6.6-1.7 4.6-9.1 9.1-9.1 9.1z"/></svg><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 15.6A8.6 8.6 0 1 0 17 19.7L21 21l-.4-5.4z"/></svg><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3 2.5 10.2l7.3 2.9L12.6 21 21.5 3zM9.8 13.1 21.5 3"/></svg><svg class="ic sv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4.6-5.5 4.6z"/></svg></span><span class="pc-cap"><b>agence.confluence</b> Progressez pas à pas, avec la bonne méthode.</span></figure><figure class="float pcard-ig reel f4"><span class="pc-h"><span class="pc-av"><Monogram /></span><span class="pc-who"><b>agence.confluence</b><small>Pornic, Côte de Jade</small></span><i>···</i></span><span class="pc-img reel"><img src="/assets/img/rs-ads.webp" alt="" loading="lazy"><span class="play"></span><span class="rl">Campagnes Meta</span></span></figure></div>
+  </section>
+  <section class="svc" aria-labelledby="svc-title">
+    <div class="wrap">
+      <div class="svc-intro"><h2 id="svc-title" data-lines>Sept façons de vous <span class="red">accompagner</span></h2></div>
+      <div class="svc-grid">
+        <div class="svc-media" aria-hidden="true"><img src="/assets/img/rs-audit.webp" alt="" width="500" height="357"><img src="/assets/img/rs-conseil.webp" alt="" width="500" height="357" loading="lazy"><img src="/assets/img/rs-gestion.webp" alt="" width="500" height="357" loading="lazy"><img src="/assets/img/rs-ads.webp" alt="" width="500" height="357" loading="lazy"><img src="/assets/img/rs-formations.webp" alt="" width="500" height="357" loading="lazy"><img src="/assets/img/rs-assistance.webp" alt="" width="500" height="357" loading="lazy"><img src="/assets/img/rs-urgence.webp" alt="" width="500" height="357" loading="lazy"><span class="arc"></span><span class="badge"></span><span class="idx">01</span></div>
+        <ol class="svc-list" aria-label="Nos services réseaux sociaux"><li class="svc-item"><span class="k" aria-hidden="true"></span><h3>Audit et Stratégie digitale</h3><p class="tagline">Donner de la clarté à votre présence digitale.</p><p class="body">Tout commence par une analyse approfondie de vos comptes Facebook, Instagram et LinkedIn. Nous identifions vos forces, vos points d’amélioration et vos opportunités, avant de bâtir une stratégie claire : positionnement, axes éditoriaux et feuille de route sur mesure pour atteindre vos objectifs.</p><div class="m-img"><img src="/assets/img/rs-audit.webp" alt="Une main tient un objectif photo qui met au net un lac de montagne" loading="lazy" width="500" height="357"></div></li><li class="svc-item"><span class="k" aria-hidden="true"></span><h3>Conseil & accompagnement</h3><p class="tagline">Gardez la main, tout en avançant accompagné·e.</p><p class="body">Sous forme d’ateliers réguliers ou de suivi personnalisé, nous vous accompagnons dans la création de vos contenus, la résolution de vos problématiques et interrogations. Un appui stratégique pour progresser en autonomie, sans être seul·e.</p><div class="m-img"><img src="/assets/img/rs-conseil.webp" alt="Voie ferrée qui file vers une forêt au coucher du soleil" loading="lazy" width="500" height="357"></div></li><li class="svc-item"><span class="k" aria-hidden="true"></span><h3>Gestion complète des réseaux</h3><p class="tagline">Confiez-nous la barre, naviguez l’esprit tranquille.</p><p class="body">Rédaction des posts, planification, création visuelle simple, modération et reporting : nous gérons vos pages Facebook, Instagram et LinkedIn pour garantir une présence fluide, active et fidèle à votre image.</p><div class="m-img"><img src="/assets/img/rs-gestion.webp" alt="Voilier seul sur une mer turquoise" loading="lazy" width="500" height="357"></div></li><li class="svc-item"><span class="k" aria-hidden="true"></span><h3>Campagnes publicitaires Meta</h3><p class="tagline">Un regard stratégique pour atteindre vos cibles.</p><p class="body">Nous concevons, pilotons et optimisons vos campagnes Meta sur Facebook et Instagram. De la sponsorisation organique aux campagnes 100 % payantes, chaque action est pensée pour atteindre vos cibles et maximiser vos résultats.</p><div class="m-img"><img src="/assets/img/rs-ads.webp" alt="Balbuzard au regard perçant sur fond de ciel bleu" loading="lazy" width="500" height="357"></div></li><li class="svc-item"><span class="k" aria-hidden="true"></span><h3>Formations thématiques</h3><p class="tagline">Progressez, pas à pas, vers de nouveaux sommets.</p><p class="body">Nous proposons des formations concrètes et adaptées à vos besoins, sur des sujets précis : comprendre Instagram, créer un calendrier éditorial, booster son engagement… Ces ateliers pratiques sont conçus pour apprendre et appliquer immédiatement.</p><div class="m-img"><img src="/assets/img/rs-formations.webp" alt="Sommet du Cervin éclairé par le soleil levant" loading="lazy" width="500" height="357"></div></li><li class="svc-item"><span class="k" aria-hidden="true"></span><h3>Assistance à la demande</h3><p class="tagline">Une aide rapide quand vous en avez besoin.</p><p class="body">Un forfait d’heures à utiliser pour débloquer une situation, valider un contenu, obtenir un retour ou un conseil stratégique. Réservé aux clients déjà accompagnés pour un suivi fluide et réactif.</p><div class="m-img"><img src="/assets/img/rs-assistance.webp" alt="Silhouette d'une personne abritant un enfant sous un parapluie" loading="lazy" width="500" height="357"></div></li><li class="svc-item"><span class="k" aria-hidden="true"></span><h3>Remplacement d’urgence</h3><p class="tagline">Une présence assurée, en toute sérénité.</p><p class="body">En cas d’absence ou d’imprévu, nous prenons le relais pour garantir le bon déroulement de votre communication : modération, publication, suivi de campagnes. Une solution flexible, réactive et adaptée à votre organisation.</p><div class="m-img"><img src="/assets/img/rs-urgence.webp" alt="Chiot golden retriever endormi au soleil" loading="lazy" width="500" height="357"></div></li></ol>
+      </div>
+      <div class="svc-end"><p>Vous ne savez pas par où commencer ? On fait le point ensemble, puis on vous conseille la formule adaptée.</p><a class="btn" href="#contact" data-magnetic=".2">Faire le point sur mes réseaux <span class="arr"><Arrow /></span></a></div>
+    </div>
+  </section>
+</main>
+</BaseLayout>

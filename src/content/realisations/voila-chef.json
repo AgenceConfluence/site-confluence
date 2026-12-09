@@ -1,0 +1,49 @@
+{
+  "order": 4,
+  "name": "VoilaChef",
+  "short": "VoilaChef",
+  "media": "vc",
+  "logo": "cl-voilachef.webp",
+  "c": "#e8434b",
+  "t": "#fde8e9",
+  "place": "Paris",
+  "cats": [
+    "emailing"
+  ],
+  "mock": "photo",
+  "tags": [
+    "Montage emailing"
+  ],
+  "exp": [
+    "Montage de mails"
+  ],
+  "channels": [
+    "Emailing"
+  ],
+  "approach": "Campagnes emailing",
+  "url": {
+    "label": "Découvrir VoilaChef",
+    "href": "https://voilachef.com/fr"
+  },
+  "lead": "Montage et mise en forme de campagnes emailing pour VoilaChef.",
+  "intro": "Pour VoilaChef, nous intervenons dans le montage de leurs campagnes emailing, en assurant la bonne mise en page et l’intégration des contenus. Notre mission consiste à organiser les différents éléments, textes et visuels, pour obtenir des emails soignés, cohérents avec leur identité et agréables à consulter, aussi bien sur ordinateur que sur mobile.",
+  "items": [
+    {
+      "title": "Montage & intégration emailing",
+      "text": "Intégration des différents éléments dans les campagnes emailing, avec une attention particulière portée au rendu et à la lisibilité sur ordinateur comme sur mobile."
+    }
+  ],
+  "nogal": true,
+  "quotes": [
+    {
+      "text": "Émilie et Simon de l’agence Confluence nous accompagnent au quotidien dans le montage de nos campagnes d’emailing. Toujours disponibles, réactifs et de très bon conseil, ils font preuve d’un grand professionnalisme et d’un réel sérieux dans leur travail. C’est un vrai plaisir de collaborer avec eux 🙏",
+      "author": "Fleur Porter",
+      "org": "VoilaChef"
+    },
+    {
+      "text": "Nous travaillons avec l’agence Confluence pour accompagner le développement de nos campagnes d’emailing chez VoilaChef, et nous sommes ravis de cette collaboration ! Au-delà de leur professionnalisme et de leur grande réactivité, nous apprécions particulièrement leur disponibilité, la pertinence de leurs conseils et leur implication dans nos projets. Une équipe sérieuse, à l’écoute et toujours force de proposition. Un vrai plaisir de travailler ensemble au quotidien !",
+      "author": "Sophie Dubost",
+      "org": "VoilaChef"
+    }
+  ]
+}

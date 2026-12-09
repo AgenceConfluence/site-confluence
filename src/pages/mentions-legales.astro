@@ -1,0 +1,76 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { ORGANIZATION, breadcrumbLd } from "../config/site";
+
+const jsonLd = [
+  ORGANIZATION,
+  {
+    "@type": "WebPage",
+    "@id": "https://www.agence-confluence.com/mentions-legales/",
+    "url": "https://www.agence-confluence.com/mentions-legales/",
+    "name": "Mentions légales",
+    "isPartOf": {
+      "@id": "https://www.agence-confluence.com/#site"
+    }
+  },
+  breadcrumbLd([["Accueil", "/"], ["Mentions légales", "/mentions-legales/"]]),
+];
+---
+<BaseLayout
+  title={"Mentions légales | Agence Confluence"}
+  description={"Mentions légales de l'Agence Confluence, SAS immatriculée au RCS de Saint-Nazaire : éditeur, hébergeur, propriété intellectuelle et données personnelles."}
+  path="/mentions-legales/"
+  jsonLd={jsonLd}
+  nav="none"
+  contactId="ml"
+>
+<main id="contenu">
+  <section class="page-hero" aria-labelledby="h1">
+    <span class="s-blue" aria-hidden="true"></span><span class="s-red" aria-hidden="true"></span>
+    <div class="wrap">
+      <nav aria-label="Fil d'Ariane"><ol class="crumbs"><li><a href="/">Accueil</a></li><li><span aria-current="page">Mentions légales</span></li></ol></nav>
+      <h1 id="h1" data-split><span class="ln"><span>Mentions <span class="accent">légales</span></span></span></h1>
+      <p class="lead">En vigueur au 8 novembre 2026. Conformément à l’article 6 III de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l’économie numérique (LCEN).</p>
+      
+      
+    </div>
+    
+  </section>
+  <section class="legal">
+    <div class="wrap prose">
+      <h2>1. Éditeur du site</h2>
+      <p>Le site agence-confluence.com est édité par la société <strong>Agence Confluence</strong>, société par actions simplifiée (SAS) à capital variable, au capital social de 200 €, immatriculée au Registre du commerce et des sociétés de Saint-Nazaire sous le numéro 993 535 962.</p>
+      <dl>
+        <dt>Siège social</dt><dd>32 bis route de l’Olivier, 44760 Les Moutiers-en-Retz, France</dd>
+        <dt>Téléphone</dt><dd><a href="tel:+33673076231">06 73 07 62 31</a></dd>
+        <dt>E-mail</dt><dd><a href="mailto:contact@agence-confluence.com">contact@agence-confluence.com</a></dd>
+        <dt>SIREN</dt><dd>993 535 962</dd>
+        <dt>TVA intracommunautaire</dt><dd>FR46993535962</dd>
+        <dt>Code APE</dt><dd>70.21Z, conseil en relations publiques et communication</dd>
+        <dt>Présidente</dt><dd>Emilie Dabireau</dd>
+        <dt>Directeur général</dt><dd>Simon Mazaud</dd>
+        <dt>Directeur de la publication</dt><dd>Simon Mazaud, directeur général</dd>
+      </dl>
+      <h2>2. Hébergeur</h2>
+      <p>Le site est hébergé par <strong>Webflow, Inc.</strong>, 398 11th Street, 2nd Floor, San Francisco, CA 94103, États-Unis. Contact : <a href="https://webflow.com/contact" rel="noopener">webflow.com/contact</a>.</p>
+      <h2>3. Propriété intellectuelle</h2>
+      <p>L’ensemble des éléments du site (textes, images, vidéos, graphismes, logo, structure, code) est la propriété exclusive de l’Agence Confluence ou fait l’objet d’une autorisation d’utilisation, sauf mention contraire. Toute reproduction, représentation, modification ou réutilisation, totale ou partielle, sans autorisation écrite préalable est interdite et peut constituer une contrefaçon sanctionnée par les articles L.335-2 et suivants du Code de la propriété intellectuelle.</p>
+      <p>Les logos et visuels des clients présentés sur le site restent la propriété de leurs titulaires respectifs et sont reproduits à titre de références professionnelles.</p>
+      <h2>4. Crédits</h2>
+      <p>Conception, design et développement : Agence Confluence. Typographies : Schibsted Grotesk et Inter (licence SIL Open Font), hébergées sur le site.</p>
+      <p>Jeu « Pornic, au fil de l’eau » : conçu par Agence Confluence avec la bibliothèque three.js (licence MIT) et les typographies Caveat et Nunito (licence SIL Open Font), toutes hébergées sur le site. Quais, bâtiments et commerces d’après OpenStreetMap, © contributeurs OpenStreetMap, données sous licence ODbL.</p>
+      <p>Les séquences vidéo du showreel, des stories et des mockups d’ordinateur proviennent de <a href="https://www.pexels.com/fr-fr/license/" rel="noopener">Pexels</a> (licence Pexels, usage commercial autorisé) : Ivan S, Mikhail Nilov, Tima Miroshnichenko, Mizuno K, Yaroslav Shuraev, T Leish, Efrem Efre, Prasanth Moorthy, Esra Afşar, Daniel Narinian, Richard Multimedia et Kenan Turguç. Montage, habillage et incrustations : Agence Confluence.</p>
+      <p>Photographies de Pornic issues de Wikimedia Commons, recadrées et redimensionnées : château de Pornic par Chin844 (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="noopener">CC BY-SA 4.0</a>) ; château, port et baie de Pornic par Ibex73 (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="noopener">CC BY-SA 4.0</a>) ; vue aérienne de Pornic par JMi (<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" rel="noopener">CC BY-SA 3.0</a>). Ces photographies, dans leur version modifiée, restent diffusées sous la même licence.</p>
+      <h2>5. Données personnelles et cookies</h2>
+      <p>Les données transmises via le formulaire de contact ou par e-mail sont traitées par l’Agence Confluence, responsable de traitement, uniquement pour répondre à vos demandes. Elles ne sont ni cédées ni vendues. Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience ni de publicité.</p>
+      <p>Le détail des traitements, des durées de conservation et de vos droits (accès, rectification, effacement, opposition, limitation, portabilité, réclamation auprès de la CNIL) figure dans notre <a href="/politique-de-confidentialite/">politique de confidentialité</a>.</p>
+      <h2>6. Liens externes</h2>
+      <p>Le site contient des liens vers des sites tiers (réseaux sociaux, sites de clients). L’Agence Confluence n’exerce aucun contrôle sur ces sites et décline toute responsabilité quant à leur contenu ou à leurs pratiques en matière de données personnelles.</p>
+      <h2>7. Responsabilité</h2>
+      <p>L’Agence Confluence s’efforce d’assurer l’exactitude et la mise à jour des informations diffusées sur le site, sans pouvoir en garantir l’exhaustivité. Elle ne saurait être tenue responsable d’erreurs, d’omissions ou d’une indisponibilité temporaire du site. Aucune vente n’est réalisée en ligne : les prestations font l’objet d’un devis et d’un contrat distincts.</p>
+      <h2>8. Droit applicable</h2>
+      <p>Les présentes mentions légales sont régies par le droit français. Elles peuvent être mises à jour à tout moment pour tenir compte de l’évolution du site ou de la réglementation ; la date de mise à jour figure en haut de page.</p>
+    </div>
+  </section>
+</main>
+</BaseLayout>

@@ -1,0 +1,13 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "no-trailing-whitespace": "off",
+    "no-inline-style": "off",
+    "no-raw-characters": "off",
+    "tel-non-breaking": "off",
+    "no-autoplay": "off",
+    "no-implicit-input-type": "warn",
+    "no-implicit-button-type": "warn",
+    "aria-label-misuse": "warn"
+  }
+}

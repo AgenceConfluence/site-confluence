@@ -1,0 +1,60 @@
+---
+/**
+ * Bloc contact (formulaire + coordonnées), présent en bas de chaque page.
+ * `id` rend les identifiants uniques par page ; `preselect` coche un besoin.
+ * Envoi du formulaire : voir README, section « Formulaire ».
+ */
+import Arrow from "./icons/Arrow.astro";
+import Socials from "./Socials.astro";
+import { MAIL, PHONES } from "../config/site";
+
+interface Props { id: string; preselect?: "rs" | "site" }
+const { id, preselect } = Astro.props;
+const needs = [["rs", "Réseaux sociaux"], ["site", "Nouveau site"], ["webflow", "Site Webflow existant"], ["autre", "Autre chose"]];
+---
+<section class="contact" id="contact" aria-labelledby={`ct-${id}`}>
+  <span class="big-c" aria-hidden="true"></span>
+  <div class="wrap contact-grid">
+    <div class="contact-side">
+      <span class="pill light" style="margin-bottom:26px">Contact</span>
+      <h2 class="contact-title" id={`ct-${id}`} data-lines><span class="ln">Un projet digital</span><span class="ln">à lancer ?</span><span class="ln l2">On vous écoute !</span></h2>
+      <p class="contact-sub">Réseaux sociaux, site web ou simple question : quelques lignes suffisent pour démarrer. Basés à Pornic, nous intervenons dans toute la Loire-Atlantique et à distance, partout en France.</p>
+      <div class="ct-team">
+        <span class="ct-faces" aria-hidden="true"><img src="/assets/img/emilie-av.webp" alt="" width="56" height="56" loading="lazy"><img src="/assets/img/simon-av.webp" alt="" width="56" height="56" loading="lazy"></span>
+        <p>Votre message arrive directement chez <b>Emilie et Simon</b>, les deux fondateurs. Pas de standard, pas de commercial.</p>
+      </div>
+      <ol class="ct-next" aria-label="Ce qui se passe ensuite">
+        <li><b>1</b><span><strong>On lit votre message</strong>et on vous répond sous 24 h ouvrées, par mail ou par téléphone.</span></li>
+        <li><b>2</b><span><strong>On échange</strong>sur votre activité, vos objectifs et vos contraintes. Sans engagement.</span></li>
+        <li><b>3</b><span><strong>On vous propose</strong>une solution claire : contenu, planning et budget.</span></li>
+      </ol>
+    </div>
+    <div class="contact-main">
+      <form class="form" novalidate aria-labelledby={`ft-${id}`} data-reveal>
+        <div class="form-head"><h3 id={`ft-${id}`}>Parlez-nous de votre projet</h3><span class="form-time">2 min · sans engagement</span></div>
+        <fieldset class="need">
+          <legend>Votre besoin <span class="opt">(facultatif)</span></legend>
+          {needs.map(([value, label]) => <label class="nc"><input type="radio" name="besoin" value={value} checked={preselect === value}><span>{label}</span></label>)}
+        </fieldset>
+        <div class="two">
+          <div class="field"><label for={`nom-${id}`}>Prénom et nom</label><input id={`nom-${id}`} name="nom" autocomplete="name" required aria-describedby={`e-nom-${id}`}><small class="err" id={`e-nom-${id}`}>Indiquez votre nom pour que l’on sache qui vous êtes.</small></div>
+          <div class="field"><label for={`email-${id}`}>Email</label><input id={`email-${id}`} name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby={`e-email-${id}`}><small class="err" id={`e-email-${id}`}>Vérifiez votre adresse email (ex. nom@domaine.fr).</small></div>
+        </div>
+        <div class="field"><label for={`tel-${id}`}>Téléphone <span class="opt">(facultatif)</span></label><input id={`tel-${id}`} name="telephone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby={`h-tel-${id}`}><small class="hint" id={`h-tel-${id}`}>Seulement si vous préférez qu’on vous rappelle.</small></div>
+        <div class="field"><label for={`msg-${id}`}>Votre projet en quelques lignes</label><textarea id={`msg-${id}`} name="message" required placeholder="Votre activité, ce que vous aimeriez changer, vos délais éventuels…" aria-describedby={`e-msg-${id}`}></textarea><small class="err" id={`e-msg-${id}`}>Quelques mots suffisent pour que l’on prépare notre échange.</small></div>
+        <div class="send"><button class="btn red" type="submit" data-magnetic=".2">Envoyer ma demande <span class="arr"><Arrow /></span></button><span class="send-note">Réponse sous 24 h ouvrées · sans engagement</span></div>
+        <p class="form-legal">Tous les champs sont obligatoires, sauf mention contraire. Vos données servent uniquement à vous répondre : elles ne sont ni cédées, ni utilisées à d’autres fins. Voir notre <a href="/politique-de-confidentialite/">politique de confidentialité</a>.</p>
+        <div class="ok" hidden role="status" tabindex="-1">
+          <strong>Merci<span class="ok-name"></span> ! Votre demande est bien partie.</strong>
+          <p>Emilie ou Simon vous répond sous 24 h ouvrées. En attendant, jetez un œil à <a href="/realisations/">nos réalisations</a>.</p>
+        </div>
+      </form>
+      <address class="coords" data-stagger>
+        <div class="row"><span class="val" id={`mail-${id}`}>{MAIL}</span><button class="copy" type="button" data-copy={`mail-${id}`}>Copier</button></div>
+        {PHONES.map((phone, i) => <div class="row"><span class="val" id={`t${i + 1}-${id}`}>{phone}</span><button class="copy" type="button" data-copy={`t${i + 1}-${id}`}>Copier</button></div>)}
+        <p class="addr">Basés à Pornic, sur la Côte de Jade.</p>
+        <Socials />
+      </address>
+    </div>
+  </div>
+</section>

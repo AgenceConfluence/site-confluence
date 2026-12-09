@@ -1,0 +1,106 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Arrow from "../components/icons/Arrow.astro";
+import Monogram from "../components/icons/Monogram.astro";
+import { ORGANIZATION, PERSONS, breadcrumbLd } from "../config/site";
+
+const jsonLd = [
+  ORGANIZATION,
+  ...PERSONS,
+  {
+    "@type": "AboutPage",
+    "@id": "https://www.agence-confluence.com/a-propos/",
+    "url": "https://www.agence-confluence.com/a-propos/",
+    "name": "À propos de l'Agence Confluence",
+    "isPartOf": {
+      "@id": "https://www.agence-confluence.com/#site"
+    },
+    "about": {
+      "@id": "https://www.agence-confluence.com/#agence"
+    }
+  },
+  breadcrumbLd([["Accueil", "/"], ["À propos", "/a-propos/"]]),
+];
+---
+<BaseLayout
+  title={"À propos | Agence Confluence, Pornic"}
+  description={"L'histoire de l'Agence Confluence : Emilie et Simon, deux expertises qui se rejoignent, une agence de communication digitale ancrée à Pornic, sur la Côte de Jade."}
+  path="/a-propos/"
+  jsonLd={jsonLd}
+  nav="about"
+  contactId="ab"
+>
+<main id="contenu" class="about-page">
+  <section class="page-hero has-vis" aria-labelledby="h1">
+    <span class="s-blue" aria-hidden="true"></span><span class="s-red" aria-hidden="true"></span>
+    <div class="wrap">
+      <nav aria-label="Fil d'Ariane"><ol class="crumbs"><li><a href="/">Accueil</a></li><li><span aria-current="page">À propos</span></li></ol></nav>
+      <h1 id="h1" data-split><span class="ln"><span>Deux cours d’eau,</span></span><span class="ln"><span><span class="accent">une même direction.</span></span></span></h1>
+      <p class="lead">Confluence, c’est l’histoire d’Emilie et Simon : deux expertises qui se rejoignent, et une agence qui a trouvé son port d’attache à Pornic, face à l’Atlantique.</p>
+      <ul class="chips" aria-label="En bref"><li>Pornic</li><li>Côte de Jade</li><li>Réseaux sociaux × Web</li></ul>
+      
+    </div>
+    <div class="hero-vis"><div class="ab-stack"><figure class="ab-ph a"><img src="/assets/img/pornic-chateau-baie.webp" alt="Le château de Pornic au bord de la baie"></figure><figure class="ab-ph b"><img src="/assets/img/ciel-rose.webp" alt="Ciel rose au-dessus de l’océan Atlantique"></figure><span class="ab-cc"><Monogram /></span></div></div>
+  </section>
+
+  <section class="ab-name wrap" aria-labelledby="nm-t">
+    <div class="ab-txt">
+      <span class="pill">Le nom</span>
+      <h2 id="nm-t" data-lines>Là où deux courants <span class="red">se rejoignent.</span></h2>
+      <p>Une confluence, c’est l’endroit où deux cours d’eau se rencontrent pour n’en former qu’un seul, plus large et plus fort. C’est exactement ce que nous avons voulu construire : la stratégie social media d’Emilie et l’expertise web de Simon, réunies dans une même agence.</p>
+      <p>Mais cette rencontre ne s’arrête pas à nous deux. Elle prend tout son sens dans la relation que nous construisons avec nos clients. Deux courants qui se rejoignent, deux visions qui se complètent : votre connaissance de votre métier et notre expertise en communication. Ensemble, nous avançons dans une même direction, avec une conviction : les meilleures idées naissent de la collaboration.</p>
+      <p>Notre logo dessine ce mouvement : deux C qui s’emboîtent, comme deux rives qui se rejoignent. Il symbolise autant la complémentarité de nos expertises que la rencontre entre notre agence et ceux que nous accompagnons.</p>
+      <p class="ab-sign">Deux courants, une seule direction : <span class="red">la vôtre.</span></p>
+    </div>
+    <div class="ab-riv"><svg class="rivers" viewBox="0 0 640 420" aria-hidden="true"><path class="rv r1" d="M0 120 C 70 100, 120 150, 190 140 S 300 120, 340 205"/><path class="rv r2" d="M0 300 C 80 320, 130 270, 200 280 S 300 290, 340 205"/><path class="rv r3" d="M340 205 C 400 195, 450 225, 510 205 S 600 190, 640 205"/><g class="meet"><path class="sail" d="M478 108 L478 186 L432 186 Z"/><path class="sail s2" d="M484 120 L484 186 L520 186 Z"/><path class="hull" d="M424 192 L532 192 L518 210 L438 210 Z"/><line class="mast" x1="481" y1="100" x2="481" y2="192"/></g></svg><span class="lbl l1">Réseaux sociaux</span><span class="lbl l2">Sites web</span><span class="lbl l3">Confluence</span></div>
+  </section>
+
+  <section class="ab-duo" aria-labelledby="duo-t">
+    <div class="wrap">
+      <div class="ab-sh"><span class="pill light">La collab</span><h2 id="duo-t" data-lines>Emilie &amp; Simon, <span class="blue">la paire complémentaire.</span></h2></div>
+      <div class="ab-pair">
+        <figure class="ab-card" data-reveal><div class="ab-img"><img src="/assets/img/emilie.webp" alt="Portrait d'Emilie Dabireau" loading="lazy" width="500" height="602"></div><figcaption><strong>Emilie Dabireau</strong><span>Co-fondatrice · Social media</span><p>Stratégie, ligne éditoriale, contenus et campagnes : Emilie donne une voix juste aux marques sur les réseaux sociaux.</p></figcaption></figure>
+        <span class="ab-plus" aria-hidden="true"><Monogram /></span>
+        <figure class="ab-card" data-reveal><div class="ab-img"><img src="/assets/img/simon.webp" alt="Portrait de Simon Mazaud" loading="lazy" width="500" height="602"></div><figcaption><strong>Simon Mazaud</strong><span>Co-fondateur · Sites web</span><p>Design, développement, référencement et animations : Simon conçoit des sites sur mesure, rapides et pensés pour être trouvés, avec l’IA ou sur Webflow.</p></figcaption></figure>
+      </div>
+      <p class="ab-lead" data-reveal>Ensemble, nous couvrons toute la présence digitale d’une marque. Vous avancez avec un duo qui se connaît, se complète et parle d’une seule voix.</p>
+    </div>
+  </section>
+
+  <section class="ab-clients wrap" aria-labelledby="cl-t">
+    <div class="ab-txt">
+      <span class="pill">Sur le terrain</span>
+      <h2 id="cl-t" data-lines>Confluence, <span class="red">avec vous.</span></h2>
+      <p>À Pornic, en Bretagne ou à l’autre bout de la France, nous cultivons la même proximité avec nos clients. En visio comme sur le terrain, à travers des échanges réguliers, des ateliers ou des tournages, nous prenons le temps de comprendre votre activité, vos enjeux et vos ambitions. Parce qu’une communication juste et efficace se construit avant tout ensemble.</p>
+      <a class="btn" href="/realisations/">Voir nos réalisations <span class="arr"><Arrow /></span></a>
+    </div>
+    <figure class="ab-slot"><div class="ab-todo"><span>Photos à venir</span><p>Les images de cette partie arrivent bientôt.</p></div></figure>
+  </section>
+
+  <section class="ab-pornic" aria-labelledby="po-t">
+    <div class="wrap">
+      <div class="ab-sh"><span class="pill light">Pornic</span><h2 id="po-t" data-lines>Nos racines, <span>entre terre et mer.</span></h2></div>
+      <div class="ab-book" data-reveal>
+        <div class="bk-page bk-l">
+          <span class="bk-stamp" aria-hidden="true">Les Moutiers-en-Retz<br>· Pornic ·</span>
+          <p class="bk-lead">Pornic, ce n’est pas simplement là où nous avons installé notre agence. C’est là où nous avons grandi.</p>
+          <p>Entre Les Moutiers-en-Retz et Pornic, nous connaissons les petits coins où poser sa serviette l’été, les balades d’hiver sur le chemin des douaniers, les chevaux dans les marais et ces paysages où la nature sauvage rencontre l’océan.</p>
+        </div>
+        <div class="bk-page bk-r">
+          <p>Ce sont des lieux, des habitudes et des souvenirs qui nous accompagnent depuis toujours. Alors, quand est venu le moment de créer Confluence, c’est tout naturellement ici que nous avons choisi de jeter l’ancre.</p>
+          <p class="bk-end">Nos racines sont ici, mais nos idées voyagent bien au-delà de la côte.</p>
+          <span class="bk-sign">Emilie &amp; Simon</span>
+        </div>
+      </div>
+      <div class="ab-mosaic">
+        <figure class="m1"><video muted loop playsinline preload="none" poster="/assets/media/about-ciel-poster.jpg"><source src="/assets/media/about-ciel.mp4" type="video/mp4"></video><figcaption>Les ciels roses</figcaption></figure>
+        <figure class="m2"><img src="/assets/img/pornic-chateau.webp" alt="Le château de Pornic" loading="lazy"><figcaption>Le château</figcaption></figure>
+        <figure class="m3"><video muted loop playsinline preload="none" poster="/assets/media/about-mouettes-poster.jpg"><source src="/assets/media/about-mouettes.mp4" type="video/mp4"></video><figcaption>Les mouettes</figcaption></figure>
+        <figure class="m4"><img src="/assets/img/pornic-port.webp" alt="Le port de Pornic et ses voiliers" loading="lazy"><figcaption>Le port</figcaption></figure>
+        <figure class="m5"><img src="/assets/img/coucher-soleil.webp" alt="Coucher de soleil sur une plage de l’Atlantique" loading="lazy"><figcaption>Les couchers de soleil</figcaption></figure>
+        <figure class="m6"><img src="/assets/img/pornic-vue-aerienne.webp" alt="Vue aérienne de Pornic et de son port" loading="lazy"><figcaption>La Côte de Jade</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</main>
+</BaseLayout>

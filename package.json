@@ -1,0 +1,23 @@
+{
+  "name": "agence-confluence-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "assets": "node scripts/build-assets.mjs",
+    "dev": "npm run assets && astro dev",
+    "build": "npm run assets && astro build",
+    "check": "npm run build && node scripts/check.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "5.18.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "html-validate": "11.27.0"
+  },
+  "description": "Site de l’Agence Confluence (Astro, statique)",
+  "engines": {
+    "node": ">=22"
+  }
+}

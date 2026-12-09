@@ -1,0 +1,6 @@
+---
+/** Visuel d'une réalisation (public/assets/img/rl/<name>.webp). */
+interface Props { name: string; alt?: string; eager?: boolean }
+const { name, alt = "", eager = false } = Astro.props;
+---
+<img src={`/assets/img/rl/${name}.webp`} alt={alt} loading={eager ? undefined : "lazy"} decoding="async">

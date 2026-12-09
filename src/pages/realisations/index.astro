@@ -1,0 +1,52 @@
+---
+/** Liste des réalisations, construite à partir de src/content/realisations/. */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import Mockup from "../../components/realisations/Mockup.astro";
+import Arrow from "../../components/icons/Arrow.astro";
+import { ORGANIZATION, SITE_URL, breadcrumbLd } from "../../config/site";
+import { getRealisations, caseUrl, CATEGORIES } from "../../lib/realisations";
+
+const all = await getRealisations();
+const filters = CATEGORIES.filter(([k]) => k === "all" || all.some((r) => r.data.cats.includes(k as never)));
+
+const jsonLd = [
+  ORGANIZATION,
+  {
+    "@type": "CollectionPage", "@id": `${SITE_URL}/realisations/`, url: `${SITE_URL}/realisations/`, name: "Nos réalisations", isPartOf: { "@id": `${SITE_URL}/#site` },
+    mainEntity: { "@type": "ItemList", itemListElement: all.map((r, k) => ({ "@type": "ListItem", position: k + 1, url: `${SITE_URL}${caseUrl(r)}`, name: r.data.name })) },
+  },
+  breadcrumbLd([["Accueil", "/"], ["Réalisations", "/realisations/"]]),
+];
+---
+<BaseLayout
+  title="Nos réalisations | Agence Confluence"
+  description="Réseaux sociaux, campagnes sponsorisées, contenus, emailing et sites web : les projets de l'Agence Confluence pour MoodHouse, Barnes Collection Club, Bénodet, Groupe Empreinte et d'autres."
+  path="/realisations/" jsonLd={jsonLd} nav="realis" contactId="rl"
+>
+<main id="contenu">
+  <PageHero crumbs={[{ name: "Accueil", href: "/" }, { name: "Réalisations" }]} lines={["Nos", '<span class="accent">réalisations.</span>']}
+    lead="Réseaux sociaux, campagnes publicitaires, emailing, sites Webflow, prises de contenus et actions concrètes : découvrez le travail mené avec les marques, entreprises et institutions qui nous font confiance." />
+  <section class="realis wrap" aria-label="Liste des réalisations">
+    <ul class="rl-grid">
+      {all.map((r) => (
+        <li class="rl-card" data-cats={r.data.cats.join(" ")} data-reveal>
+          <a href={caseUrl(r)} data-cursor="Voir">
+            <Mockup r={r} />
+            <div class="rl-meta">
+              <div><h2>{r.data.name}</h2><p>{r.data.place}</p></div>
+              <span class="rl-go"><Arrow /></span>
+            </div>
+            <ul class="rl-tags">{r.data.tags.map((t) => <li>{t}</li>)}</ul>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="rl-cta wrap" data-reveal>
+    <p class="pill">Votre projet</p>
+    <h2>À votre tour <span class="red">de faire parler de vous.</span></h2>
+    <a class="btn red" href="#contact" data-magnetic=".3">Parlons-en <span class="arr"><Arrow /></span></a>
+  </section>
+</main>
+</BaseLayout>

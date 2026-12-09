@@ -1,0 +1,53 @@
+{
+  "order": 2,
+  "name": "Barnes Collection Club",
+  "short": "Barnes Collection Club",
+  "media": "barnes",
+  "logo": "cl-barnes.webp",
+  "c": "#1d2340",
+  "t": "#e8e9ef",
+  "place": "Paris",
+  "cats": [
+    "social"
+  ],
+  "mock": "photo",
+  "tags": [
+    "Community management"
+  ],
+  "exp": [
+    "Création des comptes",
+    "Stratégie éditoriale",
+    "Community management",
+    "Création de contenus"
+  ],
+  "channels": [
+    "LinkedIn",
+    "Facebook",
+    "Instagram"
+  ],
+  "approach": "100 % organique",
+  "url": {
+    "label": "Découvrir Barnes Collection Club",
+    "href": "https://barnes-collectionclub.com/concept"
+  },
+  "lead": "Création et gestion des comptes LinkedIn, Facebook et Instagram pour accompagner le lancement de Barnes Collection Club. Une stratégie 100 % organique, associant création éditoriale et visuelle, animation des communautés et valorisation des biens proposés à la vente.",
+  "intro": "Pour accompagner le lancement de Barnes Collection Club, nous avons créé leur présence sur LinkedIn, Facebook et Instagram, puis développé une stratégie éditoriale adaptée à l’univers du concept. Notre mission : construire une communication cohérente et soignée, à travers la création de contenus visuels et rédactionnels, l’animation des réseaux et la mise en avant des biens proposés à la vente. Le tout avec une approche exclusivement organique.",
+  "items": [
+    {
+      "title": "Création & stratégie digitale",
+      "text": "Création des comptes LinkedIn, Facebook et Instagram et définition d’une stratégie éditoriale cohérente pour accompagner le lancement du concept."
+    },
+    {
+      "title": "Community management",
+      "text": "Gestion et animation des trois réseaux : calendrier éditorial, rédaction, programmation, publication et suivi des communautés."
+    },
+    {
+      "title": "Création éditoriale & visuelle",
+      "text": "Conception de contenus rédactionnels et visuels (posts, carrousels, reels, stories…) adaptés à chaque plateforme et à l’univers de Barnes Collection Club."
+    },
+    {
+      "title": "Valorisation des biens",
+      "text": "Mise en avant des nouveaux biens proposés à la vente à travers des publications et des stories à la une, pour assurer leur visibilité auprès des communautés."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "order": 5,
+  "name": "Groupe Empreinte",
+  "short": "Groupe Empreinte",
+  "media": "emp",
+  "logo": "cl-empreinte.webp",
+  "c": "#b98261",
+  "t": "#f4ebe5",
+  "place": "Arradon, Golfe du Morbihan",
+  "cats": [
+    "social",
+    "content"
+  ],
+  "mock": "photo",
+  "tags": [
+    "Community management",
+    "Campagnes ads",
+    "Prise de contenus terrain"
+  ],
+  "exp": [
+    "Community management",
+    "Création éditoriale & visuelle",
+    "Prise de contenus terrain"
+  ],
+  "channels": [
+    "LinkedIn",
+    "Facebook",
+    "Instagram"
+  ],
+  "approach": "Stratégie BtoB & BtoC, principalement organique",
+  "lead": "Un groupe, trois entreprises et des stratégies adaptées à chacune : community management BtoB et BtoC, création éditoriale et visuelle, et production de contenus sur le terrain pour valoriser les savoir-faire, les équipes et les réalisations du Groupe Empreinte.",
+  "intro": "Pour le Groupe Empreinte, nous accompagnons trois entreprises aux enjeux de communication distincts : Jean Beguin, Raub Entreprises et Armor Isolation. Notre mission consiste à développer leur présence sur les réseaux sociaux à travers une stratégie principalement organique, adaptée à leurs cibles BtoB et BtoC. De la création éditoriale et visuelle aux prises de contenus sur le terrain, nous travaillons en collaboration avec les dirigeants et les compagnons pour valoriser les métiers, les équipes et les réalisations de chaque entité.",
+  "items": [
+    {
+      "title": "Community management",
+      "text": "Gestion et animation des réseaux sociaux des trois entités, avec une communication adaptée aux audiences professionnelles et grand public."
+    },
+    {
+      "title": "Création éditoriale & visuelle",
+      "text": "Conception de contenus variés (posts, carrousels, Réels…) en collaboration avec les dirigeants et les équipes, pour valoriser les métiers et les savoir-faire."
+    },
+    {
+      "title": "Prise de contenus terrain",
+      "text": "Reportages photo et vidéo sur les chantiers et dans les showrooms, notamment pour Jean Beguin, afin de mettre en lumière les compagnons et leurs réalisations."
+    },
+    {
+      "title": "Stratégie organique BtoB & BtoC",
+      "text": "Une communication principalement organique, adaptée aux spécificités de chaque entreprise et aux usages de ses différentes audiences."
+    }
+  ],
+  "entities": [
+    {
+      "name": "Jean Beguin",
+      "logo": "cl-beguin.svg",
+      "url": "https://www.jean-beguin.com/",
+      "text": "Une communication principalement BtoC sur Instagram, Facebook et LinkedIn, mêlant création de contenus, valorisation des compagnons et reportages sur les chantiers et dans les showrooms."
+    },
+    {
+      "name": "Raub Entreprises",
+      "logo": "cl-raub.svg",
+      "url": "https://www.raub-entreprises.bzh/",
+      "text": "Une communication BtoB sur LinkedIn, avec des contenus éditoriaux et visuels dédiés à la valorisation des expertises, des équipes et des réalisations de l’entreprise."
+    },
+    {
+      "name": "Armor Isolation",
+      "logo": "cl-armor.svg",
+      "url": "https://www.armor-isolation.fr/",
+      "text": "Une présence BtoB sur LinkedIn, portée par des publications professionnelles mettant en avant les savoir-faire, les métiers et les réalisations de l’entreprise."
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Merci à Émilie et Simon de l’agence Confluence qui nous accompagnent sur l’ensemble de notre communication depuis presque un an. Toujours disponibles, réactifs et très professionnels. Un plaisir de travail ensemble !",
+      "author": "",
+      "org": "Groupe Empreinte"
+    }
+  ]
+}

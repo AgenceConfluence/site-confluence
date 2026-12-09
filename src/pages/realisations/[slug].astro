@@ -1,0 +1,107 @@
+---
+/**
+ * Page d'une réalisation, générée pour chaque fichier de src/content/realisations/.
+ * Pour ajouter un client : copier une fiche JSON, l'adapter, ajouter ses visuels. Rien à coder.
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import Mockup from "../../components/realisations/Mockup.astro";
+import RlImage from "../../components/realisations/RlImage.astro";
+import ClientLogo from "../../components/realisations/ClientLogo.astro";
+import Arrow from "../../components/icons/Arrow.astro";
+import { ORGANIZATION, SITE_URL, breadcrumbLd } from "../../config/site";
+import { getRealisations, caseUrl, caseTitle, caseDescription, clientLogo, media, type Realisation } from "../../lib/realisations";
+
+/** Tant que c'est vrai, les cases de galerie sans visuel affichent une note « à fournir ». */
+const DRAFT = true;
+const GALLERY_LABELS: Record<string, string> = { reel: "Réel", post: "Post", print: "Catalogue", ad: "Publicité", report: "Reporting", mail: "Email", postcard: "Carte postale", story: "Story", page: "Page du site", mobile: "Version mobile" };
+
+export async function getStaticPaths() {
+  const all = await getRealisations();
+  return all.map((r, i) => ({ params: { slug: r.id }, props: { r, next: all[(i + 1) % all.length] } }));
+}
+interface Props { r: Realisation; next: Realisation }
+const { r, next } = Astro.props;
+const d = r.data;
+const path = caseUrl(r);
+
+const facts: [string, string][] = [
+  ["Client", d.name],
+  ...(d.place ? [["Lieu", d.place] as [string, string]] : []),
+  ["Canaux", d.channels.join(" · ")],
+  ["Approche", d.approach],
+  ["Expertises", d.exp.join(", ")],
+];
+const photoGallery = d.media ? (media.gal as Record<string, [string, number[]][]>)[d.media] : undefined;
+const quotes = d.quotes ?? [];
+
+const jsonLd = [
+  ORGANIZATION,
+  {
+    "@type": "CreativeWork", "@id": `${SITE_URL}${path}#projet`,
+    name: `${d.name} : ${d.tags.slice(0, 3).join(", ").toLowerCase()}`, description: d.lead,
+    creator: { "@id": `${SITE_URL}/#agence` }, about: { "@type": "Organization", name: d.name },
+    keywords: d.tags.join(", "), inLanguage: "fr-FR", url: `${SITE_URL}${path}`,
+  },
+  breadcrumbLd([["Accueil", "/"], ["Réalisations", "/realisations/"], [d.name, path]]),
+];
+---
+<BaseLayout title={caseTitle(r)} description={caseDescription(r)} path={path} jsonLd={jsonLd} nav="realis" contactId="cs">
+<main id="contenu" class="case">
+  <PageHero crumbs={[{ name: "Accueil", href: "/" }, { name: "Réalisations", href: "/realisations/" }, { name: d.short }]} lines={[d.name]} lead={d.lead} chips={d.tags}>
+    <Mockup slot="visual" r={r} eager />
+  </PageHero>
+
+  <section class="cs-intro wrap" aria-labelledby="mi-t">
+    <div class="cs-text"><p class="pill">La mission</p><h2 id="mi-t" data-lines>Ce que nous avons <span class="red">fait ensemble.</span></h2><p>{d.intro}</p></div>
+    <aside class="cs-facts" data-reveal>
+      {d.media
+        ? <span class:list={["cs-logo", { dark: d.media === "vc" }]}><img src={`/assets/img/rl/${clientLogo(r)}`} alt="" loading="lazy"></span>
+        : <ClientLogo logo={d.logo} class="cs-logo" />}
+      <dl>{facts.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+      {d.url && <a class="btn cs-visit" href={d.url.href} target="_blank" rel="noopener">{d.url.label} <span class="arr"><Arrow /></span></a>}
+    </aside>
+  </section>
+
+  <section class="cs-items wrap" aria-label="Détail des prestations"><ol>
+    {d.items.map((it, k) => <li data-reveal><span class="n">{String(k + 1).padStart(2, "0")}</span><h3>{it.title}</h3><p>{it.text}</p></li>)}
+  </ol></section>
+
+  {d.entities && (
+    <section class="cs-ent wrap" aria-labelledby="en-t"><div class="cs-sh"><p class="pill">Les entités</p><h2 id="en-t" data-lines>Trois entreprises, <span class="red">une même exigence.</span></h2></div><ul>
+      {d.entities.map((e) => <li data-reveal><span class="en-logo"><img src={`/assets/img/${e.logo}`} alt={`Logo ${e.name}`} loading="lazy"></span><h3>{e.name}</h3><p>{e.text}</p><a href={e.url} rel="noopener">Voir le site <span class="arr"><Arrow /></span></a></li>)}
+    </ul></section>
+  )}
+
+  {!d.nogal && (photoGallery ? (
+    <section class="cs-gal wrap" aria-labelledby="gal-t"><div class="cs-sh"><p class="pill">Galerie</p><h2 id="gal-t" data-lines>En <span class="red">images.</span></h2></div>
+      <ul class="gal-ph" style={`--c:${d.c};--t:${d.t}`}>
+        {photoGallery.map(([name, [w, h]], i) => <li class={w > h * 1.15 ? "land" : undefined} data-reveal><RlImage name={name} alt={`${d.name} : visuel ${i + 1}`} /></li>)}
+      </ul>
+    </section>
+  ) : (
+    <section class="cs-gal wrap" aria-labelledby="gal-t"><div class="cs-sh"><p class="pill">En images</p><h2 id="gal-t" data-lines>En <span class="red">images.</span></h2></div>
+      {DRAFT && <p class="todo-note">Emplacements prêts à recevoir vos vrais visuels : réels, posts, captures, photos de tournage.</p>}
+      <ul class="gal" style={`--c:${d.c};--t:${d.t}`}>{(d.gallery ?? []).map((g) => <li class={`g-${g}`}><span>{GALLERY_LABELS[g]}</span></li>)}</ul>
+    </section>
+  ))}
+
+  {quotes.length > 0 && (
+    <section class="cs-quotes wrap" aria-labelledby="tq-t"><div class="cs-sh"><p class="pill">Avis client</p><h2 id="tq-t" data-lines>Témoignage<span class="red">.</span></h2></div>
+      <div class:list={["cs-qs", { two: quotes.length > 1 }]}>
+        {quotes.map((q) => (
+          <figure class="cs-q" data-reveal>
+            <blockquote>{q.text.split("\n").map((p) => <p>{p}</p>)}</blockquote>
+            <figcaption><b>{q.author || q.org}</b>{q.author && <span>{q.org}</span>}<small>Avis Google</small></figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <nav class="cs-next wrap" aria-label="Réalisation suivante">
+    <a href="/realisations/" class="btn ghost">Toutes les réalisations</a>
+    <a href={caseUrl(next)} class="cs-nx" data-cursor="Suivant"><small>Réalisation suivante</small><b>{next.data.name}</b><span class="arr"><Arrow /></span></a>
+  </nav>
+</main>
+</BaseLayout>

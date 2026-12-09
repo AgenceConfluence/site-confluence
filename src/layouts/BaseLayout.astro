@@ -1,0 +1,80 @@
+---
+/**
+ * Gabarit commun à toutes les pages : <head> (SEO, polices, CSS, JSON-LD),
+ * en-tête, bloc contact, pied de page et scripts.
+ * Une page n'a qu'à fournir ses métadonnées et son <main>.
+ */
+import SiteHeader, { type NavKey } from "../components/SiteHeader.astro";
+import ContactSection from "../components/ContactSection.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { SITE_URL } from "../config/site";
+import versions from "../generated/asset-versions.json";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Chemin de la page, ex. "/a-propos/". Sert à la canonical et à og:url. */
+  path: string;
+  /** Objets schema.org de la page (placés dans un @graph). */
+  jsonLd: object[];
+  nav: NavKey;
+  /** Identifiant du bloc contact (unique par page) et besoin pré-coché. */
+  contactId: string;
+  contactPreselect?: "rs" | "site";
+  noindex?: boolean;
+}
+const { title, description, path, jsonLd, nav, contactId, contactPreselect, noindex = false } = Astro.props;
+const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": jsonLd }, null, 1);
+const fontFaces = [
+  ...[500, 600, 700, 800].map((w) => ["Schibsted Grotesk", w, `schibsted-grotesk-${w}`] as const),
+  ...[400, 500, 600].map((w) => ["Inter", w, `inter-${w}`] as const),
+].map(([family, weight, file]) => `@font-face{font-family:'${family}';font-style:normal;font-weight:${weight};font-display:swap;src:url('/assets/fonts/${file}.woff2') format('woff2')}`).join("");
+---
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content={description}>
+{!noindex && <link rel="canonical" href={`${SITE_URL}${path}`}>}
+<meta name="robots" content={noindex ? "noindex" : "index,follow,max-image-preview:large"}>
+<meta name="theme-color" content="#FAFAF8">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agence Confluence">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={`${SITE_URL}${path}`}>
+<meta property="og:image" content={`${SITE_URL}/assets/img/og-confluence.jpg`}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Agence Confluence : des réseaux qui engagent, des sites qui convertissent.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="geo.region" content="FR-44">
+<meta name="geo.placename" content="Pornic">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<!-- Évite le flash de l'intro / des transitions selon les préférences du visiteur -->
+<script is:inline>(function(){var h=document.documentElement;try{if(sessionStorage.getItem("cfl-pt")==="1")h.classList.add("pt-in");if(sessionStorage.getItem("cfl-intro")==="1"||sessionStorage.getItem("cfl-pt")==="1"||(sessionStorage.getItem("cfl-anim-session")||localStorage.getItem("cfl-anim"))==="off"||(matchMedia("(prefers-reduced-motion: reduce)").matches&&localStorage.getItem("cfl-anim")!=="on"))h.classList.add("no-intro");else{h.classList.add("intro-lock");setTimeout(function(){h.classList.remove("intro-lock")},7500)}}catch(e){}})();</script>
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<slot name="head" />
+<style is:inline set:html={fontFaces}></style>
+<link rel="stylesheet" href={`/assets/css/site.css?v=${versions.css}`}>
+<script type="application/ld+json" is:inline set:html={ld}></script>
+<style is:inline>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
+</head>
+<body>
+<slot name="before-header" />
+<SiteHeader active={nav} />
+<slot />
+<ContactSection id={contactId} preselect={contactPreselect} />
+<SiteFooter />
+<script is:inline src="/assets/vendor/gsap.min.js" defer></script>
+<script is:inline src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script is:inline src="/assets/vendor/lenis.min.js" defer></script>
+<script is:inline src={`/assets/js/site.js?v=${versions.js}`} defer></script>
+</body>
+</html>

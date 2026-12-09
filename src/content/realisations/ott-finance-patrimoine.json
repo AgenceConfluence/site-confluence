@@ -1,0 +1,52 @@
+{
+  "order": 7,
+  "name": "Ott Finance Patrimoine",
+  "short": "Ott Finance Patrimoine",
+  "logo": "cl-ott.webp",
+  "c": "#c39a3e",
+  "t": "#f6f0e2",
+  "place": "Pornic",
+  "cats": [
+    "web"
+  ],
+  "mock": "site",
+  "tags": [
+    "Site vitrine"
+  ],
+  "exp": [
+    "Site vitrine",
+    "Webflow"
+  ],
+  "channels": [
+    "Webflow"
+  ],
+  "approach": "Projet livré clé en main",
+  "lead": "Création d’un site vitrine sur Webflow pour développer et appuyer l’activité de conseil en gestion de patrimoine.",
+  "intro": "Ott Finance Patrimoine avait besoin d’un site pour soutenir son développement : présenter son activité, inspirer confiance et donner envie de prendre contact. Nous avons conçu et développé un site vitrine sur Webflow, livré clé en main.",
+  "items": [
+    {
+      "title": "Site vitrine Webflow",
+      "text": "Conception et développement du site sur Webflow : un site rapide, moderne et facile à faire évoluer."
+    },
+    {
+      "title": "Un appui pour l’activité",
+      "text": "Une présentation claire de l’offre pour rassurer les prospects et faciliter la prise de contact."
+    },
+    {
+      "title": "Un projet en une fois",
+      "text": "Une mission ponctuelle, de la conception à la mise en ligne."
+    }
+  ],
+  "gallery": [
+    "page",
+    "page",
+    "mobile"
+  ],
+  "quotes": [
+    {
+      "text": "L’Agence Confluence a réalisé mon site web dédié au conseil et à la gestion de patrimoine. Une équipe professionnelle, à l’écoute, qui a parfaitement compris mes attentes et m’a accompagné avec des conseils pertinents tout au long du projet. Le résultat est moderne, soigné et totalement conforme à mes exigences.",
+      "author": "",
+      "org": "Ott Finance Patrimoine"
+    }
+  ]
+}

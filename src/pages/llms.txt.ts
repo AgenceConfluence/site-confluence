@@ -18,7 +18,7 @@ export const GET: APIRoute = async () => {
 > Agence de communication digitale à Pornic, sur la Côte de Jade (Loire-Atlantique, 44), fondée par Emilie Dabireau (experte social media) et Simon Mazaud (expert sites web, Webflow et IA). Deux pôles : stratégie et gestion des réseaux sociaux (Instagram, Facebook, LinkedIn, publicité Meta) et création de sites web sur mesure conçus avec l’intelligence artificielle, avec une expertise Webflow pour la maintenance des sites existants. Note Google : ${GOOGLE_REVIEWS.rating.toLocaleString("fr-FR", { minimumFractionDigits: 1 })}/5 sur ${GOOGLE_REVIEWS.count} avis.
 
 ## Informations clés
-- Adresse : ${OFFICE_LINE} (bureaux, sur rendez-vous)
+- Localisation : ${OFFICE_LINE}, Côte de Jade, Loire-Atlantique (pas d’accueil du public : rendez-vous chez le client ou en visio)
 - Horaires : ${HOURS.days.toLowerCase()}, de 8 h 30 à 18 h
 - Téléphone : ${PHONES.join(" ou ")}
 - E-mail : ${MAIL}

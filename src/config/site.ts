@@ -13,13 +13,12 @@ export const MAIL: string = import.meta.env.CFL_MAIL || "contact@agence-confluen
 export const PHONES = ["06 44 89 71 76", "06 73 07 62 31"];
 export const telHref = (phone: string) => `tel:+33${phone.replace(/\s/g, "").slice(1)}`;
 
-/** Adresse de travail, affichée publiquement (contact, Google, données structurées). */
-export const OFFICE = {
-  street: "Pornic",
-  postalCode: "44210",
-  city: "Pornic",
-};
-export const OFFICE_LINE = `${OFFICE.street}, ${OFFICE.postalCode} ${OFFICE.city}`;
+/**
+ * Localisation publique : la ville seulement. L'agence ne reçoit pas de public,
+ * aucune adresse de rue ne doit apparaître sur le site (hors siège social dans les pages légales).
+ */
+export const OFFICE = { postalCode: "44210", city: "Pornic" };
+export const OFFICE_LINE = `${OFFICE.city} (${OFFICE.postalCode})`;
 
 /** Siège social : uniquement dans les pages légales. */
 export const LEGAL_SEAT = "32 bis route de l’Olivier, 44760 Les Moutiers-en-Retz";
@@ -66,7 +65,6 @@ export const ORGANIZATION = {
   identifier: { "@type": "PropertyValue", propertyID: "SIREN", value: "993535962" },
   address: {
     "@type": "PostalAddress",
-    streetAddress: OFFICE.street,
     postalCode: OFFICE.postalCode,
     addressLocality: OFFICE.city,
     addressRegion: "Pays de la Loire",

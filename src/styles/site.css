@@ -1454,3 +1454,4 @@ html.rm .ab-plus svg{animation:none}
 .post .prose ol li{margin:.5em 0;line-height:1.6}
 .post .prose strong{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.blog-card a{transition:none}}
+.page-hero:has(+ .post) h1{font-size:clamp(2rem,1.3rem + 2.8vw,3.8rem);max-width:22ch}

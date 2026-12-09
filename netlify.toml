@@ -2,6 +2,7 @@
 # Les en-têtes de sécurité et de cache sont dans public/_headers.
 [build]
   command = "npm run check"
+# (Hébergement conseillé : Cloudflare Pages, voir README)
   publish = "dist"
 
 [build.environment]

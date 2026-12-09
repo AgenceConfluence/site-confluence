@@ -1,0 +1,43 @@
+---
+/** Liste des articles du blog (src/content/blog/). */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import { ORGANIZATION, SITE_URL, breadcrumbLd } from "../../config/site";
+import { getPosts, postUrl, formatDate } from "../../lib/blog";
+
+const posts = await getPosts();
+const jsonLd = [
+  ORGANIZATION,
+  {
+    "@type": "Blog", "@id": `${SITE_URL}/blog/`, url: `${SITE_URL}/blog/`, name: "Le blog de l’Agence Confluence", publisher: { "@id": `${SITE_URL}/#agence` },
+    blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.data.title, url: `${SITE_URL}${postUrl(p)}`, datePublished: p.data.date.toISOString().slice(0, 10) })),
+  },
+  breadcrumbLd([["Accueil", "/"], ["Blog", "/blog/"]]),
+];
+---
+<BaseLayout
+  title="Blog : réseaux sociaux, sites web et SEO | Agence Confluence"
+  description="Conseils pratiques sur les réseaux sociaux, les sites web et le référencement local, par l’Agence Confluence, agence de communication digitale à Pornic."
+  path="/blog/" jsonLd={jsonLd} nav="none" contactId="bl"
+>
+<main id="contenu">
+  <PageHero crumbs={[{ name: "Accueil", href: "/" }, { name: "Blog" }]} lines={["Le", '<span class="accent">blog.</span>']}
+    lead="Réseaux sociaux, sites web, référencement local et visibilité dans les IA : nos conseils concrets pour les entreprises de Pornic, de la Côte de Jade et de la Loire-Atlantique." />
+  <section class="blog wrap" aria-label="Articles">
+    {posts.length === 0 ? <p>Les premiers articles arrivent très bientôt.</p> : (
+      <ul class="blog-grid">
+        {posts.map((p) => (
+          <li class="blog-card" data-reveal>
+            <a href={postUrl(p)}>
+              <img src={p.data.cover} alt={p.data.coverAlt} loading="lazy" width="640" height="400">
+              <span class="blog-meta">{p.data.category} · <time datetime={p.data.date.toISOString().slice(0, 10)}>{formatDate(p.data.date)}</time></span>
+              <h2>{p.data.title}</h2>
+              <p>{p.data.description}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+</main>
+</BaseLayout>

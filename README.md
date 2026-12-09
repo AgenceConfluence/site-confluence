@@ -36,7 +36,9 @@ Le dossier `dist/` s'ouvre aussi en double-cliquant sur `dist/index.html` (les l
 
 | Je veux changer… | Fichier |
 |---|---|
-| Téléphone, e-mail, réseaux sociaux, adresse, SIREN (données de l'agence) | `src/config/site.ts` |
+| Téléphone, e-mail, adresse, horaires, note Google, communes servies, réseaux sociaux | `src/config/site.ts` |
+| Méthode et FAQ des pages de services | `src/data/services-web.ts`, `src/data/reseaux-sociaux.ts` |
+| Un article de blog | `src/content/blog/<article>.md` (ou Pages CMS, voir plus bas) |
 | Une réalisation client (textes, tags, avis, couleurs) | `src/content/realisations/<client>.json` |
 | Les visuels d'une réalisation | `public/assets/img/rl/` + `src/data/realisations-media.json` |
 | Le texte d'une page | `src/pages/<page>.astro` (entre `<main>` et `</main>`) |
@@ -98,10 +100,38 @@ Recommandé : **GitHub + Netlify** (ou Cloudflare Pages).
 
 Avant la première mise en ligne : suivre `docs/CHECKLIST-MISE-EN-LIGNE.md`.
 
+## Hébergement : Cloudflare Pages
+
+1. Sur dash.cloudflare.com : *Workers & Pages → Create → Pages → Connect to Git*, choisir ce dépôt.
+2. Build command : `npm run check` · Output directory : `dist` · Variable `NODE_VERSION` = `22`.
+3. Le dossier `functions/` (envoi du formulaire) est pris en charge automatiquement.
+
 ## Formulaire de contact
 
-⚠️ Il est actuellement en **mode démo** : il valide les champs et affiche « Votre demande est bien partie », **mais n'envoie rien**.
-À brancher avant la mise en ligne (voir la checklist). Sur Netlify, le plus simple : Netlify Forms (gratuit jusqu'à 100 messages/mois).
+Le formulaire envoie les demandes à `/api/contact` (`functions/api/contact.js`), qui les transmet par e-mail avec [Resend](https://resend.com).
+Anti-spam : champ piège invisible + délai minimal. En cas d'échec, le visiteur voit l'e-mail et le téléphone.
+
+À configurer une fois dans Cloudflare (*Pages → Settings → Variables and secrets*) :
+
+| Variable | Exemple |
+|---|---|
+| `RESEND_API_KEY` (secret) | clé créée sur resend.com |
+| `CONTACT_TO` | `contact@agence-confluence.com` |
+| `CONTACT_FROM` | `Site Confluence <site@agence-confluence.com>` (domaine vérifié chez Resend, réglage DNS) |
+
+Sur GitHub Pages (aperçu), le formulaire ne peut pas fonctionner : il affiche le message de secours.
+
+## Mesure d'audience : Umami
+
+Sans cookie, donc sans bandeau. Créer le site sur cloud.umami.is, puis définir la variable `PUBLIC_UMAMI_ID` (l'identifiant du site) dans Cloudflare.
+Événements suivis : `formulaire-envoye`, `clic-telephone`, `clic-email`, `clic-avis-google`.
+
+## Blog
+
+Un article = un fichier Markdown dans `src/content/blog/` (titre, résumé, date, auteur, catégorie, image, brouillon).
+**Écrire depuis le navigateur** : sur [pagescms.org](https://pagescms.org), se connecter avec GitHub, ouvrir ce dépôt : le formulaire d'article est déjà configuré (`.pages.yml`).
+Enregistrer un article le publie sur le site en une à deux minutes (case « Brouillon » cochée = non publié).
+Images : WebP, environ 1200 × 750 px, moins de 200 Ko.
 
 ## Bibliothèques
 

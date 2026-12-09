@@ -1,0 +1,55 @@
+---
+/** Modèle d'article : généré pour chaque fichier de src/content/blog/. */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import Arrow from "../../components/icons/Arrow.astro";
+import { render } from "astro:content";
+import { ORGANIZATION, SITE_URL, breadcrumbLd, PERSONS } from "../../config/site";
+import { getPosts, postUrl, formatDate, readingTime, type Post } from "../../lib/blog";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((p, i) => ({ params: { slug: p.id }, props: { post: p, more: posts.filter((_, k) => k !== i).slice(0, 2) } }));
+}
+interface Props { post: Post; more: Post[] }
+const { post, more } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+const path = postUrl(post);
+const author = PERSONS.find((p) => p.name === d.author);
+const iso = (x: Date) => x.toISOString().slice(0, 10);
+const jsonLd = [
+  ORGANIZATION,
+  {
+    "@type": "BlogPosting", "@id": `${SITE_URL}${path}#article`, headline: d.title, description: d.description,
+    image: `${SITE_URL}${d.cover}`, datePublished: iso(d.date), dateModified: iso(d.updated ?? d.date),
+    author: author ? { "@id": author["@id"] } : { "@type": "Person", name: d.author },
+    publisher: { "@id": `${SITE_URL}/#agence` }, mainEntityOfPage: `${SITE_URL}${path}`, inLanguage: "fr-FR", articleSection: d.category,
+  },
+  breadcrumbLd([["Accueil", "/"], ["Blog", "/blog/"], [d.title, path]]),
+];
+---
+<BaseLayout title={`${d.title} | Confluence`.length <= 62 ? `${d.title} | Confluence` : d.title} description={d.description} path={path} jsonLd={jsonLd} nav="none" contactId="ar">
+<main id="contenu">
+  <PageHero crumbs={[{ name: "Accueil", href: "/" }, { name: "Blog", href: "/blog/" }, { name: d.category }]} lines={[d.title]} lead={d.description}
+    chips={[d.category, `${readingTime(post.body)} min de lecture`, `Par ${d.author}`]} />
+  <article class="longform post" aria-label={d.title}>
+    <div class="wrap prose">
+      <p class="post-date">Publié le <time datetime={iso(d.date)}>{formatDate(d.date)}</time>{d.updated && <> · mis à jour le <time datetime={iso(d.updated)}>{formatDate(d.updated)}</time></>}</p>
+      <figure class="post-cover"><img src={d.cover} alt={d.coverAlt} width="1200" height="750"></figure>
+      <Content />
+    </div>
+  </article>
+  {more.length > 0 && (
+    <section class="blog wrap" aria-labelledby="more-t">
+      <h2 id="more-t" class="more-t">À lire aussi</h2>
+      <ul class="blog-grid">{more.map((p) => <li class="blog-card"><a href={postUrl(p)}><img src={p.data.cover} alt={p.data.coverAlt} loading="lazy" width="640" height="400"><span class="blog-meta">{p.data.category}</span><h2>{p.data.title}</h2></a></li>)}</ul>
+    </section>
+  )}
+  <section class="rl-cta wrap">
+    <p class="pill">Votre projet</p>
+    <h2>Besoin d’un coup de main <span class="red">pour passer à l’action ?</span></h2>
+    <a class="btn red" href="#contact" data-magnetic=".3">Parlons-en <span class="arr"><Arrow /></span></a>
+  </section>
+</main>
+</BaseLayout>

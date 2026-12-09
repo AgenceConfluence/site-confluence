@@ -1,0 +1,14 @@
+---
+/** Section « méthode » en étapes numérotées, avec contenu libre en dessous (slot). */
+interface Props { id: string; pill: string; title: string; lead?: string; steps: { title: string; text: string }[] }
+const { id, pill, title, lead, steps } = Astro.props;
+---
+<section class="longform" aria-labelledby={id}>
+  <div class="wrap prose">
+    <span class="pill">{pill}</span>
+    <h2 id={id} set:html={title} />
+    {lead && <p>{lead}</p>}
+    <ol class="steps">{steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+    <slot />
+  </div>
+</section>

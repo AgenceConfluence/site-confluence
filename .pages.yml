@@ -1,0 +1,30 @@
+# Configuration de Pages CMS (https://pagescms.org) : éditer le blog depuis le navigateur.
+# Connexion avec le compte GitHub, choisir ce dépôt et la branche du site.
+media:
+  input: public/assets/img/blog
+  output: /assets/img/blog
+  extensions: [webp, jpg, jpeg, png]
+
+content:
+  - name: blog
+    label: Articles du blog
+    type: collection
+    path: src/content/blog
+    filename: "{fields.title}.md"
+    view:
+      fields: [title, date, category, draft]
+      primary: title
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: "Titre (70 caractères max.)", type: string, required: true, pattern: { regex: "^.{1,70}$", message: "70 caractères maximum" } }
+      - { name: description, label: "Résumé pour Google (155 caractères max.)", type: text, required: true, pattern: { regex: "^[\\s\\S]{1,160}$", message: "160 caractères maximum" } }
+      - { name: date, label: "Date de publication", type: date, required: true }
+      - { name: author, label: Auteur, type: select, required: true, options: { values: ["Emilie Dabireau", "Simon Mazaud"] } }
+      - { name: category, label: Catégorie, type: select, required: true, options: { values: ["Réseaux sociaux", "Sites web", "Référencement", "Vie locale"] } }
+      - { name: cover, label: "Image de couverture (WebP, 1200 × 750 conseillé)", type: image, required: true }
+      - { name: coverAlt, label: "Description de l'image (pour l'accessibilité)", type: string, required: true }
+      - { name: draft, label: "Brouillon (non publié)", type: boolean, default: true }
+      - { name: body, label: Article, type: rich-text }

@@ -1,0 +1,72 @@
+---
+/**
+ * Page locale : agence de communication à Pornic, Côte de Jade et Loire-Atlantique.
+ * Coordonnées, horaires, communes et note Google viennent de src/config/site.ts.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Faq from "../components/Faq.astro";
+import GoogleRating from "../components/GoogleRating.astro";
+import Arrow from "../components/icons/Arrow.astro";
+import { faqLd } from "../lib/faq";
+import { ORGANIZATION, SITE_URL, breadcrumbLd, OFFICE_LINE, HOURS, AREAS, PHONES, telHref, MAIL, GOOGLE_REVIEWS } from "../config/site";
+
+const path = "/agence-communication-pornic/";
+const FAQ = [
+  { q: "Où se trouve l’Agence Confluence à Pornic ?", a: `Nos bureaux sont au ${OFFICE_LINE}, sur la Côte de Jade. Nous recevons sur rendez-vous, ${HOURS.days.toLowerCase()} de 8 h 30 à 18 h, et nous nous déplaçons volontiers chez vous.` },
+  { q: "Intervenez-vous dans toute la Loire-Atlantique ?", a: `Oui. Nous accompagnons les entreprises de Pornic et de la Côte de Jade (${AREAS.coteDeJade.slice(1, 6).join(", ")}…) et de toute la Loire-Atlantique, de Nantes à Saint-Nazaire, en passant par Saint-Brevin-les-Pins et La Baule.` },
+  { q: "Pourquoi choisir une agence de communication locale ?", a: "Parce que nous connaissons vos clients : la saisonnalité touristique de la côte, les habitudes des habitants à l’année, les événements locaux. Nous pouvons aussi venir sur place pour un rendez-vous, un tournage ou une séance photo, sans frais de déplacement démesurés." },
+  { q: "Quels types d’entreprises accompagnez-vous ?", a: "Commerces, restaurants, hébergements et acteurs du tourisme, artisans et entreprises du bâtiment, professions libérales, associations et collectivités. Nos réalisations couvrent aussi bien la gestion des réseaux sociaux que la création de sites web." },
+];
+const jsonLd = [
+  ORGANIZATION,
+  { "@type": "WebPage", "@id": `${SITE_URL}${path}`, url: `${SITE_URL}${path}`, name: "Agence de communication digitale à Pornic", about: { "@id": `${SITE_URL}/#agence` }, isPartOf: { "@id": `${SITE_URL}/#site` } },
+  faqLd(FAQ),
+  breadcrumbLd([["Accueil", "/"], ["Agence à Pornic", path]]),
+];
+---
+<BaseLayout
+  title="Agence de communication à Pornic, Côte de Jade | Confluence"
+  description="Agence de communication digitale à Pornic : réseaux sociaux, sites web et Meta Ads pour les entreprises de la Côte de Jade et de toute la Loire-Atlantique."
+  path={path} jsonLd={jsonLd} nav="none" contactId="lp"
+>
+<main id="contenu">
+  <PageHero crumbs={[{ name: "Accueil", href: "/" }, { name: "Agence à Pornic" }]} lines={["Votre agence de", 'communication <span class="accent">à Pornic.</span>']}
+    lead="Réseaux sociaux, sites web et publicité en ligne pour les entreprises de Pornic, de la Côte de Jade et de toute la Loire-Atlantique. Une équipe sur place, qui connaît votre territoire et vos clients."
+    chips={["Pornic", "Côte de Jade", "Pays de Retz", "Loire-Atlantique"]} cta="Prendre rendez-vous" />
+
+  <section class="longform" aria-labelledby="lp-local">
+    <div class="wrap prose">
+      <span class="pill">Ancrés sur la côte</span>
+      <h2 id="lp-local">Une agence de communication digitale <span class="red">au cœur de la Côte de Jade.</span></h2>
+      <p>L’Agence Confluence est née entre Les Moutiers-en-Retz et Pornic, où ses deux fondateurs, Emilie Dabireau et Simon Mazaud, ont grandi. Nos bureaux sont aujourd’hui à Pornic, au {OFFICE_LINE}. Nous accompagnons les entreprises qui veulent être visibles et trouvées, sur les réseaux sociaux comme sur Google et dans les assistants IA.</p>
+      <p>Travailler avec une agence locale, c’est se voir en vrai : un rendez-vous dans nos bureaux ou dans les vôtres, une séance photo sur le port, un tournage dans votre boutique ou sur votre chantier. C’est aussi parler à des gens qui connaissent la vie de la côte, le rythme des saisons et ce qui fait venir les clients en juillet comme en novembre.</p>
+
+      <h2>Ce que nous faisons pour les entreprises du 44</h2>
+      <h3>Réseaux sociaux et publicité Meta</h3>
+      <p>Audit, stratégie, création de contenus, gestion de vos comptes Instagram, Facebook et LinkedIn, et campagnes publicitaires ciblées sur Pornic, la Côte de Jade ou toute la Loire-Atlantique. <a href="/reseaux-sociaux/">Voir nos services réseaux sociaux</a>.</p>
+      <h3>Création et refonte de sites web</h3>
+      <p>Des sites sur mesure conçus avec l’intelligence artificielle, rapides et pensés pour le référencement local, et la maintenance des sites Webflow existants. <a href="/services-web/">Voir nos services web</a>.</p>
+      <h3>Référencement local et visibilité dans les IA</h3>
+      <p>Fiche Google Business Profile, avis clients, pages optimisées pour « votre métier + votre ville » et données structurées : nous travaillons pour que votre entreprise apparaisse quand un habitant ou un vacancier cherche vos services, sur Google comme dans ChatGPT, Perplexity ou Gemini.</p>
+
+      <h2>Les communes où nous intervenons</h2>
+      <p><strong>Sur la Côte de Jade et dans le Pays de Retz :</strong> {AREAS.coteDeJade.join(", ")}.</p>
+      <p><strong>Dans le reste de la Loire-Atlantique :</strong> {AREAS.loireAtlantique.join(", ")} et toutes les communes du département. Nous travaillons aussi à distance avec des clients partout en France.</p>
+
+      <h2>Nous rencontrer</h2>
+      <ul>
+        <li><strong>Adresse :</strong> {OFFICE_LINE}, sur rendez-vous</li>
+        <li><strong>Horaires :</strong> {HOURS.days.toLowerCase()}, de 8 h 30 à 18 h</li>
+        <li><strong>Téléphone :</strong> {PHONES.map((p, i) => <>{i > 0 && " ou "}<a href={telHref(p)} data-umami-event="clic-telephone">{p}</a></>)}</li>
+        <li><strong>E-mail :</strong> <a href={`mailto:${MAIL}`} data-umami-event="clic-email">{MAIL}</a></li>
+        <li><strong>Fiche Google :</strong> <a href={GOOGLE_REVIEWS.url} target="_blank" rel="noopener">voir l’itinéraire et les avis</a></li>
+      </ul>
+      <GoogleRating />
+      <p><a class="btn red" href="#contact" data-magnetic=".2">Parler de mon projet <span class="arr"><Arrow /></span></a></p>
+    </div>
+  </section>
+
+  <Faq items={FAQ} title='Votre agence <span class="red">à Pornic</span>' id="faq-lp" />
+</main>
+</BaseLayout>

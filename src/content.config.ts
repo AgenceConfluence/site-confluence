@@ -42,4 +42,26 @@ const realisations = defineCollection({
   }),
 });
 
-export const collections = { realisations };
+/**
+ * Blog : un article = un fichier Markdown dans src/content/blog/.
+ * Se modifie aussi depuis le navigateur avec Pages CMS (configuration : .pages.yml).
+ */
+const blog = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/blog" }),
+  schema: z.object({
+    title: z.string().max(70),
+    /** Résumé affiché dans la liste et sur Google (155 caractères maximum). */
+    description: z.string().max(160),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    author: z.enum(["Emilie Dabireau", "Simon Mazaud"]),
+    category: z.enum(["Réseaux sociaux", "Sites web", "Référencement", "Vie locale"]),
+    /** Image de couverture (dans public/assets/img/blog/ ou ailleurs dans public/). */
+    cover: z.string(),
+    coverAlt: z.string(),
+    /** true = brouillon, non publié. */
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { realisations, blog };

@@ -1,0 +1,14 @@
+---
+/**
+ * Bloc FAQ (accordéons). Les mêmes questions doivent être passées au JSON-LD de la page
+ * avec `faqLd(items)` (src/lib/faq.ts) : Google et les assistants IA les lisent.
+ */
+interface Props { items: { q: string; a: string }[]; title?: string; note?: string; id?: string }
+const { items, title = 'Questions <span class="red">fréquentes</span>', note = "Une autre question ? Écrivez-nous, nous vous répondons avec plaisir.", id = "faq" } = Astro.props;
+---
+<section class="faq" id={id} aria-labelledby={`${id}-title`}>
+  <div class="wrap faq-grid">
+    <div><span class="pill" style="margin-bottom:22px">FAQ</span><h2 id={`${id}-title`} data-lines set:html={title} /><p class="note">{note} <a href="#contact">Nous contacter</a></p></div>
+    <div data-stagger>{items.map((it, i) => <details open={i === 0}><summary>{it.q}<i aria-hidden="true"></i></summary><p>{it.a}</p></details>)}</div>
+  </div>
+</section>

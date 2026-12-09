@@ -3,16 +3,17 @@
 À suivre pour ce site et pour chaque site client. Cocher au fur et à mesure.
 
 ## Bloquant (le site ne part pas en ligne sans)
-- [ ] **Formulaire de contact branché et testé** : un vrai message reçu dans la boîte de l'agence. Aujourd'hui il est en mode démo et n'envoie rien.
-- [ ] **Mentions légales : hébergeur à jour.** La page indique encore Webflow, Inc. ; mettre le nouvel hébergeur (Netlify, Inc. ou Cloudflare, Inc.) avec son adresse.
-- [ ] **Politique de confidentialité à jour** : remplacer Webflow (hébergement + réception des messages) par le nouveau prestataire et l'outil du formulaire.
+- [ ] **Formulaire testé en ligne** : variables Resend renseignées dans Cloudflare, un vrai message reçu dans la boîte de l'agence.
+- [ ] Identifiant Umami renseigné (`PUBLIC_UMAMI_ID`) et objectifs visibles dans Umami.
+- [ ] Mentions légales et politique de confidentialité relues (Cloudflare, Resend, Umami déjà indiqués).
 - [ ] `npm run check` passe sans erreur.
 
 ## Domaine et référencement
 - [ ] Un seul domaine principal (`https://www.agence-confluence.com/`), les autres (.fr, sans www) redirigés en **301**.
 - [ ] HTTPS actif.
 - [ ] Site déclaré dans **Google Search Console**, `sitemap.xml` soumis.
-- [ ] Fiche **Google Business Profile** à jour (adresse, horaires, lien vers le site).
+- [ ] Fiche **Google Business Profile** à jour : adresse Pornic à Pornic, horaires, lien vers le site.
+- [ ] Adresse mise à jour sur PagesJaunes, Societe.com, LinkedIn, Instagram, Facebook (elles indiquent encore Saint-Avé / Vannes).
 - [ ] Les anciennes adresses du site Webflow qui changent sont redirigées en 301 vers les nouvelles.
 
 ## Contrôles visuels (ordinateur + téléphone)

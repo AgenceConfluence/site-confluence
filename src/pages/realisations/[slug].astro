@@ -53,7 +53,7 @@ const jsonLd = [
   </PageHero>
 
   <section class="cs-intro wrap" aria-labelledby="mi-t">
-    <div class="cs-text"><p class="pill">La mission</p><h2 id="mi-t" data-lines>Ce que nous avons <span class="red">fait ensemble.</span></h2><p>{d.intro}</p></div>
+    <div class="cs-text"><p class="pill">La mission</p><h2 id="mi-t" data-lines>{d.past ? <>Ce que nous avons <span class="red">fait ensemble.</span></> : <>Ce que nous <span class="red">faisons ensemble.</span></>}</h2><p>{d.intro}</p></div>
     <aside class="cs-facts" data-reveal>
       {d.media
         ? <span class:list={["cs-logo", { dark: d.media === "vc" }]}><img src={`/assets/img/rl/${clientLogo(r)}`} alt="" loading="lazy"></span>

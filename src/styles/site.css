@@ -1500,3 +1500,17 @@ html.rm .ab-plus svg{animation:none}
 .hl{color:var(--ink);font-weight:600;background:linear-gradient(var(--blue),var(--blue)) 0 88%/100% 38% no-repeat}
 /* Visuel collant des services : toujours visible en entier, même sur un écran d'ordinateur portable */
 .svc-media{width:min(100%,calc((100vh - 140px) * .8));max-height:calc(100vh - 140px);margin-inline:auto}
+.lp-site .lp-shot{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.mx-scr>img{height:100%;object-fit:cover;object-position:top center}
+
+/* ---------- Réalisations : retouches V8 ---------- */
+/* guillemet : le texte démarre sous le guillemet, plus jamais collé à lui */
+.cs-q{padding-top:clamp(70px,7vw,96px)}
+/* rond rouge du haut de page : toujours entier, derrière le visuel */
+.page-hero.has-vis .s-red{top:clamp(96px,14vh,150px);right:-5vw;width:min(24vw,300px);height:min(24vw,300px)}
+/* lien « Voir le site » des entités : flèche alignée et animée comme les autres boutons */
+.cs-ent a{line-height:1;align-items:center}
+.cs-ent a .arr{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;transition:transform .5s var(--ease),background .3s}
+.cs-ent a .arr svg{width:14px;display:block}
+.cs-ent a:hover .arr,.cs-ent a:focus-visible .arr{transform:rotate(-45deg)}
+.cs-ent a:hover{text-decoration:underline;text-underline-offset:4px}

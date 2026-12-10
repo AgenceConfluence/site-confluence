@@ -39,6 +39,10 @@ const realisations = defineCollection({
     gallery: z.array(z.enum(["reel", "post", "print", "ad", "report", "mail", "postcard", "story", "page", "mobile"])).optional(),
     /** true = pas de galerie du tout. */
     nogal: z.boolean().optional(),
+    /** Capture du site affichée dans l'ordinateur de la maquette « site » (dans public/assets/img/). */
+    screen: z.string().optional(),
+    /** true = mission terminée : « Ce que nous avons fait » au lieu de « Ce que nous faisons ». */
+    past: z.boolean().optional(),
   }),
 });
 

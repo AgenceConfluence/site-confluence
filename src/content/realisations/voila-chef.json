@@ -1,5 +1,5 @@
 {
-  "order": 4,
+  "order": 3,
   "name": "VoilaChef",
   "short": "VoilaChef",
   "media": "vc",
@@ -36,13 +36,13 @@
   "nogal": true,
   "quotes": [
     {
-      "text": "Émilie et Simon de l’agence Confluence nous accompagnent au quotidien dans le montage de nos campagnes d’emailing. Toujours disponibles, réactifs et de très bon conseil, ils font preuve d’un grand professionnalisme et d’un réel sérieux dans leur travail. C’est un vrai plaisir de collaborer avec eux 🙏",
-      "author": "Fleur Porter",
+      "text": "Nous travaillons avec l’agence Confluence pour accompagner le développement de nos campagnes d’emailing chez VoilaChef, et nous sommes ravis de cette collaboration ! Au-delà de leur professionnalisme et de leur grande réactivité, nous apprécions particulièrement leur disponibilité, la pertinence de leurs conseils et leur implication dans nos projets. Une équipe sérieuse, à l’écoute et toujours force de proposition. Un vrai plaisir de travailler ensemble au quotidien !",
+      "author": "Sophie Dubost",
       "org": "VoilaChef"
     },
     {
-      "text": "Nous travaillons avec l’agence Confluence pour accompagner le développement de nos campagnes d’emailing chez VoilaChef, et nous sommes ravis de cette collaboration ! Au-delà de leur professionnalisme et de leur grande réactivité, nous apprécions particulièrement leur disponibilité, la pertinence de leurs conseils et leur implication dans nos projets. Une équipe sérieuse, à l’écoute et toujours force de proposition. Un vrai plaisir de travailler ensemble au quotidien !",
-      "author": "Sophie Dubost",
+      "text": "Émilie et Simon de l’agence Confluence nous accompagnent au quotidien dans le montage de nos campagnes d’emailing. Toujours disponibles, réactifs et de très bon conseil, ils font preuve d’un grand professionnalisme et d’un réel sérieux dans leur travail. C’est un vrai plaisir de collaborer avec eux 🙏",
+      "author": "Fleur Porter",
       "org": "VoilaChef"
     }
   ]

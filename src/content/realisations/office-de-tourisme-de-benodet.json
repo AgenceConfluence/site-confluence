@@ -1,6 +1,6 @@
 {
-  "order": 6,
-  "name": "Office de tourisme de Bénodet",
+  "order": 1,
+  "name": "Office de Tourisme de Bénodet",
   "short": "Bénodet",
   "media": "ben",
   "logo": "cl-benodet.webp",
@@ -30,8 +30,8 @@
     "label": "Découvrir Bénodet",
     "href": "https://www.benodet.fr/"
   },
-  "lead": "Reprise du community management sur Facebook et Instagram, création éditoriale et visuelle (posts, carrousels, reels) et conception d’une opération de communication participative reliant les communautés en ligne à l’Office de tourisme de Bénodet.",
-  "intro": "Pour l’Office de tourisme de Bénodet, nous avons repris l’animation des réseaux sociaux Facebook et Instagram, en assurant la création éditoriale et visuelle des publications : posts, carrousels, reels et autres contenus valorisant la destination. En parallèle, nous avons imaginé une opération participative autour de la création d’une carte postale de Bénodet, invitant les communautés à choisir leur visuel préféré avant de retrouver leur carte postale gratuitement à l’Office de tourisme. Une manière de prolonger l’expérience digitale jusque dans la destination.",
+  "lead": "Reprise du community management sur Facebook et Instagram, création éditoriale et visuelle (posts, carrousels, reels) et conception d’une opération de communication participative reliant les communautés en ligne à l’Office de Tourisme de Bénodet.",
+  "intro": "Pour l’Office de Tourisme de Bénodet, nous avons repris l’animation des réseaux sociaux Facebook et Instagram, en assurant la création éditoriale et visuelle des publications : posts, carrousels, reels et autres contenus valorisant la destination. En parallèle, nous avons imaginé une opération participative autour de la création d’une carte postale de Bénodet, invitant les communautés à choisir leur visuel préféré avant de retrouver leur carte postale gratuitement à l’Office de Tourisme. Une manière de prolonger l’expérience digitale jusque dans la destination.",
   "items": [
     {
       "title": "Community management",
@@ -43,14 +43,15 @@
     },
     {
       "title": "Opération participative",
-      "text": "Conception d’une opération invitant les abonnés à élire leur carte postale de Bénodet, ensuite imprimée et distribuée gratuitement à l’Office de tourisme."
+      "text": "Conception d’une opération invitant les abonnés à élire leur carte postale de Bénodet, ensuite imprimée et distribuée gratuitement à l’Office de Tourisme."
     }
   ],
   "quotes": [
     {
       "text": "L’agence Confluence nous a appuyé dans le déploiement de nos réseaux sociaux lors d’une période très chargée pour notre équipe et notre structure.\nNous avions la chance de connaître déjà Emilie et son professionnalisme. C’est donc naturellement que nous l’avons contacté pour qu’elle puisse nous aider.\nCe fut un vrai plaisir de travailler à nouveau avec elle. Nous saluons sa disponibilité, son dynamisme, sa créativité et son excellente maîtrise des réseaux. Grâce à elle, notre équipe a pu se décharger le temps de traiter de gros dossiers et observer les excellentes performances obtenues.\nMerci à l’agence Confluence :)",
       "author": "",
-      "org": "Office de tourisme de Bénodet"
+      "org": "Office de Tourisme de Bénodet"
     }
-  ]
+  ],
+  "past": true
 }

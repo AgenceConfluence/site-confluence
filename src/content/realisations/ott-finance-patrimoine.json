@@ -2,10 +2,10 @@
   "order": 7,
   "name": "Ott Finance Patrimoine",
   "short": "Ott Finance Patrimoine",
-  "logo": "cl-ott.webp",
+  "logo": "rl/ott-logo.webp",
   "c": "#c39a3e",
   "t": "#f6f0e2",
-  "place": "Pornic",
+  "place": "Pornic, Loire-Atlantique",
   "cats": [
     "web"
   ],
@@ -37,16 +37,17 @@
       "text": "Une mission ponctuelle, de la conception à la mise en ligne."
     }
   ],
-  "gallery": [
-    "page",
-    "page",
-    "mobile"
-  ],
   "quotes": [
     {
       "text": "L’Agence Confluence a réalisé mon site web dédié au conseil et à la gestion de patrimoine. Une équipe professionnelle, à l’écoute, qui a parfaitement compris mes attentes et m’a accompagné avec des conseils pertinents tout au long du projet. Le résultat est moderne, soigné et totalement conforme à mes exigences.",
       "author": "",
       "org": "Ott Finance Patrimoine"
     }
-  ]
+  ],
+  "url": {
+    "label": "Découvrir Ott Finance Patrimoine",
+    "href": "https://ott-finance-patrimoine.webflow.io/"
+  },
+  "media": "ott",
+  "screen": "rl/ott-site.webp"
 }

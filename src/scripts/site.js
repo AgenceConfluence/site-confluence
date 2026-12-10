@@ -323,7 +323,17 @@
     const rect = (x, y, w, h, c) => { cx.fillStyle = c; cx.fillRect(x, y, w, h); };
     const gull = (x, y, s, f) => { cx.beginPath(); cx.moveTo(x - s, y); cx.quadraticCurveTo(x - s * .5, y - s * (.4 + f * .5), x, y); cx.quadraticCurveTo(x + s * .5, y - s * (.4 + f * .5), x + s, y); cx.strokeStyle = INK; cx.lineWidth = 2; cx.lineCap = "round"; cx.stroke(); };
     // les escales : chacune posée sur l'horizon (couche 0), dessinée en aplats
+    const FD = getComputedStyle(d.documentElement).getPropertyValue("--f-display") || "sans-serif";
     const L = [
+      (x, y, s) => { // boussole flottante : trouver le cap (audit et stratégie)
+        const bo = Math.sin(t * 1.6) * s * .03, cy = y - s * .32 + bo, r = s * .36;
+        cx.beginPath(); cx.ellipse(x, y + s * .02, r * 1.05, r * .22, 0, Math.PI, 0); cx.fillStyle = "#b48a5a"; cx.fill();
+        circ(x, cy, r * 1.08, "#b48a5a"); circ(x, cy, r, P); cx.beginPath(); cx.arc(x, cy, r * .86, 0, Math.PI * 2); cx.strokeStyle = BD; cx.lineWidth = 2; cx.stroke();
+        cx.fillStyle = INK; cx.font = `700 ${s * .11}px ${FD}`; cx.textAlign = "center"; cx.textBaseline = "middle";
+        [["N", 0, -1], ["E", 1, 0], ["S", 0, 1], ["O", -1, 0]].forEach(([l, dx, dy]) => cx.fillText(l, x + dx * r * .7, cy + dy * r * .7));
+        const a = Math.sin(t * .8) * .35 + Math.sin(t * 2.3) * .06; cx.save(); cx.translate(x, cy); cx.rotate(a);
+        cx.beginPath(); cx.moveTo(0, -r * .58); cx.lineTo(r * .1, 0); cx.lineTo(-r * .1, 0); cx.closePath(); cx.fillStyle = R; cx.fill();
+        cx.beginPath(); cx.moveTo(0, r * .58); cx.lineTo(r * .1, 0); cx.lineTo(-r * .1, 0); cx.closePath(); cx.fillStyle = INK; cx.fill(); cx.restore(); circ(x, cy, r * .06, INK); },
       (x, y, s) => { // phare : voir clair (audit)
         cx.beginPath(); cx.moveTo(x - s * .14, y); cx.lineTo(x - s * .09, y - s * .9); cx.lineTo(x + s * .09, y - s * .9); cx.lineTo(x + s * .14, y); cx.closePath(); cx.fillStyle = P; cx.fill();
         for (let k = 0; k < 3; k++) { const a = y - s * (.12 + k * .26), b2 = a - s * .12, wA = s * (.135 - k * .016), wB = s * (.125 - k * .016); cx.beginPath(); cx.moveTo(x - wA, a); cx.lineTo(x - wB, b2); cx.lineTo(x + wB, b2); cx.lineTo(x + wA, a); cx.fill(); cx.fillStyle = R; cx.fill(); cx.fillStyle = P; }
@@ -331,41 +341,41 @@
         cx.beginPath(); cx.moveTo(x - s * .16, y - s * 1.02); cx.lineTo(x, y - s * 1.16); cx.lineTo(x + s * .16, y - s * 1.02); cx.fillStyle = R; cx.fill();
         const a2 = t * .9; cx.save(); cx.globalAlpha = .22; cx.beginPath(); cx.moveTo(x, y - s * .96); cx.lineTo(x + Math.cos(a2) * s * 2.2, y - s * .96 - s * .25); cx.lineTo(x + Math.cos(a2) * s * 2.2, y - s * .96 + s * .25); cx.fillStyle = "#FFD37A"; cx.fill(); cx.restore();
         cx.beginPath(); cx.ellipse(x, y + s * .02, s * .42, s * .1, 0, Math.PI, 0); cx.fillStyle = "#8d8a80"; cx.fill(); },
-      (x, y, s) => { // bouée à fanion : on vous accompagne
-        const bo = Math.sin(t * 2) * s * .03; cx.save(); cx.translate(x, y + bo); cx.rotate(Math.sin(t * 1.6) * .08);
-        cx.beginPath(); cx.moveTo(-s * .22, 0); cx.lineTo(-s * .12, -s * .45); cx.lineTo(s * .12, -s * .45); cx.lineTo(s * .22, 0); cx.closePath(); cx.fillStyle = R; cx.fill();
-        rect(-s * .17, -s * .26, s * .34, s * .08, P); rect(-s * .015, -s * .85, s * .03, s * .42, INK);
-        cx.beginPath(); cx.moveTo(s * .015, -s * .85); cx.quadraticCurveTo(s * .2, -s * (.8 + Math.sin(t * 5) * .03), s * .34, -s * .76); cx.lineTo(s * .015, -s * .66); cx.fillStyle = B; cx.fill(); cx.restore(); },
-      (x, y, s) => { // port : on tient la barre (gestion)
-        rect(x - s * .9, y - s * .18, s * 1.8, s * .07, "#b48a5a"); for (let k = -4; k <= 4; k++) rect(x + k * s * .2 - s * .02, y - s * .18, s * .04, s * .3, "#8a6640");
-        [[-.55, R, .75], [-.05, INK, .95], [.48, B, .7]].forEach(([o, c, z], k) => { const bx = x + o * s, by = y - s * .22 + Math.sin(t * 1.8 + k) * s * .02;
-          cx.beginPath(); cx.moveTo(bx - s * .2 * z, by); cx.lineTo(bx + s * .2 * z, by); cx.lineTo(bx + s * .14 * z, by + s * .1 * z); cx.lineTo(bx - s * .14 * z, by + s * .1 * z); cx.fillStyle = INK; cx.fill();
-          rect(bx - s * .008, by - s * .55 * z, s * .016, s * .55 * z, INK); cx.beginPath(); cx.moveTo(bx + s * .01, by - s * .52 * z); cx.lineTo(bx + s * .2 * z, by - s * .04); cx.lineTo(bx + s * .01, by - s * .04); cx.fillStyle = c === INK ? P : c; cx.fill(); });
-        cx.beginPath(); cx.moveTo(x + s * .72, y - s * .18); cx.lineTo(x + s * .72, y - s * .6); cx.strokeStyle = INK; cx.lineWidth = 2; cx.stroke(); },
       (x, y, s) => { // banc de poissons qui sautent : toucher votre public (campagnes)
         for (let k = 0; k < 4; k++) { const ph = ((t * .45 + k * .27) % 1), fx = x + (k - 1.5) * s * .32 + (ph - .5) * s * .5, fy = y - Math.sin(ph * Math.PI) * s * (.55 + k % 2 * .2);
           const ang = Math.cos(ph * Math.PI) * -.9; cx.save(); cx.translate(fx, fy); cx.rotate(ang);
           cx.beginPath(); cx.ellipse(0, 0, s * .13, s * .055, 0, 0, Math.PI * 2); cx.fillStyle = k % 2 ? R : "#4f7fa6"; cx.fill();
           cx.beginPath(); cx.moveTo(-s * .11, 0); cx.lineTo(-s * .2, -s * .06); cx.lineTo(-s * .2, s * .06); cx.closePath(); cx.fill(); circ(s * .07, -s * .012, s * .012, P); cx.restore();
           if (ph < .12 || ph > .88) { const q = ph < .5 ? ph : 1 - ph; cx.beginPath(); cx.arc(fx, y + 2, s * .08 * (1 - q * 8) + 1, Math.PI, 0); cx.strokeStyle = P; cx.lineWidth = 2; cx.stroke(); } } },
-      (x, y, s) => { // île déserte et volcan : de nouveaux horizons (formations)
-        cx.beginPath(); cx.moveTo(x - s * .55, y - s * .12); cx.lineTo(x - s * .12, y - s * .78); cx.lineTo(x + s * .04, y - s * .78); cx.lineTo(x + s * .42, y - s * .12); cx.closePath(); cx.fillStyle = "#9a6b4f"; cx.fill();
-        cx.beginPath(); cx.moveTo(x - s * .12, y - s * .78); cx.lineTo(x - s * .07, y - s * .6); cx.lineTo(x - s * .02, y - s * .7); cx.lineTo(x + s * .04, y - s * .78); cx.closePath(); cx.fillStyle = R; cx.fill();
-        for (let k = 0; k < 3; k++) { const ph = (t * .25 + k / 3) % 1; cx.save(); cx.globalAlpha = .75 * (1 - ph); circ(x - s * .04 + Math.sin(ph * 5 + k) * s * .06 + ph * s * .25, y - s * (.85 + ph * .55), s * (.06 + ph * .1), "#e9e4da"); cx.restore(); }
-        cx.beginPath(); cx.ellipse(x + s * .05, y + s * .02, s * 1.05, s * .22, 0, Math.PI, 0); cx.fillStyle = SAND; cx.fill(); cx.strokeStyle = P; cx.lineWidth = 2.5; cx.stroke();
-        const px = x + s * .62, py = y - s * .14, sw = Math.sin(t * 1.3) * .06; cx.beginPath(); cx.moveTo(px, py); cx.quadraticCurveTo(px + s * .08, py - s * .35, px - s * .02 + sw * s, py - s * .62); cx.strokeStyle = "#8a6640"; cx.lineWidth = s * .045; cx.lineCap = "round"; cx.stroke();
-        for (let k = 0; k < 5; k++) { const a = -2.6 + k * .55 + sw; cx.beginPath(); cx.moveTo(px - s * .02 + sw * s, py - s * .62); cx.quadraticCurveTo(px + Math.cos(a) * s * .2 + sw * s, py - s * .7 + Math.sin(a) * s * .15, px + Math.cos(a) * s * .32 + sw * s, py - s * .58 + Math.sin(a) * s * .2 + s * .1); cx.strokeStyle = "#5f8f6a"; cx.lineWidth = s * .05; cx.stroke(); }
-        circ(px + s * .03, py - s * .58, s * .035, "#8a6640"); },
+      (x, y, s) => { // sous-marin et sonar : repérer vos cibles (campagnes)
+        const bo = Math.sin(t * 1.2) * s * .02, sy = y + s * .02 + bo;
+        for (let k = 0; k < 3; k++) { const ph = (t * .5 + k / 3) % 1; cx.save(); cx.globalAlpha = (1 - ph) * .7; cx.beginPath(); cx.arc(x + s * .15, sy - s * .62, s * (.1 + ph * 1.1), -Math.PI * .95, -Math.PI * .05); cx.strokeStyle = R; cx.lineWidth = 2.5; cx.stroke(); cx.restore(); }
+        rect(x + s * .12, sy - s * .62, s * .05, s * .34, INK); rect(x + s * .12, sy - s * .64, s * .14, s * .05, INK);
+        cx.beginPath(); cx.moveTo(x - s * .22, sy - s * .14); cx.lineTo(x - s * .16, sy - s * .34); cx.lineTo(x + s * .28, sy - s * .34); cx.lineTo(x + s * .32, sy - s * .14); cx.closePath(); cx.fillStyle = "#f2b81d"; cx.fill();
+        cx.beginPath(); cx.ellipse(x, sy, s * .7, s * .2, 0, Math.PI, 0); cx.fillStyle = "#f2b81d"; cx.fill();
+        for (let k = 0; k < 3; k++) { circ(x - s * .38 + k * s * .22, sy - s * .08, s * .045, P); cx.beginPath(); cx.arc(x - s * .38 + k * s * .22, sy - s * .08, s * .045, 0, Math.PI * 2); cx.strokeStyle = INK; cx.lineWidth = 2; cx.stroke(); }
+        rect(x - s * .78, sy - s * .12, s * .1, s * .12, INK); },
+      (x, y, s) => { // petit bateau qui devient grand : progresser (formations)
+        const near = Math.max(0, 1 - Math.abs(cam - 4) * 1.1), g = .35 + .75 * (near * near * (3 - 2 * near)) + Math.sin(t * 1.6) * .02;
+        const z = s * g * 1.1, rk = Math.sin(t * 1.7) * .06; cx.save(); cx.translate(x, y + z * .05); cx.rotate(rk);
+        cx.beginPath(); cx.moveTo(-z * .45, -z * .1); cx.lineTo(z * .45, -z * .1); cx.lineTo(z * .32, z * .08); cx.lineTo(-z * .32, z * .08); cx.closePath(); cx.fillStyle = "#4f7fa6"; cx.fill();
+        rect(-z * .45, -z * .14, z * .9, z * .05, P);
+        rect(-z * .015, -z * 1.05, z * .03, z * .95, INK);
+        cx.beginPath(); cx.moveTo(z * .02, -z * 1.02); cx.quadraticCurveTo(z * .42, -z * .55, z * .38, -z * .16); cx.lineTo(z * .02, -z * .16); cx.closePath(); cx.fillStyle = P; cx.fill();
+        cx.beginPath(); cx.moveTo(-z * .02, -z * .9); cx.lineTo(-z * .3, -z * .18); cx.lineTo(-z * .02, -z * .18); cx.closePath(); cx.fillStyle = B; cx.fill();
+        cx.beginPath(); cx.moveTo(z * .015, -z * 1.05); cx.lineTo(z * .16, -z * 1.0); cx.lineTo(z * .015, -z * .95); cx.fillStyle = R; cx.fill(); cx.restore(); },
       (x, y, s) => { // bouée de sauvetage : aide à la demande
         const bo = Math.sin(t * 1.9) * s * .04, cy = y - s * .12 + bo; cx.save(); cx.translate(x, cy); cx.rotate(t * .3);
         for (let k = 0; k < 8; k++) { cx.beginPath(); cx.arc(0, 0, s * .34, k * Math.PI / 4, (k + 1) * Math.PI / 4); cx.arc(0, 0, s * .17, (k + 1) * Math.PI / 4, k * Math.PI / 4, true); cx.closePath(); cx.fillStyle = k % 2 ? P : R; cx.fill(); }
         cx.restore(); },
-      (x, y, s) => { // plage et parasol : sérénité (remplacement d'urgence)
-        cx.beginPath(); cx.ellipse(x, y + s * .03, s * 1.2, s * .2, 0, Math.PI, 0); cx.fillStyle = SAND; cx.fill();
-        rect(x - s * .01, y - s * .8, s * .025, s * .78, INK);
-        cx.save(); cx.translate(x, y - s * .8); cx.rotate(-.12 + Math.sin(t * 1.2) * .03); for (let k = 0; k < 6; k++) { cx.beginPath(); cx.moveTo(0, 0); cx.arc(0, 0, s * .55, Math.PI + k * Math.PI / 6, Math.PI + (k + 1) * Math.PI / 6); cx.closePath(); cx.fillStyle = k % 2 ? P : R; cx.fill(); } cx.restore();
-        rect(x + s * .2, y - s * .14, s * .5, s * .1, B); rect(x + s * .2, y - s * .2, s * .14, s * .08, BD);
-        circ(x - s * .5, y - s * .1, s * .08, "#FFD37A"); }
+      (x, y, s) => { // radeau : on prend le relais (remplacement d'urgence)
+        const bo = Math.sin(t * 1.5) * s * .03, rk = Math.sin(t * 1.1) * .07; cx.save(); cx.translate(x, y + bo); cx.rotate(rk);
+        for (let k = -3; k <= 3; k++) { cx.beginPath(); cx.ellipse(k * s * .13, -s * .02, s * .065, s * .07, 0, 0, Math.PI * 2); cx.fillStyle = k % 2 ? "#b48a5a" : "#9a7448"; cx.fill(); }
+        rect(-s * .46, -s * .06, s * .92, s * .03, "#6e5232");
+        rect(-s * .015, -s * .78, s * .03, s * .74, "#6e5232");
+        cx.beginPath(); cx.moveTo(s * .015, -s * .74); cx.lineTo(s * .36, -s * .4); cx.lineTo(s * .015, -s * .16); cx.closePath(); cx.fillStyle = P; cx.fill();
+        cx.beginPath(); cx.moveTo(s * .015, -s * .78); cx.lineTo(s * (.2 + Math.sin(t * 6) * .02), -s * .74); cx.lineTo(s * .015, -s * .69); cx.fillStyle = R; cx.fill();
+        rect(-s * .34, -s * .2, s * .14, s * .14, R); rect(-s * .31, -s * .26, s * .08, s * .06, INK); cx.restore(); }
     ];
     const draw = () => {
       cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
@@ -386,6 +396,13 @@
       if (boat.complete && boat.naturalWidth) {
         const bx = W * .24 + pmx * W * .1, bw = W * .2, bh = bw * 260 / 240, y = wave(1, bx), sl = Math.atan2(wave(1, bx + 14) - wave(1, bx - 14), 28) + vel * .9 + pmx * .12;
         cx.save(); cx.translate(bx, y + bh * .1); cx.rotate(sl); cx.drawImage(boat, -bw / 2, -bh * .92, bw, bh); cx.restore();
+        // dauphins qui suivent le voilier (escale « gestion complète »)
+        const dg = Math.max(0, 1 - Math.abs(cam - 2) * 1.2);
+        if (dg > .02) for (let k = 0; k < 2; k++) { const ph = (t * .55 + k * .5) % 1, dx = bx + bw * (.55 + k * .6) + (ph - .5) * bw * .5, dy = wave(1, dx) - Math.sin(ph * Math.PI) * bh * .45, ds = bw * .5;
+          cx.save(); cx.globalAlpha = dg; cx.translate(dx, dy); cx.rotate(Math.cos(ph * Math.PI) * .9 - .1);
+          cx.beginPath(); cx.moveTo(-ds * .5, 0); cx.quadraticCurveTo(-ds * .1, -ds * .28, ds * .45, -ds * .02); cx.quadraticCurveTo(ds * .52, ds * .05, ds * .38, ds * .07); cx.quadraticCurveTo(0, ds * .18, -ds * .5, 0); cx.closePath(); cx.fillStyle = "#5f86a8"; cx.fill();
+          cx.beginPath(); cx.moveTo(-ds * .02, -ds * .16); cx.lineTo(ds * .08, -ds * .34); cx.lineTo(ds * .14, -ds * .12); cx.fill();
+          cx.beginPath(); cx.moveTo(-ds * .48, 0); cx.lineTo(-ds * .62, -ds * .1); cx.lineTo(-ds * .58, ds * .08); cx.closePath(); cx.fill(); circ(ds * .3, -ds * .05, ds * .025, INK); cx.restore(); }
       }
       crest(1);
       path(2); cx.fillStyle = "#6f9cc0"; cx.fill(); crest(2);

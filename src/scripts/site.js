@@ -377,6 +377,68 @@
         cx.beginPath(); cx.moveTo(s * .015, -s * .78); cx.lineTo(s * (.2 + Math.sin(t * 6) * .02), -s * .74); cx.lineTo(s * .015, -s * .69); cx.fillStyle = R; cx.fill();
         rect(-s * .34, -s * .2, s * .14, s * .14, R); rect(-s * .31, -s * .26, s * .08, s * .06, INK); cx.restore(); }
     ];
+    // escales de la page Sites web
+    const dolphin = (dx, dy, ang, ds, flex, col) => { cx.save(); cx.translate(dx, dy); cx.rotate(ang);
+      cx.beginPath(); cx.moveTo(-ds * .55, flex * ds * .08); cx.bezierCurveTo(-ds * .3, -ds * .2 + flex * ds * .05, ds * .2, -ds * .24, ds * .46, -ds * .04); cx.quadraticCurveTo(ds * .6, ds * .02, ds * .44, ds * .06);
+      cx.bezierCurveTo(ds * .2, ds * .16, -ds * .2, ds * .14, -ds * .55, flex * ds * .08); cx.closePath(); cx.fillStyle = col; cx.fill();
+      cx.beginPath(); cx.moveTo(ds * .46, -ds * .02); cx.quadraticCurveTo(ds * .3, ds * .08, ds * .05, ds * .09); cx.quadraticCurveTo(ds * .3, ds * .02, ds * .44, ds * .05); cx.fillStyle = "#e9eef2"; cx.fill();
+      cx.beginPath(); cx.moveTo(-ds * .05, -ds * .17); cx.quadraticCurveTo(ds * .02, -ds * .36, ds * .12, -ds * .38); cx.quadraticCurveTo(ds * .08, -ds * .26, ds * .12, -ds * .16); cx.fillStyle = col; cx.fill();
+      cx.save(); cx.translate(-ds * .55, flex * ds * .08); cx.rotate(flex * .5); cx.beginPath(); cx.moveTo(0, 0); cx.quadraticCurveTo(-ds * .1, -ds * .14, -ds * .2, -ds * .16); cx.quadraticCurveTo(-ds * .12, 0, -ds * .2, ds * .16); cx.quadraticCurveTo(-ds * .1, ds * .14, 0, 0); cx.fill(); cx.restore();
+      circ(ds * .3, -ds * .07, ds * .022, INK); cx.restore(); };
+    const splash = (x, y, s, q) => { if (q <= 0) return; cx.save(); cx.globalAlpha = q; for (let k = -2; k <= 2; k++) { const a = -Math.PI / 2 + k * .38, l = s * (.12 + (1 - q) * .1); circ(x + Math.cos(a) * l, y + Math.sin(a) * l * 1.3, s * .025 * (1.2 - Math.abs(k) * .2), P); } cx.restore(); };
+    const LW = [
+      (x, y, s) => { // pieuvre : du sur-mesure, huit bras pour tout faire
+        const cy = y - s * .05 + Math.sin(t * 1.3) * s * .03;
+        for (let k = 0; k < 6; k++) { const side = k < 3 ? -1 : 1, kk = k % 3, bx0 = x + side * s * (.08 + kk * .07);
+          cx.beginPath(); cx.moveTo(bx0, cy); let px = bx0, py = cy;
+          for (let q = 1; q <= 14; q++) { const u = q / 14, w = Math.sin(t * 2.2 + k * 1.3 + u * 5) * s * .09 * u;
+            px = bx0 + side * (u * s * (.35 + kk * .12)) + w; py = cy - Math.sin(u * Math.PI * .9) * s * (.25 + kk * .1) + u * s * .05 + w * .4; cx.lineTo(px, py); }
+          cx.strokeStyle = R; cx.lineWidth = s * (.07 - kk * .01); cx.lineCap = "round"; cx.lineJoin = "round"; cx.stroke(); circ(px, py, s * .02, R); }
+        cx.beginPath(); cx.ellipse(x, cy - s * .32, s * .26, s * .32, 0, Math.PI, 0); cx.lineTo(x + s * .26, cy); cx.lineTo(x - s * .26, cy); cx.closePath(); cx.fillStyle = R; cx.fill();
+        for (let k = 0; k < 4; k++) circ(x - s * .12 + k * s * .09, cy - s * .48 + (k % 2) * s * .06, s * .022, "#c9332a");
+        const bl = (Math.sin(t * .9) > .96) ? .15 : 1; [-1, 1].forEach((e) => { cx.beginPath(); cx.ellipse(x + e * s * .1, cy - s * .2, s * .055, s * .07 * bl, 0, 0, Math.PI * 2); cx.fillStyle = P; cx.fill(); circ(x + e * s * .1 + s * .012, cy - s * .19, s * .028 * Math.min(1, bl * 1.4), INK); });
+        cx.beginPath(); cx.arc(x, cy - s * .1, s * .05, .2, Math.PI - .2); cx.strokeStyle = INK; cx.lineWidth = 2; cx.stroke(); },
+      (x, y, s) => { // dauphins gracieux : une expérience fluide
+        for (let k = 0; k < 3; k++) {
+          const per = 3.2, ph = ((t + k * per / 3) % per) / per; // 0..1 : saut puis plongée sous l'eau
+          const air = ph < .55, u = air ? ph / .55 : (ph - .55) / .45, span = s * 1.5, x0 = x - span * .5 + k * s * .18;
+          let px, py, ang;
+          if (air) { px = x0 + u * span; const h = s * (.75 - k * .12); py = wave(0, px) + s * .05 - Math.sin(u * Math.PI) * h; ang = Math.atan2(-Math.cos(u * Math.PI) * Math.PI * h, span); }
+          else { px = x0 + span + (1 - u) * 0; py = wave(0, px) + s * .3; ang = 0; }
+          if (air) { const flex = Math.sin(u * Math.PI * 2 + k) * .5; dolphin(px, py, ang, s * (.5 - k * .06), flex, k === 1 ? "#4f7fa6" : "#5f86a8"); }
+          splash(x0, wave(0, x0) + s * .03, s, air ? Math.max(0, 1 - u * 6) : Math.max(0, (u - .85) * 6));
+          splash(x0 + span, wave(0, x0 + span) + s * .03, s, air ? Math.max(0, (u - .9) * 10) : Math.max(0, 1 - u * 5));
+        } },
+      (x, y, s) => { // phare : voir clair (audit)
+        cx.beginPath(); cx.moveTo(x - s * .14, y); cx.lineTo(x - s * .09, y - s * .9); cx.lineTo(x + s * .09, y - s * .9); cx.lineTo(x + s * .14, y); cx.closePath(); cx.fillStyle = P; cx.fill();
+        for (let k = 0; k < 3; k++) { const a = y - s * (.12 + k * .26), b2 = a - s * .12, wA = s * (.135 - k * .016), wB = s * (.125 - k * .016); cx.beginPath(); cx.moveTo(x - wA, a); cx.lineTo(x - wB, b2); cx.lineTo(x + wB, b2); cx.lineTo(x + wA, a); cx.fill(); cx.fillStyle = R; cx.fill(); cx.fillStyle = P; }
+        rect(x - s * .12, y - s * 1.02, s * .24, s * .12, INK); circ(x, y - s * .96, s * .05, "#FFD37A");
+        cx.beginPath(); cx.moveTo(x - s * .16, y - s * 1.02); cx.lineTo(x, y - s * 1.16); cx.lineTo(x + s * .16, y - s * 1.02); cx.fillStyle = R; cx.fill();
+        const a2 = t * .9; cx.save(); cx.globalAlpha = .22; cx.beginPath(); cx.moveTo(x, y - s * .96); cx.lineTo(x + Math.cos(a2) * s * 2.2, y - s * .96 - s * .25); cx.lineTo(x + Math.cos(a2) * s * 2.2, y - s * .96 + s * .25); cx.fillStyle = "#FFD37A"; cx.fill(); cx.restore();
+        cx.beginPath(); cx.ellipse(x, y + s * .02, s * .42, s * .1, 0, Math.PI, 0); cx.fillStyle = "#8d8a80"; cx.fill(); },
+      (x, y, s) => { // poisson-lanterne : attirer les bons clients (experts Webflow)
+        const bo = Math.sin(t * 1.4) * s * .04, fy = y - s * .05 + bo, fx = x - s * .1;
+        const lx = fx + s * .62 + Math.sin(t * 1.9) * s * .03, ly = fy - s * .58 + Math.cos(t * 1.6) * s * .03;
+        const gl = .6 + Math.sin(t * 3.1) * .25; cx.save(); const gr = cx.createRadialGradient(lx, ly, 0, lx, ly, s * .55); gr.addColorStop(0, `rgba(255,224,120,${.75 * gl})`); gr.addColorStop(1, "rgba(255,224,120,0)"); cx.fillStyle = gr; cx.beginPath(); cx.arc(lx, ly, s * .55, 0, Math.PI * 2); cx.fill(); cx.restore();
+        for (let k = 0; k < 4; k++) { const a = t * .9 + k * 1.57, r = s * (.32 + (k % 2) * .1); const mx2 = lx + Math.cos(a) * r, my2 = ly + Math.sin(a) * r * .5; cx.save(); cx.translate(mx2, my2); cx.rotate(a + Math.PI / 2); cx.beginPath(); cx.ellipse(0, 0, s * .05, s * .022, 0, 0, Math.PI * 2); cx.fillStyle = "#4f7fa6"; cx.fill(); cx.beginPath(); cx.moveTo(-s * .045, 0); cx.lineTo(-s * .08, -s * .02); cx.lineTo(-s * .08, s * .02); cx.fill(); cx.restore(); }
+        cx.beginPath(); cx.moveTo(fx + s * .1, fy - s * .3); cx.quadraticCurveTo(fx + s * .3, fy - s * .8, lx, ly); cx.strokeStyle = INK; cx.lineWidth = 2.5; cx.stroke(); circ(lx, ly, s * .05, "#FFD37A");
+        cx.beginPath(); cx.moveTo(fx - s * .45, fy - s * .05); cx.quadraticCurveTo(fx - s * .1, fy - s * .5, fx + s * .42, fy - s * .18); cx.lineTo(fx + s * .42, fy + s * .02); cx.quadraticCurveTo(fx, fy + s * .12, fx - s * .45, fy - s * .05); cx.closePath(); cx.fillStyle = "#3e4b5c"; cx.fill();
+        cx.beginPath(); cx.moveTo(fx - s * .43, fy - s * .06); cx.lineTo(fx - s * .62, fy - s * .22); cx.lineTo(fx - s * .6, fy + s * .08); cx.closePath(); cx.fill();
+        cx.beginPath(); cx.moveTo(fx + s * .2, fy - s * .04); for (let k = 0; k < 5; k++) { cx.lineTo(fx + s * (.24 + k * .04), fy + (k % 2 ? -s * .07 : -s * .01)); } cx.strokeStyle = P; cx.lineWidth = 2; cx.stroke();
+        circ(fx + s * .22, fy - s * .2, s * .05, P); circ(fx + s * .23, fy - s * .2, s * .025, INK); },
+      (x, y, s) => { // plancton : le décor s'illumine (le reste est dessiné autour du voilier)
+        cx.save(); cx.globalAlpha = .9; for (let k = 0; k < 14; k++) { const a = k * 2.4 + t * .3, r = s * (.15 + (k % 5) * .14); const px = x + Math.cos(a) * r * 1.6, py = wave(0, x) + s * .12 + Math.abs(Math.sin(a)) * r * .5; const g = .4 + .6 * Math.max(0, Math.sin(t * 2 + k)); circ(px, py, s * .018 * (1 + g), `rgba(120,240,255,${.35 + g * .5})`); } cx.restore(); },
+      (x, y, s) => { // nœud de huit qui se serre au scroll (maintenance et suivi)
+        const near = Math.max(0, Math.min(1, 1.15 - (5 - cam) * 1.4)), tight = near * near * (3 - 2 * near);
+        rect(x - s * .7, y - s * .95, s * .09, s * .95, "#8a6640"); circ(x - s * .655, y - s * .95, s * .07, "#6e5232");
+        const L8 = s * (.42 - tight * .24), H8 = s * (.3 - tight * .17), cxk = x - s * .15, cyk = y - s * .5;
+        cx.beginPath(); cx.moveTo(x - s * .61, y - s * .85); cx.quadraticCurveTo(cxk - L8 * 1.2, cyk - H8 * 2, cxk, cyk);
+        for (let q = 0; q <= 60; q++) { const u = q / 60 * Math.PI * 2; cx.lineTo(cxk - Math.sin(u) * L8, cyk + Math.sin(u * 2) * H8); }
+        const tail = s * (.25 + tight * .45); cx.quadraticCurveTo(cxk + L8 * 1.2, cyk + H8 * 1.4, cxk + L8 * .4 + tail, cyk + H8 * 1.6 + Math.sin(t * 1.5) * s * .03);
+        cx.strokeStyle = "#d9b98a"; cx.lineWidth = s * .065; cx.lineCap = "round"; cx.lineJoin = "round"; cx.stroke();
+        cx.strokeStyle = "rgba(110,82,50,.55)"; cx.lineWidth = 2; cx.setLineDash([s * .04, s * .04]); cx.stroke(); cx.setLineDash([]); }
+    ];
+    const WEB = !!d.querySelector('.svc-list[aria-label*="web"]');
     const draw = () => {
       cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
       rect(0, 0, W, H, "#F9F3EB");
@@ -388,7 +450,7 @@
       path(0); cx.fillStyle = B; cx.fill();
       // escales posées sur l'horizon, défilant avec la caméra
       const pw = PW(), s = Math.min(W, H) * .3;
-      for (let k = 0; k < items.length; k++) { const x = W * .7 + (k - cam) * pw * .95 - pmx * 20; if (x < -s * 2 || x > W + s * 2) continue; const y = wave(0, x) + 2; L[k % L.length](x, y, s); }
+      for (let k = 0; k < items.length; k++) { const x = W * .7 + (k - cam) * pw * .95 - pmx * 20; if (x < -s * 2 || x > W + s * 2) continue; const y = wave(0, x) + 2; (WEB ? LW : L)[k % (WEB ? LW : L).length](x, y, s); }
       crest(0);
       path(1); cx.fillStyle = BD; cx.fill();
       // sillage
@@ -397,13 +459,18 @@
         const bx = W * .24 + pmx * W * .1, bw = W * .2, bh = bw * 260 / 240, y = wave(1, bx), sl = Math.atan2(wave(1, bx + 14) - wave(1, bx - 14), 28) + vel * .9 + pmx * .12;
         cx.save(); cx.translate(bx, y + bh * .1); cx.rotate(sl); cx.drawImage(boat, -bw / 2, -bh * .92, bw, bh); cx.restore();
         // dauphins qui suivent le voilier (escale « gestion complète »)
-        const dg = Math.max(0, 1 - Math.abs(cam - 2) * 1.2);
+        const dg = WEB ? 0 : Math.max(0, 1 - Math.abs(cam - 2) * 1.2);
         if (dg > .02) for (let k = 0; k < 2; k++) { const ph = (t * .55 + k * .5) % 1, dx = bx + bw * (.55 + k * .6) + (ph - .5) * bw * .5, dy = wave(1, dx) - Math.sin(ph * Math.PI) * bh * .45, ds = bw * .5;
           cx.save(); cx.globalAlpha = dg; cx.translate(dx, dy); cx.rotate(Math.cos(ph * Math.PI) * .9 - .1);
           cx.beginPath(); cx.moveTo(-ds * .5, 0); cx.quadraticCurveTo(-ds * .1, -ds * .28, ds * .45, -ds * .02); cx.quadraticCurveTo(ds * .52, ds * .05, ds * .38, ds * .07); cx.quadraticCurveTo(0, ds * .18, -ds * .5, 0); cx.closePath(); cx.fillStyle = "#5f86a8"; cx.fill();
           cx.beginPath(); cx.moveTo(-ds * .02, -ds * .16); cx.lineTo(ds * .08, -ds * .34); cx.lineTo(ds * .14, -ds * .12); cx.fill();
           cx.beginPath(); cx.moveTo(-ds * .48, 0); cx.lineTo(-ds * .62, -ds * .1); cx.lineTo(-ds * .58, ds * .08); cx.closePath(); cx.fill(); circ(ds * .3, -ds * .05, ds * .025, INK); cx.restore(); }
       }
+      // plancton qui s'illumine au passage du voilier (page Sites web, escale 5)
+      const pg2 = WEB ? Math.max(0, 1 - Math.abs(cam - 4) * 1.1) : 0;
+      if (pg2 > .02) { const bxp = W * .24 + pmx * W * .1; cx.save(); for (let k = 0; k < 70; k++) { const px = ((k * 53.7) % 100) / 100 * W, lay = k % 2 ? 1 : 2, py = wave(lay, px) + H * (.02 + ((k * 31.3) % 9) / 100);
+        const near = Math.exp(-Math.pow((px - bxp) / (W * .16), 2)), g = Math.min(1, pg2 * (.15 + near * 1.1) * (.7 + .3 * Math.sin(t * 3 + k)));
+        const gr = cx.createRadialGradient(px, py, 0, px, py, 9 + near * 10); gr.addColorStop(0, `rgba(140,245,255,${g})`); gr.addColorStop(1, "rgba(140,245,255,0)"); cx.fillStyle = gr; cx.beginPath(); cx.arc(px, py, 9 + near * 10, 0, Math.PI * 2); cx.fill(); circ(px, py, 1.6 + near * 1.6, `rgba(235,255,255,${Math.min(1, g * 1.3)})`); } cx.restore(); }
       crest(1);
       path(2); cx.fillStyle = "#6f9cc0"; cx.fill(); crest(2);
       cx.beginPath(); cx.moveTo(0, H); for (let i = 0; i <= 30; i++) { const x = i / 30; cx.lineTo(x * W, H * (.9 + .014 * Math.sin(x * 6 + 1 + cam * .9))); } cx.lineTo(W, H); cx.closePath(); cx.fillStyle = SAND; cx.fill();

@@ -273,17 +273,17 @@
     const grid = d.querySelector(".svc-grid"), list = d.querySelector(".svc-list");
     if (sea && G && ST && !reduce && grid && list) {
       // V14 : mini-film épinglé. Le scroll est bloqué, le voilier traverse les 7 escales, un service par escale.
-      MM("(min-width: 861px)", () => {
+      MM("all", () => {
         root.classList.add("svc-film");
-        const fit = () => { list.style.height = ""; const h = Math.max(...items.map((it) => it.scrollHeight)); list.style.height = h + "px"; };
+        const mob = () => innerWidth <= 860;
+        const fit = () => { list.style.height = ""; if (mob()) return; const h = Math.max(...items.map((it) => it.scrollHeight)); list.style.height = h + "px"; };
         fit(); addEventListener("resize", fit);
         const n = items.length;
-        const tr = ST.create({ trigger: grid, start: () => "top " + Math.max(80, (innerHeight - grid.offsetHeight) / 2), end: () => "+=" + innerHeight * .75 * n, pin: true, scrub: true, invalidateOnRefresh: true, anticipatePin: 1,
+        const tr = ST.create({ trigger: grid, start: () => mob() ? "top top" : "top " + Math.max(80, (innerHeight - grid.offsetHeight) / 2), end: () => "+=" + innerHeight * (mob() ? .6 : .75) * n, pin: true, scrub: true, invalidateOnRefresh: true, anticipatePin: 1,
           onUpdate: (st) => { const f = st.progress * (n - 1); sea.cam(f); set2(Math.min(n - 1, Math.round(f))); } });
         set2(0); sea.cam(0);
         return () => { tr.kill(); root.classList.remove("svc-film"); list.style.height = ""; removeEventListener("resize", fit); };
       });
-      MM("(max-width: 860px)", () => { items.forEach((it) => it.classList.add("on")); });
     } else {
       const io = new IntersectionObserver((ens) => ens.forEach((en) => { if (en.isIntersecting) set2(items.indexOf(en.target)); }), { rootMargin: "-45% 0px -45% 0px" });
       items.forEach((it) => io.observe(it)); set2(0);
@@ -293,7 +293,6 @@
   /* V14 : mini-film dessiné (style du voilier de l'accueil). Le voilier navigue d'escale en escale au scroll :
      phare, bouée, port, cible, île, bouée de sauvetage, plage. La souris gonfle la mer et fait pencher le bateau. */
   function svcSea(box, items) {
-    if (!matchMedia("(min-width: 861px)").matches) return null;
     const cv = d.createElement("canvas"), cx = cv.getContext("2d");
     if (!cx) return null;
     cv.className = "svc-water"; cv.setAttribute("aria-hidden", "true"); box.insertBefore(cv, box.firstChild); box.classList.add("has-sea");
@@ -304,8 +303,8 @@
     const R = "#F04438", B = "#C7DCEB", BD = "#a9c6dc", INK = "#202020", P = "#FAFAF8", SAND = "#EBD9BE";
     let W = 0, H = 0, dpr = 1, run = false, last = 0, t = 0, mx = .5, tmx = .5, my = .5, tmy = .5, hover = 0, tHover = 0, surge = 0, idx = 0;
     let cam = 0, camT = 0, vel = 0, wake = [];
-    const size = () => { const r = box.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); };
-    size(); addEventListener("resize", size);
+    const size = () => { const r = box.getBoundingClientRect(); if (!r.width) return; dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); };
+    size(); addEventListener("resize", size); if (window.ResizeObserver) new ResizeObserver(() => { size(); if (!run) draw(); }).observe(box);
     box.addEventListener("pointermove", (e) => { const r = box.getBoundingClientRect(); tmx = (e.clientX - r.left) / r.width; tmy = (e.clientY - r.top) / r.height; tHover = 1; });
     box.addEventListener("pointerleave", () => { tHover = 0; tmx = tmy = .5; });
     box.addEventListener("pointerdown", () => { surge = Math.min(1.6, surge + .8); });

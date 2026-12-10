@@ -1585,3 +1585,18 @@ html.svc-film .svc-item{position:absolute;left:0;right:0;top:50%;transform:trans
 html.svc-film .svc-item.on{opacity:1;visibility:visible;transform:translateY(-50%)}
 html.svc-film .svc-item:last-child{border:0}
 
+
+/* V15 : le mini-film des services aussi sur téléphone (scène en haut, service en dessous, scroll bloqué) */
+@media (max-width:860px){
+  html.svc-film .svc-grid{display:flex;flex-direction:column;gap:18px;height:100svh;box-sizing:border-box;padding-block:76px 18px}
+  html.svc-film .svc-media{display:block;width:100%;height:44svh;aspect-ratio:auto;max-height:none;flex:none;border-radius:18px;margin:0}
+  html.svc-film .svc-list{flex:1;min-height:0;width:100%;align-self:stretch}
+  html.svc-film .svc-media{align-self:stretch}
+  html.svc-film .svc-item{top:0;transform:translateY(16px)}
+  html.svc-film .svc-item.on{transform:none}
+  html.svc-film .svc-item .m-img{display:none}
+  html.svc-film .svc-item h3{font-size:clamp(1.45rem,6.4vw,1.9rem);margin-top:8px}
+  html.svc-film .svc-item .tagline{margin-top:8px;font-size:1.05rem}
+  html.svc-film .svc-item p.body{margin-top:10px;font-size:.93rem;line-height:1.5}
+  .sea-hud{left:12px;right:12px;top:12px}.sea-hud .sh-t{display:none}
+}

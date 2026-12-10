@@ -359,7 +359,7 @@
       (x, y, s) => { // bouée de sauvetage : aide à la demande
         const bo = Math.sin(t * 1.9) * s * .04, cy = y - s * .12 + bo; cx.save(); cx.translate(x, cy); cx.rotate(t * .3);
         for (let k = 0; k < 8; k++) { cx.beginPath(); cx.arc(0, 0, s * .34, k * Math.PI / 4, (k + 1) * Math.PI / 4); cx.arc(0, 0, s * .17, (k + 1) * Math.PI / 4, k * Math.PI / 4, true); cx.closePath(); cx.fillStyle = k % 2 ? P : R; cx.fill(); }
-        cx.restore(); cx.beginPath(); cx.moveTo(x + s * .3, cy - s * .2); cx.quadraticCurveTo(x + s * .7, cy - s * .9, x + s * .9, cy - s * 1.2); cx.strokeStyle = INK; cx.lineWidth = 2; cx.stroke(); },
+        cx.restore(); },
       (x, y, s) => { // plage et parasol : sérénité (remplacement d'urgence)
         cx.beginPath(); cx.ellipse(x, y + s * .03, s * 1.2, s * .2, 0, Math.PI, 0); cx.fillStyle = SAND; cx.fill();
         rect(x - s * .01, y - s * .8, s * .025, s * .78, INK);

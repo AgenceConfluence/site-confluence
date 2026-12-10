@@ -267,101 +267,79 @@
       idx.textContent = String(i + 1).padStart(2, "0");
       arc.style.transform = `scale(${1 + (i % 3) * .25}) rotate(${i * 30}deg)`;
     };
-    const water = svcWater(media, items);
+    const water = svcSea(media, items);
     const set2 = (i) => { set(i); water && water.go(i); };
     const io = new IntersectionObserver((ens) => ens.forEach((en) => { if (en.isIntersecting) set2(items.indexOf(en.target)); }), { rootMargin: "-45% 0px -45% 0px" });
     items.forEach((it) => io.observe(it)); set(0);
   }
 
-  /* V12 : bassin d'eau en 3D. Le texte du service repose au fond, l'eau ondule sous la souris, le service suivant arrive en vague. */
-  function svcWater(box, items) {
-    if (reduce || !matchMedia("(min-width: 861px)").matches) return null;
-    const cv = d.createElement("canvas"), gl = cv.getContext("webgl", { antialias: false });
-    if (!gl) return null;
-    cv.className = "svc-water"; cv.setAttribute("aria-hidden", "true"); box.insertBefore(cv, box.firstChild); box.classList.add("has-water");
-    const GW = 110, GH = 138; let h0 = new Float32Array(GW * GH), h1 = new Float32Array(GW * GH); const bytes = new Uint8Array(GW * GH * 2), fo0 = new Float32Array(GW * GH), fo1 = new Float32Array(GW * GH);
-    const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
-    const pr = gl.createProgram();
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}"));
-    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision mediump float;varying vec2 v;uniform sampler2D A,B,H;uniform float P,T,R;uniform vec2 E,M;
-      float caus(vec2 p){float a=sin(p.x+T*.8)+sin(p.y*1.3-T*.6)+sin((p.x+p.y)*.7+T*.5)+sin(length(p-vec2(14.))*1.3-T*1.1);float b2=sin(p.x*1.7-T*.5+sin(p.y*.9+T*.3))+sin(p.y*1.9+T*.7+sin(p.x*.8));return pow(clamp(1.-abs(a)*.42,0.,1.),5.)*.6+pow(clamp(1.-abs(b2)*.5,0.,1.),6.)*.5;}
-      float txt(vec2 u){vec2 a=u;float m=smoothstep(-.018,.018,(P*1.3-.15+.035*sin(v.x*11.+T*2.6))-v.y);return mix(texture2D(A,a).a,texture2D(B,a).a,m);}
-      vec3 col(vec2 u){float m=smoothstep(-.018,.018,(P*1.3-.15+.035*sin(v.x*11.+T*2.6))-v.y);return mix(texture2D(A,u).rgb,texture2D(B,u).rgb,m);}
-      void main(){float l=texture2D(H,v-vec2(E.x,0.)).r,r=texture2D(H,v+vec2(E.x,0.)).r,b=texture2D(H,v-vec2(0.,E.y)).r,t=texture2D(H,v+vec2(0.,E.y)).r;
-        vec2 n=vec2(l-r,b-t)*1.5;
-        n+=vec2(sin(v.y*5.+v.x*2.+T*.9)*.018+sin(v.y*11.-v.x*4.+T*1.4)*.008,cos(v.y*6.-v.x*1.5+T*.75)*.022+cos(v.x*9.+v.y*3.-T*1.2)*.009);
-        vec2 par=(M-.5)*vec2(-.02,.02);
-        vec2 u=v+n*.032+par;
-        vec3 deep=vec3(.02,.11,.19),shal=vec3(.07,.33,.40);
-        vec3 c=mix(deep,shal,smoothstep(-.2,1.2,v.y*.8+.15+n.y*1.5));
-        c+=caus((v+n*.08)*R*vec2(1.,1.25)*2.6+20.)*.09*vec3(.6,.9,.95);
-        vec2 so=u+vec2(.007,-.011)+n*.02+par*1.6;float sd=(txt(so)+txt(so+vec2(.004,0.))+txt(so-vec2(0.,.004))+txt(so+vec2(-.003,.003)))*.25;
-        c*=1.-sd*.3;
-        float ta=txt(u);vec3 tc=col(u);
-        c=mix(c,tc*mix(vec3(1.),vec3(.55,.8,.85),.45),ta*.9);
-        vec3 N=normalize(vec3(n*5.,1.));
-        vec3 L=normalize(vec3((M.x-.5)*1.2-.3,(.5-M.y)*1.2+.5,1.));
-        float sp=pow(max(0.,dot(N,L)),110.)*smoothstep(.3,1.,v.y)+pow(max(0.,dot(N,L)),400.)*2.;
-        float fo=(1.-smoothstep(0.,.022,abs((P*1.3-.15+.035*sin(v.x*11.+T*2.6))-v.y)))*step(.001,P)*step(P,.999);
-        c+=sp*.9*vec3(1.,.95,.85)+fo*.5+length(n)*.06;
-        float fa=texture2D(H,v+n*.02).a;vec2 q=v*R*vec2(1.,1.25)*9.+vec2(T*.15,-T*.1);
-        float lace=smoothstep(.15,.85,.5+.25*sin(q.x*1.7+sin(q.y*1.3+T*.4)*2.)+.25*sin(q.y*2.1+sin(q.x*1.1-T*.3)*2.));
-        float crest=smoothstep(.012,.05,length(n)-.02);
-        c=mix(c,vec3(.93,.97,.98),clamp(fa*(.35+.65*lace)+crest*.08*lace,0.,.85));
-        c=mix(c,c*vec3(.75,.88,1.),smoothstep(.45,.95,length((v-.5)*vec2(1.,1.15))));
-        gl_FragColor=vec4(c,1.);}`));
-    gl.linkProgram(pr); gl.useProgram(pr);
-    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    const ap = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
-    const U = (n) => gl.getUniformLocation(pr, n);
-    const mk = () => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((w) => gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); return t; };
-    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-    // texte de chaque service dessiné dans une texture (numéro, titre, accroche)
-    let tex = [];
-    const wrap = (c, str, maxW) => { const w = str.split(" "), out = []; let line = ""; w.forEach((x) => { const tt = line ? line + " " + x : x; if (c.measureText(tt).width > maxW && line) { out.push(line); line = x; } else line = tt; }); out.push(line); return out; };
-    const build = () => {
-      const r = box.getBoundingClientRect(), TW = 1024, TH = Math.round(TW * r.height / r.width);
-      const f = getComputedStyle(d.documentElement), disp = f.getPropertyValue("--f-display") || "sans-serif", body = f.getPropertyValue("--f-body") || "sans-serif";
-      tex.forEach((t) => gl.deleteTexture(t));
-      tex = items.map((it, i) => {
-        const c = d.createElement("canvas"); c.width = TW; c.height = TH; const x = c.getContext("2d"), pad = TW * .1;
-        x.textBaseline = "alphabetic";
-        x.fillStyle = "#F04438"; x.font = `700 ${TW * .3}px ${disp}`; x.fillText(String(i + 1).padStart(2, "0"), pad - TW * .02, TH * .34);
-        x.fillStyle = "#FAFAF8"; x.font = `700 ${TW * .1}px ${disp}`;
-        const lines = wrap(x, it.querySelector("h3").textContent.trim(), TW - pad * 2); let y = TH * .48;
-        lines.forEach((ln) => { x.fillText(ln, pad, y); y += TW * .105; });
-        const tg = it.querySelector(".tagline"); if (tg) { x.fillStyle = "#C7DCEB"; x.font = `500 ${TW * .046}px ${body}`; y += TW * .02; wrap(x, tg.textContent.trim(), TW - pad * 2).forEach((ln) => { x.fillText(ln, pad, y); y += TW * .062; }); }
-        const t = mk(); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); return t;
-      });
-      gl.uniform1f(U("R"), r.width / 500);
+  /* V13 : petite marine dessinée (style du voilier de l'accueil). Le texte du service flotte dans le ciel,
+     le voilier suit la souris sur la houle, la mer se gonfle sous le curseur, la plage en bas. */
+  function svcSea(box, items) {
+    if (!matchMedia("(min-width: 861px)").matches) return null;
+    const cv = d.createElement("canvas"), cx = cv.getContext("2d");
+    if (!cx) return null;
+    cv.className = "svc-water"; cv.setAttribute("aria-hidden", "true"); box.insertBefore(cv, box.firstChild); box.classList.add("has-sea");
+    const txt = d.createElement("div"); txt.className = "sea-txt"; txt.setAttribute("aria-hidden", "true"); box.appendChild(txt);
+    const show = (i, anim) => {
+      const it = items[i], tg = it.querySelector(".tagline");
+      const el = d.createElement("div"); el.className = "st-in";
+      el.innerHTML = `<span class="st-n">${String(i + 1).padStart(2, "0")}</span><strong></strong><em></em>`;
+      el.querySelector("strong").textContent = it.querySelector("h3").textContent.trim();
+      el.querySelector("em").textContent = tg ? tg.textContent.trim() : "";
+      [...txt.children].forEach((o) => { o.classList.add("out"); setTimeout(() => o.remove(), 700); });
+      txt.appendChild(el); if (anim) requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("in"))); else el.classList.add("in");
     };
-    const hT = mk(); gl.uniform1i(U("A"), 0); gl.uniform1i(U("B"), 1); gl.uniform1i(U("H"), 2); gl.uniform2f(U("E"), 1 / GW, 1 / GH);
-    let cur = 0, nxt = 0, p = 0, run = false, last = 0, rx = -1, ry = -1, mx = .5, my = .5, tmx = .5, tmy = .5;
-    const foam = (x, y, r, a) => { for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const X = x + i, Y = y + j; if (X < 1 || Y < 1 || X >= GW - 1 || Y >= GH - 1) continue; const q = 1 - Math.hypot(i, j) / (r + .5); if (q > 0) fo0[Y * GW + X] = Math.min(1, fo0[Y * GW + X] + a * q * q); } };
-    const drop = (x, y, r, a) => { for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const X = x + i, Y = y + j; if (X < 1 || Y < 1 || X >= GW - 1 || Y >= GH - 1) continue; const q = 1 - Math.hypot(i, j) / (r + .5); if (q > 0) h0[Y * GW + X] += a * q; } };
-    box.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); tmx = (e.clientX - r.left) / r.width; tmy = (e.clientY - r.top) / r.height;
-      const x = Math.round(tmx * GW), y = Math.round((1 - tmy) * GH);
-      if (rx >= 0) { const st = Math.max(1, Math.ceil(Math.hypot(x - rx, y - ry) / 2)); for (let k = 1; k <= st; k++) { const X = Math.round(rx + (x - rx) * k / st), Y = Math.round(ry + (y - ry) * k / st); drop(X, Y, 5, .45 / Math.sqrt(st)); foam(X, Y, 4, 1.2 / Math.sqrt(st)); }; }
-      rx = x; ry = y; });
-    box.addEventListener("pointerleave", () => { rx = ry = -1; tmx = tmy = .5; });
-    box.addEventListener("pointerdown", (e) => { const r = cv.getBoundingClientRect(); const X = Math.round((e.clientX - r.left) / r.width * GW), Y = Math.round((1 - (e.clientY - r.top) / r.height) * GH); drop(X, Y, 7, 1.4); foam(X, Y, 6, 1); });
-    const step = () => { for (let y = 1; y < GH - 1; y++) for (let x = 1; x < GW - 1; x++) { const k = y * GW + x; h1[k] = ((h0[k - 1] + h0[k + 1] + h0[k - GW] + h0[k + GW]) * .5 - h1[k]) * .991; } const t = h0; h0 = h1; h1 = t; };
-    const foamStep = () => { for (let y = 1; y < GH - 1; y++) for (let x = 1; x < GW - 1; x++) { const k = y * GW + x; fo1[k] = (fo0[k] * .6 + (fo0[k - 1] + fo0[k + 1] + fo0[k - GW] + fo0[k + GW]) * .1) * .993; } const t = fo0; fo0.set(fo1); };
-    const size = () => { const r = box.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 1.75); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); gl.viewport(0, 0, cv.width, cv.height); build(); };
-    (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(size); size(); addEventListener("resize", size);
-    const frame = (now) => { if (!run) return; requestAnimationFrame(frame); const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
-      mx += (tmx - mx) * .08; my += (tmy - my) * .08;
-      box.style.transform = `perspective(1100px) rotateY(${(mx - .5) * 9}deg) rotateX(${(.5 - my) * 7}deg)`;
-      if (nxt !== cur) { p = Math.min(1, p + dt / 1.25); const ly = Math.round((p * 1.3 - .15) * GH); if (ly > 1 && ly < GH - 1) for (let x = 2; x < GW - 2; x += 7) { const X = x + ((Math.random() * 5) | 0); drop(X, ly, 3, .22); foam(X, ly, 3, .35); } if (p >= 1) { cur = nxt; p = 0; } }
-      else if (Math.random() < .015) { const X = (Math.random() * GW) | 0, Y = (Math.random() * GH) | 0; drop(X, Y, 4, .25); foam(X, Y, 3, .25); }
-      step(); step();
-      foamStep(); for (let k = 0; k < GW * GH; k++) { const val = 128 + h0[k] * 60, fv = fo0[k] * 255; bytes[2 * k] = val < 0 ? 0 : val > 255 ? 255 : val; bytes[2 * k + 1] = fv > 255 ? 255 : fv; }
-      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, hT); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE_ALPHA, GW, GH, 0, gl.LUMINANCE_ALPHA, gl.UNSIGNED_BYTE, bytes);
-      if (!tex[cur]) return;
-      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex[cur]); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[nxt]);
-      gl.uniform1f(U("P"), nxt === cur ? 0 : p); gl.uniform1f(U("T"), now / 1000); gl.uniform2f(U("M"), mx, my); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
-    new IntersectionObserver(([e]) => { if (e.isIntersecting && !run) { run = true; last = 0; requestAnimationFrame(frame); } else if (!e.isIntersecting) run = false; }).observe(box);
-    return { go(i) { if (i === nxt) return; if (nxt !== cur && p > 0) cur = nxt; nxt = i; p = 0; } };
+    const boat = new Image(); boat.src = "/assets/img/boat.svg";
+    // le chemin absolu est réécrit en relatif au build : on le recalcule depuis la feuille de style du site
+    const css = d.querySelector('link[href*="assets/css/"]'); if (css) boat.src = css.href.replace(/assets\/css\/.*$/, "assets/img/boat.svg");
+    let W = 0, H = 0, dpr = 1, run = false, last = 0, t = 0, mx = .5, tmx = .5, hover = 0, tHover = 0, surge = 0, bx = .5, idx = 0;
+    const size = () => { const r = box.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); };
+    size(); addEventListener("resize", size);
+    box.addEventListener("pointermove", (e) => { const r = box.getBoundingClientRect(); tmx = Math.min(.95, Math.max(.05, (e.clientX - r.left) / r.width)); tHover = 1; });
+    box.addEventListener("pointerleave", () => { tHover = 0; });
+    box.addEventListener("pointerdown", () => { surge = Math.min(1.4, surge + .7); });
+    const SUN = ["#C7DCEB", "#F04438", "#C7DCEB", "#F04438", "#C7DCEB", "#F04438", "#C7DCEB"];
+    // hauteur d'une couche de vague à l'abscisse x (0..1), en px
+    const wave = (k, x) => {
+      const base = H * [.56, .64, .73][k], A = H * [.018, .024, .03][k] * (1 + surge * .9);
+      const ph = t * [.55, .8, 1.05][k] + k * 1.7;
+      let y = base + Math.sin(x * [5.5, 7, 8.5][k] + ph) * A + Math.sin(x * [11, 13, 15][k] - ph * 1.3) * A * .35;
+      const g = Math.exp(-Math.pow((x - mx) / .16, 2)) * hover; y -= g * H * [.02, .035, .05][k]; // la mer se gonfle sous le curseur
+      return y;
+    };
+    const fill = (k, col) => { cx.beginPath(); cx.moveTo(0, H); for (let i = 0; i <= 60; i++) { const x = i / 60; cx.lineTo(x * W, wave(k, x)); } cx.lineTo(W, H); cx.closePath(); cx.fillStyle = col; cx.fill(); };
+    const crest = (k) => { cx.beginPath(); for (let i = 0; i <= 60; i++) { const x = i / 60; const y = wave(k, x) + 1.5; i ? cx.lineTo(x * W, y) : cx.moveTo(x * W, y); } cx.strokeStyle = "rgba(250,250,248,.9)"; cx.lineWidth = 2.2; cx.setLineDash([W * .05, W * .07]); cx.lineDashOffset = -t * 18 * (k + 1); cx.stroke(); cx.setLineDash([]); };
+    const gull = (x, y, s, f) => { cx.beginPath(); cx.moveTo(x - s, y); cx.quadraticCurveTo(x - s * .5, y - s * (.5 + f * .4), x, y); cx.quadraticCurveTo(x + s * .5, y - s * (.5 + f * .4), x + s, y); cx.strokeStyle = "#202020"; cx.lineWidth = 2; cx.lineCap = "round"; cx.stroke(); };
+    const draw = () => {
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
+      cx.fillStyle = "#F9F3EB"; cx.fillRect(0, 0, W, H);
+      // soleil
+      const sc = SUN[idx % SUN.length]; cx.beginPath(); cx.arc(W * .78, H * .5 + Math.sin(t * .3) * 4, W * .2, 0, Math.PI * 2); cx.fillStyle = sc; cx.globalAlpha = sc === "#F04438" ? .9 : 1; cx.fill(); cx.globalAlpha = 1;
+      // mouettes
+      gull(W * (.2 + ((t * .018) % 1.2) - .1), H * .5, 9, Math.sin(t * 4) * .5 + .5); gull(W * (.32 + ((t * .018 + .05) % 1.2) - .1), H * .46, 6, Math.sin(t * 4 + 1) * .5 + .5);
+      fill(0, "#C7DCEB"); crest(0);
+      fill(1, "#a9c6dc");
+      // voilier sur la couche du milieu
+      if (boat.complete && boat.naturalWidth) {
+        const bw = W * .2, bh = bw * 260 / 240, y = wave(1, bx), sl = Math.atan2(wave(1, bx + .03) - wave(1, bx - .03), W * .06);
+        cx.save(); cx.translate(bx * W, y + bh * .1); cx.rotate(sl); cx.drawImage(boat, -bw / 2, -bh * .92, bw, bh); cx.restore();
+      }
+      crest(1);
+      fill(2, "#6f9cc0"); crest(2);
+      // plage
+      cx.beginPath(); cx.moveTo(0, H); cx.lineTo(0, H * .9); for (let i = 0; i <= 30; i++) { const x = i / 30; cx.lineTo(x * W, H * (.88 + .015 * Math.sin(x * 6 + 1))); } cx.lineTo(W, H); cx.closePath(); cx.fillStyle = "#EBD9BE"; cx.fill();
+      cx.fillStyle = "rgba(32,32,32,.18)"; for (let i = 0; i < 26; i++) { const x = (i * 97.3 % 100) / 100, y = .915 + (i * 37.1 % 7) / 100; cx.beginPath(); cx.arc(x * W, y * H, 1.6, 0, Math.PI * 2); cx.fill(); }
+      // écume qui lèche la plage
+      cx.beginPath(); for (let i = 0; i <= 40; i++) { const x = i / 40, y = H * (.875 + .012 * Math.sin(x * 9 - t * 1.4) + .01 * Math.sin(t * .9)); i ? cx.lineTo(x * W, y) : cx.moveTo(x * W, y); } cx.strokeStyle = "#FAFAF8"; cx.lineWidth = 3; cx.stroke();
+    };
+    const frame = (now) => { if (!run) return; requestAnimationFrame(frame); const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; t += dt;
+      hover += (tHover - hover) * .05; mx += (tmx - mx) * .06; surge *= .975;
+      const target = hover > .05 ? mx : .5 + Math.sin(t * .25) * .25; bx += (target - bx) * .025; draw(); };
+    if (reduce) { boat.onload = draw; draw(); }
+    else new IntersectionObserver(([e]) => { if (e.isIntersecting && !run) { run = true; last = 0; requestAnimationFrame(frame); } else if (!e.isIntersecting) run = false; }).observe(box);
+    show(0, false);
+    return { go(i) { if (i === idx) return; idx = i; surge = Math.min(1.4, surge + .9); show(i, true); } };
   }
 
   /* ---------- Copier / formulaire / notes ---------- */

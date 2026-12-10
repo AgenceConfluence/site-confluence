@@ -1567,8 +1567,14 @@ html.rm .ab-plus svg{animation:none}
 .mobile-menu .mm-foot{margin-top:22px;font:500 .9rem/1.6 var(--f-body);letter-spacing:0;opacity:.95}
 .mobile-menu .mm-foot a{font:inherit;letter-spacing:0}
 
-/* V11 : mare d'eau interactive (pages services) */
+/* V13 : marine dessinée (pages services) */
 .svc-media .svc-water{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
-.svc-media.has-water img,.svc-media.has-water .badge,.svc-media.has-water .idx{visibility:hidden}
-.svc-media.has-water{background:#06263a;box-shadow:0 40px 80px -40px rgba(6,38,58,.6),inset 0 0 0 1px rgba(255,255,255,.12);will-change:transform;transform-style:preserve-3d}
-.svc-media.has-water{cursor:crosshair}
+.svc-media.has-sea{background:#F9F3EB;box-shadow:0 30px 60px -40px rgba(32,32,32,.35),inset 0 0 0 1px var(--line)}
+.svc-media.has-sea img,.svc-media.has-sea .badge,.svc-media.has-sea .idx,.svc-media.has-sea .arc{visibility:hidden}
+.sea-txt{position:absolute;left:0;right:0;top:0;height:52%;z-index:2;pointer-events:none}
+.st-in{position:absolute;left:8%;right:30%;top:9%;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(26px) rotate(-1.5deg);transition:opacity .6s var(--ease),transform .9s var(--ease)}
+.st-in.in{opacity:1;transform:none}
+.st-in.out{opacity:0;transform:translateY(-22px) rotate(1deg)}
+.st-n{font:700 clamp(2.6rem,4.6vw,4.4rem)/.9 var(--f-display);letter-spacing:-.05em;color:var(--red)}
+.st-in strong{font:700 clamp(1.4rem,2.2vw,2.1rem)/1.05 var(--f-display);letter-spacing:-.03em;color:var(--ink)}
+.st-in em{font:500 clamp(.92rem,1.1vw,1.05rem)/1.35 var(--f-body);font-style:normal;color:var(--red-ink);max-width:30ch}

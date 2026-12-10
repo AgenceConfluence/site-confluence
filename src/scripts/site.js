@@ -203,9 +203,11 @@
   mb && mb.addEventListener("click", () => {
     const o = root.classList.toggle("menu-open"); mb.setAttribute("aria-expanded", o);
     if (lenis) o ? lenis.stop() : lenis.start();
-    if (o && G && !reduce) G.from(".mobile-menu a, .mobile-menu .mm-foot", { y: 60, opacity: 0, duration: .9, ease: "expo.out", stagger: .05, delay: .2 });
+    if (o && G && !reduce) G.from(".mobile-menu > a, .mobile-menu .mm-svc, .mobile-menu .mm-foot", { y: 60, opacity: 0, duration: .9, ease: "expo.out", stagger: .05, delay: .2 });
   });
   d.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
+  const mms = d.querySelector(".mm-svc"), mmsub = d.getElementById("mm-sub");
+  mms && mms.addEventListener("click", () => { const o = mmsub.classList.toggle("open"); mms.setAttribute("aria-expanded", o); });
   // Menu Services : ouverture au survol avec délai, fermeture en quittant la zone
   d.querySelectorAll(".nav .dd").forEach((dd) => {
     const b = dd.querySelector("button"); let t;
@@ -369,6 +371,8 @@
       const compact = () => innerWidth < 760 || (innerWidth < 1100 && innerHeight > innerWidth);
       const placeFilm = () => { if (compact() && h1) { const top = (h1.getBoundingClientRect().bottom - hero.getBoundingClientRect().top + 26) / hero.offsetHeight * 100; hero.style.setProperty("--ft", Math.min(Math.max(top, 30), 62).toFixed(1) + "%"); } else hero.style.removeProperty("--ft"); };
       placeFilm(); addEventListener("resize", placeFilm);
+      // V10 : sur téléphone, pas d'animation épinglée du hero (défilement classique)
+      if (!compact()) {
       // la section « L'agence » remonte sur le rouge dès qu'il couvre l'écran : plus d'écran vide
       root.classList.add("hero-pinned");
       const mob = compact(), redAt = 1.95, redDur = .78;
@@ -393,6 +397,7 @@
         lenis ? lenis.scrollTo(y, { duration: 1.6 }) : scrollTo(0, y);
         const v = hero.querySelector("video"); v && v.play && v.play().catch(() => {});
       }, true));
+      }
     }
 
     // SCÈNE réseaux sociaux : le téléphone surgit, le feed défile, le reel s'ouvre
@@ -423,6 +428,18 @@
         .to(pr, { t: 1, duration: 4.2, ease: "none", onUpdate: seek }, 0)
         .fromTo(scW.querySelectorAll(".wb-win"), { yPercent: 0 }, { yPercent: (i) => -40 - i * 25, duration: 4.2, ease: "none" }, 0);
       return () => { if (v) delete v.dataset.scrubbing; };
+    });
+
+    // V10 : sur téléphone aussi, l'ordinateur s'ouvre et le site défile au scroll (défilement bloqué)
+    if (scW) MM("(max-width: 899px)", () => {
+      const st = scW.querySelector(".stage"), v = scW.querySelector("video[data-scrub]");
+      if (!st || !v) return;
+      v.dataset.scrubbing = "1";
+      const pr = { t: 0 };
+      const seek = () => { if (v.readyState >= 1 && v.duration) { const t = pr.t * (v.duration - .08); if (Math.abs(v.currentTime - t) > .02) v.currentTime = t; } };
+      v.pause(); v.preload = "auto"; v.addEventListener("loadedmetadata", seek); v.load();
+      G.to(pr, { t: 1, ease: "none", onUpdate: seek, scrollTrigger: { trigger: st, start: "center center", end: "+=160%", scrub: .4, pin: true, anticipatePin: 1 } });
+      return () => { delete v.dataset.scrubbing; };
     });
 
     // Photos des expertises : on les précharge dès que la page est prête (plus d'attente au défilement)
@@ -553,6 +570,28 @@
         G.from(c.querySelector(".ico"), { scale: 0, rotate: -180, ease: "back.out(2)", scrollTrigger: { trigger: c, containerAnimation: tw, start: "left 85%", end: "left 60%", scrub: true } });
       });
       return () => { io.disconnect(); G.ticker.remove(ride); riding = false; };
+    });
+
+    // V10 : sur téléphone, un petit voilier navigue sur la vague de chaque carte
+    if (track && pin) MM("(max-width: 899px)", () => {
+      const src = pin.querySelector(".p-boat"); if (!src) return;
+      const made = [];
+      track.querySelectorAll(".pcard:not(.intro-card)").forEach((c) => {
+        const w2 = c.querySelector(".wave2"); if (!w2) return;
+        const n = w2.querySelector("path").getAttribute("d").match(/-?[\d.]+/g).map(Number), pts = [];
+        for (let k = 0; k + 1 < n.length; k += 2) { if (n[k] === 400 && n[k + 1] === 140) break; pts.push([n[k], n[k + 1]]); }
+        const yOn = (xv) => { for (let k = 1; k < pts.length; k++) if (pts[k][0] >= xv) { const a = pts[k - 1], b = pts[k], f = (xv - a[0]) / (b[0] - a[0] || 1); return a[1] + (b[1] - a[1]) * f; } return pts[pts.length - 1][1]; };
+        const b = src.cloneNode(true); b.classList.add("p-boat-m"); c.appendChild(b); made.push(b);
+        const place = (p) => {
+          const cw = c.offsetWidth, wr = w2.getBoundingClientRect(), cr = c.getBoundingClientRect(), bw = b.offsetWidth, bh = b.offsetHeight;
+          const x = cw * (.12 + .7 * p), sx = (x - (wr.left - cr.left)) / wr.width * 400;
+          const y = (wr.top - cr.top) + yOn(Math.max(0, Math.min(400, sx))) / 140 * wr.height;
+          const y2 = (wr.top - cr.top) + yOn(Math.max(0, Math.min(400, sx + 12))) / 140 * wr.height, y1 = (wr.top - cr.top) + yOn(Math.max(0, Math.min(400, sx - 12))) / 140 * wr.height;
+          G.set(b, { x: x - bw / 2, y: y - bh * .92, rotation: Math.atan2(y2 - y1, 24 / 400 * wr.width) * 180 / Math.PI, opacity: 1 });
+        };
+        ST.create({ trigger: c, start: "top 85%", end: "bottom 30%", scrub: .6, onUpdate: (s) => place(s.progress), onRefresh: (s) => place(s.progress) });
+      });
+      return () => made.forEach((b) => b.remove());
     });
 
     // Portraits : l'arche se remplit de bas en haut, le sticker arrive en roulant

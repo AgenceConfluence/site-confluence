@@ -26,7 +26,7 @@
   const G = window.gsap, ST = window.ScrollTrigger;
   const store = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
   root.classList.add("js");
-  if (G && ST) G.registerPlugin(ST);
+  if (G && ST) { G.registerPlugin(ST); ST.config({ ignoreMobileResize: true }); }
   const MM = (q, fn) => (G && G.matchMedia) ? G.matchMedia().add(q, fn) : (matchMedia(q).matches && fn());
   const ready = (fn) => d.addEventListener("cfl:ready", fn, { once: true });
   const fire = () => setTimeout(() => d.dispatchEvent(new Event("cfl:ready")), 0);
@@ -437,8 +437,13 @@
       v.dataset.scrubbing = "1";
       const pr = { t: 0 };
       const seek = () => { if (v.readyState >= 1 && v.duration) { const t = pr.t * (v.duration - .08); if (Math.abs(v.currentTime - t) > .02) v.currentTime = t; } };
-      v.pause(); v.preload = "auto"; v.addEventListener("loadedmetadata", seek); v.load();
-      G.to(pr, { t: 1, ease: "none", onUpdate: seek, scrollTrigger: { trigger: st, start: "center center", end: "+=160%", scrub: .4, pin: true, anticipatePin: 1 } });
+      v.muted = true; v.setAttribute("muted", ""); v.playsInline = true; v.preload = "auto"; v.addEventListener("loadedmetadata", seek); v.load();
+      // iOS/Android ne laissent avancer une vidéo « à la main » qu'après une première lecture : on l'amorce au premier geste
+      let primed = false;
+      const prime = () => { if (primed) return; primed = true; const p = v.play(); (p && p.then ? p : Promise.resolve()).then(() => { v.pause(); seek(); }).catch(() => { primed = false; }); };
+      ["touchstart", "scroll", "pointerdown"].forEach((ev) => addEventListener(ev, prime, { passive: true, once: false }));
+      prime();
+      G.to(pr, { t: 1, ease: "none", onUpdate: seek, scrollTrigger: { trigger: st, start: "center center", end: "+=160%", scrub: true, pin: true, anticipatePin: 1, invalidateOnRefresh: true } });
       return () => { delete v.dataset.scrubbing; };
     });
 

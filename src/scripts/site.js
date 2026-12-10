@@ -267,8 +267,68 @@
       idx.textContent = String(i + 1).padStart(2, "0");
       arc.style.transform = `scale(${1 + (i % 3) * .25}) rotate(${i * 30}deg)`;
     };
-    const io = new IntersectionObserver((ens) => ens.forEach((en) => { if (en.isIntersecting) set(items.indexOf(en.target)); }), { rootMargin: "-45% 0px -45% 0px" });
+    const water = svcWater(media, imgs);
+    const set2 = (i) => { set(i); water && water.go(i); };
+    const io = new IntersectionObserver((ens) => ens.forEach((en) => { if (en.isIntersecting) set2(items.indexOf(en.target)); }), { rootMargin: "-45% 0px -45% 0px" });
     items.forEach((it) => io.observe(it)); set(0);
+  }
+
+  /* V11 : la carte vue à travers une mare d'eau. Le survol crée des ondes, la carte suivante monte comme une vague. */
+  function svcWater(box, imgs) {
+    if (reduce || !matchMedia("(min-width: 861px)").matches) return null;
+    const cv = d.createElement("canvas"), gl = cv.getContext("webgl", { premultipliedAlpha: false, antialias: false });
+    if (!gl) return null;
+    cv.className = "svc-water"; cv.setAttribute("aria-hidden", "true"); box.insertBefore(cv, box.firstChild); box.classList.add("has-water");
+    const GW = 110, GH = 138; let h0 = new Float32Array(GW * GH), h1 = new Float32Array(GW * GH); const bytes = new Uint8Array(GW * GH);
+    const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}"));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision mediump float;varying vec2 v;uniform sampler2D A,B,H;uniform float P,T,K;uniform vec2 E;
+      vec2 cov(vec2 u){vec2 s=vec2(K,1.);if(K>1.)s=vec2(1.,1./K);return (u-.5)*s+.5;}
+      void main(){float l=texture2D(H,v-vec2(E.x,0.)).r,r=texture2D(H,v+vec2(E.x,0.)).r,b=texture2D(H,v-vec2(0.,E.y)).r,t=texture2D(H,v+vec2(0.,E.y)).r;
+        vec2 n=vec2(l-r,b-t)*2.2;vec2 u=v+n*.07;
+        vec3 ca=texture2D(A,cov(u)).rgb,cb=texture2D(B,cov(u)).rgb;
+        float lv=P*1.3-.15+.035*sin(v.x*11.+T*2.6)+.02*sin(v.x*23.-T*3.7);
+        float m=smoothstep(-.018,.018,lv-v.y);
+        vec3 c=mix(ca,cb,m);
+        float foam=(1.-smoothstep(0.,.022,abs(lv-v.y)))*step(.001,P)*step(P,.999);
+        vec3 N=normalize(vec3(n*5.,1.));float sp=pow(max(0.,dot(N,normalize(vec3(-.45,.55,1.)))),60.);
+        c=mix(c,c*vec3(.86,.94,1.),.35)+sp*.55+foam*.55+length(n)*.25;
+        c*=1.-.18*length(v-.5);
+        gl_FragColor=vec4(c,1.);}`));
+    gl.linkProgram(pr); gl.useProgram(pr);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const ap = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
+    const U = (n) => gl.getUniformLocation(pr, n);
+    const mk = () => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((w) => gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); return t; };
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    const tex = imgs.map(() => null), ready = imgs.map(() => false);
+    const load = (i) => { if (tex[i] || !imgs[i]) return; const im = imgs[i]; im.loading = "eager";
+      const up = () => { tex[i] = mk(); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); ready[i] = true; };
+      im.complete && im.naturalWidth ? up() : im.addEventListener("load", up, { once: true }); };
+    const hT = mk(); gl.uniform1i(U("A"), 0); gl.uniform1i(U("B"), 1); gl.uniform1i(U("H"), 2); gl.uniform2f(U("E"), 1 / GW, 1 / GH);
+    let cur = 0, nxt = 0, p = 0, run = false, last = 0, rx = -1, ry = -1;
+    imgs.forEach((_, i) => i < 2 && load(i));
+    const drop = (x, y, r, a) => { for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const X = x + i, Y = y + j; if (X < 1 || Y < 1 || X >= GW - 1 || Y >= GH - 1) continue; const q = 1 - Math.hypot(i, j) / (r + .5); if (q > 0) h0[Y * GW + X] += a * q; } };
+    box.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); const x = Math.round((e.clientX - r.left) / r.width * GW), y = Math.round((1 - (e.clientY - r.top) / r.height) * GH);
+      if (rx >= 0) { const st = Math.max(1, Math.ceil(Math.hypot(x - rx, y - ry) / 2)); for (let k = 1; k <= st; k++) drop(Math.round(rx + (x - rx) * k / st), Math.round(ry + (y - ry) * k / st), 3, 1.6 / Math.sqrt(st)); }
+      rx = x; ry = y; });
+    box.addEventListener("pointerleave", () => { rx = ry = -1; });
+    box.addEventListener("pointerdown", (e) => { const r = cv.getBoundingClientRect(); drop(Math.round((e.clientX - r.left) / r.width * GW), Math.round((1 - (e.clientY - r.top) / r.height) * GH), 5, 3); });
+    const step = () => { for (let y = 1; y < GH - 1; y++) for (let x = 1; x < GW - 1; x++) { const k = y * GW + x; h1[k] = ((h0[k - 1] + h0[k + 1] + h0[k - GW] + h0[k + GW]) * .5 - h1[k]) * .984; } const t = h0; h0 = h1; h1 = t; };
+    const size = () => { const r = box.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 1.75); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); gl.viewport(0, 0, cv.width, cv.height); gl.uniform1f(U("K"), (r.width / r.height) / (500 / 357)); };
+    size(); addEventListener("resize", size);
+    const frame = (now) => { if (!run) return; requestAnimationFrame(frame); const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+      if (nxt !== cur) { if (ready[nxt]) { p = Math.min(1, p + dt / 1.25); const ly = Math.round((p * 1.3 - .15) * GH); if (ly > 1 && ly < GH - 1) for (let x = 2; x < GW - 2; x += 9) drop(x + ((Math.random() * 6) | 0), ly, 2, .35); if (p >= 1) { cur = nxt; p = 0; } } }
+      else if (Math.random() < .02) drop((Math.random() * GW) | 0, (Math.random() * GH) | 0, 2, .5);
+      step(); step();
+      for (let k = 0; k < bytes.length; k++) { const v = 128 + h0[k] * 60; bytes[k] = v < 0 ? 0 : v > 255 ? 255 : v; }
+      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, hT); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, GW, GH, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, bytes); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      if (!ready[cur]) return;
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex[cur]); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[ready[nxt] ? nxt : cur]);
+      gl.uniform1f(U("P"), nxt === cur ? 0 : p); gl.uniform1f(U("T"), now / 1000); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !run) { run = true; last = 0; requestAnimationFrame(frame); } else if (!e.isIntersecting) run = false; }).observe(box);
+    return { go(i) { load(i); load(i + 1); if (i === nxt) return; if (nxt !== cur && p > 0) cur = nxt; nxt = i; p = 0; } };
   }
 
   /* ---------- Copier / formulaire / notes ---------- */

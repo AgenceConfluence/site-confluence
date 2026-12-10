@@ -279,7 +279,7 @@
     const cv = d.createElement("canvas"), gl = cv.getContext("webgl", { antialias: false });
     if (!gl) return null;
     cv.className = "svc-water"; cv.setAttribute("aria-hidden", "true"); box.insertBefore(cv, box.firstChild); box.classList.add("has-water");
-    const GW = 110, GH = 138; let h0 = new Float32Array(GW * GH), h1 = new Float32Array(GW * GH); const bytes = new Uint8Array(GW * GH);
+    const GW = 110, GH = 138; let h0 = new Float32Array(GW * GH), h1 = new Float32Array(GW * GH); const bytes = new Uint8Array(GW * GH * 2), fo0 = new Float32Array(GW * GH), fo1 = new Float32Array(GW * GH);
     const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
     const pr = gl.createProgram();
     gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}"));
@@ -288,7 +288,7 @@
       float txt(vec2 u){vec2 a=u;float m=smoothstep(-.018,.018,(P*1.3-.15+.035*sin(v.x*11.+T*2.6))-v.y);return mix(texture2D(A,a).a,texture2D(B,a).a,m);}
       vec3 col(vec2 u){float m=smoothstep(-.018,.018,(P*1.3-.15+.035*sin(v.x*11.+T*2.6))-v.y);return mix(texture2D(A,u).rgb,texture2D(B,u).rgb,m);}
       void main(){float l=texture2D(H,v-vec2(E.x,0.)).r,r=texture2D(H,v+vec2(E.x,0.)).r,b=texture2D(H,v-vec2(0.,E.y)).r,t=texture2D(H,v+vec2(0.,E.y)).r;
-        vec2 n=vec2(l-r,b-t)*2.4;
+        vec2 n=vec2(l-r,b-t)*1.5;
         n+=vec2(sin(v.y*5.+v.x*2.+T*.9)*.018+sin(v.y*11.-v.x*4.+T*1.4)*.008,cos(v.y*6.-v.x*1.5+T*.75)*.022+cos(v.x*9.+v.y*3.-T*1.2)*.009);
         vec2 par=(M-.5)*vec2(-.02,.02);
         vec2 u=v+n*.032+par;
@@ -303,7 +303,11 @@
         vec3 L=normalize(vec3((M.x-.5)*1.2-.3,(.5-M.y)*1.2+.5,1.));
         float sp=pow(max(0.,dot(N,L)),110.)*smoothstep(.3,1.,v.y)+pow(max(0.,dot(N,L)),400.)*2.;
         float fo=(1.-smoothstep(0.,.022,abs((P*1.3-.15+.035*sin(v.x*11.+T*2.6))-v.y)))*step(.001,P)*step(P,.999);
-        c+=sp*.9*vec3(1.,.95,.85)+fo*.55+length(n)*.1;
+        c+=sp*.9*vec3(1.,.95,.85)+fo*.5+length(n)*.06;
+        float fa=texture2D(H,v+n*.02).a;vec2 q=v*R*vec2(1.,1.25)*9.+vec2(T*.15,-T*.1);
+        float lace=smoothstep(.15,.85,.5+.25*sin(q.x*1.7+sin(q.y*1.3+T*.4)*2.)+.25*sin(q.y*2.1+sin(q.x*1.1-T*.3)*2.));
+        float crest=smoothstep(.012,.05,length(n)-.02);
+        c=mix(c,vec3(.93,.97,.98),clamp(fa*(.35+.65*lace)+crest*.08*lace,0.,.85));
         c=mix(c,c*vec3(.75,.88,1.),smoothstep(.45,.95,length((v-.5)*vec2(1.,1.15))));
         gl_FragColor=vec4(c,1.);}`));
     gl.linkProgram(pr); gl.useProgram(pr);
@@ -333,24 +337,26 @@
     };
     const hT = mk(); gl.uniform1i(U("A"), 0); gl.uniform1i(U("B"), 1); gl.uniform1i(U("H"), 2); gl.uniform2f(U("E"), 1 / GW, 1 / GH);
     let cur = 0, nxt = 0, p = 0, run = false, last = 0, rx = -1, ry = -1, mx = .5, my = .5, tmx = .5, tmy = .5;
+    const foam = (x, y, r, a) => { for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const X = x + i, Y = y + j; if (X < 1 || Y < 1 || X >= GW - 1 || Y >= GH - 1) continue; const q = 1 - Math.hypot(i, j) / (r + .5); if (q > 0) fo0[Y * GW + X] = Math.min(1, fo0[Y * GW + X] + a * q * q); } };
     const drop = (x, y, r, a) => { for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const X = x + i, Y = y + j; if (X < 1 || Y < 1 || X >= GW - 1 || Y >= GH - 1) continue; const q = 1 - Math.hypot(i, j) / (r + .5); if (q > 0) h0[Y * GW + X] += a * q; } };
     box.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); tmx = (e.clientX - r.left) / r.width; tmy = (e.clientY - r.top) / r.height;
       const x = Math.round(tmx * GW), y = Math.round((1 - tmy) * GH);
-      if (rx >= 0) { const st = Math.max(1, Math.ceil(Math.hypot(x - rx, y - ry) / 2)); for (let k = 1; k <= st; k++) drop(Math.round(rx + (x - rx) * k / st), Math.round(ry + (y - ry) * k / st), 3, 1.6 / Math.sqrt(st)); }
+      if (rx >= 0) { const st = Math.max(1, Math.ceil(Math.hypot(x - rx, y - ry) / 2)); for (let k = 1; k <= st; k++) { const X = Math.round(rx + (x - rx) * k / st), Y = Math.round(ry + (y - ry) * k / st); drop(X, Y, 5, .45 / Math.sqrt(st)); foam(X, Y, 4, 1.2 / Math.sqrt(st)); }; }
       rx = x; ry = y; });
     box.addEventListener("pointerleave", () => { rx = ry = -1; tmx = tmy = .5; });
-    box.addEventListener("pointerdown", (e) => { const r = cv.getBoundingClientRect(); drop(Math.round((e.clientX - r.left) / r.width * GW), Math.round((1 - (e.clientY - r.top) / r.height) * GH), 5, 3); });
-    const step = () => { for (let y = 1; y < GH - 1; y++) for (let x = 1; x < GW - 1; x++) { const k = y * GW + x; h1[k] = ((h0[k - 1] + h0[k + 1] + h0[k - GW] + h0[k + GW]) * .5 - h1[k]) * .984; } const t = h0; h0 = h1; h1 = t; };
+    box.addEventListener("pointerdown", (e) => { const r = cv.getBoundingClientRect(); const X = Math.round((e.clientX - r.left) / r.width * GW), Y = Math.round((1 - (e.clientY - r.top) / r.height) * GH); drop(X, Y, 7, 1.4); foam(X, Y, 6, 1); });
+    const step = () => { for (let y = 1; y < GH - 1; y++) for (let x = 1; x < GW - 1; x++) { const k = y * GW + x; h1[k] = ((h0[k - 1] + h0[k + 1] + h0[k - GW] + h0[k + GW]) * .5 - h1[k]) * .991; } const t = h0; h0 = h1; h1 = t; };
+    const foamStep = () => { for (let y = 1; y < GH - 1; y++) for (let x = 1; x < GW - 1; x++) { const k = y * GW + x; fo1[k] = (fo0[k] * .6 + (fo0[k - 1] + fo0[k + 1] + fo0[k - GW] + fo0[k + GW]) * .1) * .993; } const t = fo0; fo0.set(fo1); };
     const size = () => { const r = box.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 1.75); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); gl.viewport(0, 0, cv.width, cv.height); build(); };
     (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(size); size(); addEventListener("resize", size);
     const frame = (now) => { if (!run) return; requestAnimationFrame(frame); const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
       mx += (tmx - mx) * .08; my += (tmy - my) * .08;
       box.style.transform = `perspective(1100px) rotateY(${(mx - .5) * 9}deg) rotateX(${(.5 - my) * 7}deg)`;
-      if (nxt !== cur) { p = Math.min(1, p + dt / 1.25); const ly = Math.round((p * 1.3 - .15) * GH); if (ly > 1 && ly < GH - 1) for (let x = 2; x < GW - 2; x += 9) drop(x + ((Math.random() * 6) | 0), ly, 2, .35); if (p >= 1) { cur = nxt; p = 0; } }
-      else if (Math.random() < .03) drop((Math.random() * GW) | 0, (Math.random() * GH) | 0, 2, .6);
+      if (nxt !== cur) { p = Math.min(1, p + dt / 1.25); const ly = Math.round((p * 1.3 - .15) * GH); if (ly > 1 && ly < GH - 1) for (let x = 2; x < GW - 2; x += 7) { const X = x + ((Math.random() * 5) | 0); drop(X, ly, 3, .22); foam(X, ly, 3, .35); } if (p >= 1) { cur = nxt; p = 0; } }
+      else if (Math.random() < .015) { const X = (Math.random() * GW) | 0, Y = (Math.random() * GH) | 0; drop(X, Y, 4, .25); foam(X, Y, 3, .25); }
       step(); step();
-      for (let k = 0; k < bytes.length; k++) { const val = 128 + h0[k] * 60; bytes[k] = val < 0 ? 0 : val > 255 ? 255 : val; }
-      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, hT); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, GW, GH, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, bytes);
+      foamStep(); for (let k = 0; k < GW * GH; k++) { const val = 128 + h0[k] * 60, fv = fo0[k] * 255; bytes[2 * k] = val < 0 ? 0 : val > 255 ? 255 : val; bytes[2 * k + 1] = fv > 255 ? 255 : fv; }
+      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, hT); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE_ALPHA, GW, GH, 0, gl.LUMINANCE_ALPHA, gl.UNSIGNED_BYTE, bytes);
       if (!tex[cur]) return;
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex[cur]); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[nxt]);
       gl.uniform1f(U("P"), nxt === cur ? 0 : p); gl.uniform1f(U("T"), now / 1000); gl.uniform2f(U("M"), mx, my); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };

@@ -1498,3 +1498,5 @@ html.rm .ab-plus svg{animation:none}
 .p1 .portrait img,.p2 .portrait img{background:transparent}
 /* Mise en avant : gras + surlignage bleu (même style que « complémentarité ») */
 .hl{color:var(--ink);font-weight:600;background:linear-gradient(var(--blue),var(--blue)) 0 88%/100% 38% no-repeat}
+/* Visuel collant des services : toujours visible en entier, même sur un écran d'ordinateur portable */
+.svc-media{width:min(100%,calc((100vh - 140px) * .8));max-height:calc(100vh - 140px);margin-inline:auto}

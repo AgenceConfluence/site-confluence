@@ -1,25 +1,13 @@
 /** Contenus de la page « Réseaux sociaux » (méthode, choix des formules, FAQ). */
 
-export const RS_STEPS = [
-  { title: "Audit", text: "Vos comptes, votre audience et vos concurrents passés au crible : ce qui marche, ce qui freine." },
-  { title: "Stratégie", text: "Objectifs, réseaux, ton et rythme de publication, adaptés à votre temps et à votre budget." },
-  { title: "Contenus", text: "Posts, carrousels, reels et stories, avec tournages sur le terrain si besoin." },
-  { title: "Animation et Ads", text: "Publication, réponses à votre communauté et campagnes Meta ciblées sur votre zone." },
-  { title: "Bilans", text: "Résultats suivis régulièrement et ajustements concrets pour la suite." },
-];
-
 export const RS_FAQ = [
   {
-    q: "Quels réseaux sociaux choisir pour mon entreprise ?",
-    a: "Cela dépend de vos clients. Instagram et Facebook conviennent aux commerces, au tourisme et aux activités locales de la Côte de Jade ; LinkedIn est incontournable pour les entreprises qui vendent à d’autres professionnels. L’audit permet de choisir où concentrer vos efforts.",
-  },
-  {
     q: "Combien coûte une agence de community management à Pornic ?",
-    a: "Le tarif dépend du nombre de réseaux, du rythme de publication, de la création de contenus sur le terrain et des campagnes publicitaires. Nous vous proposons une formule claire après un premier échange gratuit.",
+    a: "Le tarif dépend du type d’accompagnement (audit, conseil, gestion complète, formation), du nombre de réseaux, du rythme de publication, de la création de contenus sur le terrain et des campagnes publicitaires. Nous vous proposons une solution claire après un premier échange gratuit.",
   },
   {
-    q: "Faut-il faire de la publicité sur Facebook et Instagram ?",
-    a: "Pas toujours. Une stratégie organique bien menée suffit à beaucoup d’entreprises locales. Les campagnes Meta sont utiles pour un lancement, une saison touristique, un recrutement ou pour toucher rapidement une zone précise comme Pornic ou la Loire-Atlantique.",
+    q: "Faut-il faire de la publicité sur Facebook, Instagram et LinkedIn ?",
+    a: "Souvent, oui. La portée naturelle des publications baisse d’année en année : même un compte bien animé n’est vu que par une partie de ses abonnés. Un budget publicitaire, même modeste, permet de toucher les bonnes personnes au bon moment, de mesurer précisément ce que rapporte votre communication et de transformer votre visibilité en demandes concrètes. Nous l’associons à une présence naturelle soignée, et nous l’ajustons à vos objectifs : lancement, saison touristique, recrutement ou notoriété sur Pornic et la Loire-Atlantique.",
   },
   {
     q: "Gardons-nous la propriété de nos comptes ?",

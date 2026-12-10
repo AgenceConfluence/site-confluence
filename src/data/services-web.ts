@@ -1,20 +1,11 @@
 /** Contenus de la page « Sites web » (méthode, livrables, FAQ). Modifiable sans toucher au code de la page. */
 
 export const WEB_STEPS = [
-  { title: "Échange et cadrage", text: "Un premier rendez-vous offert, chez vous ou en visio, pour fixer objectifs, pages et devis." },
+  { title: "Échange et cadrage", text: "Un premier rendez-vous, chez vous ou en visio, pour fixer objectifs, pages et devis." },
   { title: "Contenus et maquette", text: "Textes pensés pour vos clients, Google et les IA, puis une maquette à valider." },
   { title: "Création avec l’IA", text: "L’IA accélère la production ; chaque page est relue et testée par notre équipe." },
-  { title: "Mise en ligne", text: "Domaine, redirections, Search Console et fiche Google : votre site part prêt à être trouvé." },
+  { title: "Mise en ligne", text: "Nom de domaine, redirections et déclaration à Google ; fiche Google Business en option. Votre site est visible dès son premier jour." },
   { title: "Suivi", text: "Statistiques, mises à jour et nouvelles pages, ponctuellement ou en maintenance." },
-];
-
-export const WEB_INCLUDED = [
-  "Rapide et pensé mobile",
-  "Optimisé Google et IA",
-  "Formulaire anti-spam",
-  "Statistiques sans cookie",
-  "Mentions légales et RGPD",
-  "Espace d’édition en option",
 ];
 
 export const WEB_FAQ = [

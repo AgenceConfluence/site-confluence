@@ -343,15 +343,20 @@
           cx.beginPath(); cx.moveTo(bx - s * .2 * z, by); cx.lineTo(bx + s * .2 * z, by); cx.lineTo(bx + s * .14 * z, by + s * .1 * z); cx.lineTo(bx - s * .14 * z, by + s * .1 * z); cx.fillStyle = INK; cx.fill();
           rect(bx - s * .008, by - s * .55 * z, s * .016, s * .55 * z, INK); cx.beginPath(); cx.moveTo(bx + s * .01, by - s * .52 * z); cx.lineTo(bx + s * .2 * z, by - s * .04); cx.lineTo(bx + s * .01, by - s * .04); cx.fillStyle = c === INK ? P : c; cx.fill(); });
         cx.beginPath(); cx.moveTo(x + s * .72, y - s * .18); cx.lineTo(x + s * .72, y - s * .6); cx.strokeStyle = INK; cx.lineWidth = 2; cx.stroke(); },
-      (x, y, s) => { // cible flottante : atteindre vos cibles (campagnes)
-        const bo = Math.sin(t * 1.7) * s * .03; [[.42, R], [.32, P], [.22, R], [.11, P]].forEach(([r, c]) => { cx.beginPath(); cx.ellipse(x, y - s * .18 + bo, s * r, s * r * .9, 0, 0, Math.PI * 2); cx.fillStyle = c; cx.fill(); });
-        circ(x, y - s * .18 + bo, s * .05, R);
-        const fx = x + s * .02 + Math.sin(t * 3) * s * .01; cx.save(); cx.translate(fx, y - s * .2 + bo); cx.rotate(-.7); rect(0, -s * .015, s * .55, s * .03, INK); cx.beginPath(); cx.moveTo(s * .55, -s * .07); cx.lineTo(s * .68, 0); cx.lineTo(s * .55, s * .07); cx.fillStyle = INK; cx.fill(); cx.restore(); },
-      (x, y, s) => { // île et sommet : de nouveaux sommets (formations)
-        cx.beginPath(); cx.moveTo(x - s * 1.1, y + s * .02); cx.lineTo(x - s * .2, y - s * 1.05); cx.lineTo(x + s * .25, y - s * .55); cx.lineTo(x + s * .45, y - s * .75); cx.lineTo(x + s * 1.1, y + s * .02); cx.closePath(); cx.fillStyle = "#7ea18a"; cx.fill();
-        cx.beginPath(); cx.moveTo(x - s * .2, y - s * 1.05); cx.lineTo(x - s * .38, y - s * .82); cx.lineTo(x - s * .24, y - s * .86); cx.lineTo(x - s * .12, y - s * .78); cx.lineTo(x - s * .03, y - s * .84); cx.closePath(); cx.fillStyle = P; cx.fill();
-        rect(x - s * .21, y - s * 1.35, s * .02, s * .32, INK); cx.beginPath(); cx.moveTo(x - s * .19, y - s * 1.35); cx.lineTo(x + s * (.05 + Math.sin(t * 5) * .02), y - s * 1.28); cx.lineTo(x - s * .19, y - s * 1.2); cx.fillStyle = R; cx.fill();
-        cx.beginPath(); cx.ellipse(x, y + s * .02, s * 1.15, s * .1, 0, Math.PI, 0); cx.fillStyle = SAND; cx.fill(); },
+      (x, y, s) => { // banc de poissons qui sautent : toucher votre public (campagnes)
+        for (let k = 0; k < 4; k++) { const ph = ((t * .45 + k * .27) % 1), fx = x + (k - 1.5) * s * .32 + (ph - .5) * s * .5, fy = y - Math.sin(ph * Math.PI) * s * (.55 + k % 2 * .2);
+          const ang = Math.cos(ph * Math.PI) * -.9; cx.save(); cx.translate(fx, fy); cx.rotate(ang);
+          cx.beginPath(); cx.ellipse(0, 0, s * .13, s * .055, 0, 0, Math.PI * 2); cx.fillStyle = k % 2 ? R : "#4f7fa6"; cx.fill();
+          cx.beginPath(); cx.moveTo(-s * .11, 0); cx.lineTo(-s * .2, -s * .06); cx.lineTo(-s * .2, s * .06); cx.closePath(); cx.fill(); circ(s * .07, -s * .012, s * .012, P); cx.restore();
+          if (ph < .12 || ph > .88) { const q = ph < .5 ? ph : 1 - ph; cx.beginPath(); cx.arc(fx, y + 2, s * .08 * (1 - q * 8) + 1, Math.PI, 0); cx.strokeStyle = P; cx.lineWidth = 2; cx.stroke(); } } },
+      (x, y, s) => { // île déserte et volcan : de nouveaux horizons (formations)
+        cx.beginPath(); cx.moveTo(x - s * .55, y - s * .12); cx.lineTo(x - s * .12, y - s * .78); cx.lineTo(x + s * .04, y - s * .78); cx.lineTo(x + s * .42, y - s * .12); cx.closePath(); cx.fillStyle = "#9a6b4f"; cx.fill();
+        cx.beginPath(); cx.moveTo(x - s * .12, y - s * .78); cx.lineTo(x - s * .07, y - s * .6); cx.lineTo(x - s * .02, y - s * .7); cx.lineTo(x + s * .04, y - s * .78); cx.closePath(); cx.fillStyle = R; cx.fill();
+        for (let k = 0; k < 3; k++) { const ph = (t * .25 + k / 3) % 1; cx.save(); cx.globalAlpha = .75 * (1 - ph); circ(x - s * .04 + Math.sin(ph * 5 + k) * s * .06 + ph * s * .25, y - s * (.85 + ph * .55), s * (.06 + ph * .1), "#e9e4da"); cx.restore(); }
+        cx.beginPath(); cx.ellipse(x + s * .05, y + s * .02, s * 1.05, s * .22, 0, Math.PI, 0); cx.fillStyle = SAND; cx.fill(); cx.strokeStyle = P; cx.lineWidth = 2.5; cx.stroke();
+        const px = x + s * .62, py = y - s * .14, sw = Math.sin(t * 1.3) * .06; cx.beginPath(); cx.moveTo(px, py); cx.quadraticCurveTo(px + s * .08, py - s * .35, px - s * .02 + sw * s, py - s * .62); cx.strokeStyle = "#8a6640"; cx.lineWidth = s * .045; cx.lineCap = "round"; cx.stroke();
+        for (let k = 0; k < 5; k++) { const a = -2.6 + k * .55 + sw; cx.beginPath(); cx.moveTo(px - s * .02 + sw * s, py - s * .62); cx.quadraticCurveTo(px + Math.cos(a) * s * .2 + sw * s, py - s * .7 + Math.sin(a) * s * .15, px + Math.cos(a) * s * .32 + sw * s, py - s * .58 + Math.sin(a) * s * .2 + s * .1); cx.strokeStyle = "#5f8f6a"; cx.lineWidth = s * .05; cx.stroke(); }
+        circ(px + s * .03, py - s * .58, s * .035, "#8a6640"); },
       (x, y, s) => { // bouée de sauvetage : aide à la demande
         const bo = Math.sin(t * 1.9) * s * .04, cy = y - s * .12 + bo; cx.save(); cx.translate(x, cy); cx.rotate(t * .3);
         for (let k = 0; k < 8; k++) { cx.beginPath(); cx.arc(0, 0, s * .34, k * Math.PI / 4, (k + 1) * Math.PI / 4); cx.arc(0, 0, s * .17, (k + 1) * Math.PI / 4, k * Math.PI / 4, true); cx.closePath(); cx.fillStyle = k % 2 ? P : R; cx.fill(); }
@@ -378,12 +383,10 @@
       crest(0);
       path(1); cx.fillStyle = BD; cx.fill();
       // sillage
-      cx.fillStyle = "rgba(250,250,248,.85)"; wake.forEach((w) => { cx.beginPath(); cx.ellipse(w.x, w.y, w.r * 1.6, w.r * .5, 0, 0, Math.PI * 2); cx.globalAlpha = w.a; cx.fill(); }); cx.globalAlpha = 1;
       // voilier : penche dans le sens de la marche et vers la souris
       if (boat.complete && boat.naturalWidth) {
-        const bx = W * .3 + pmx * W * .12, bw = W * .2, bh = bw * 260 / 240, y = wave(1, bx), sl = Math.atan2(wave(1, bx + 14) - wave(1, bx - 14), 28) + vel * .9 + pmx * .12;
+        const bx = W * .24 + pmx * W * .1, bw = W * .2, bh = bw * 260 / 240, y = wave(1, bx), sl = Math.atan2(wave(1, bx + 14) - wave(1, bx - 14), 28) + vel * .9 + pmx * .12;
         cx.save(); cx.translate(bx, y + bh * .1); cx.rotate(sl); cx.drawImage(boat, -bw / 2, -bh * .92, bw, bh); cx.restore();
-        if (Math.abs(vel) > .004 || Math.random() < .08) wake.push({ x: bx - bw * .45, y: y + 2, r: 3 + Math.random() * 4, a: .9 });
       }
       crest(1);
       path(2); cx.fillStyle = "#6f9cc0"; cx.fill(); crest(2);
@@ -394,7 +397,6 @@
     const frame = (now) => { if (!run) return; requestAnimationFrame(frame); const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; t += dt;
       hover += (tHover - hover) * .05; mx += (tmx - mx) * .06; my += (tmy - my) * .06; surge *= .975;
       const pc = cam; cam += (camT - cam) * .08; vel = vel * .85 + (cam - pc) * .15;
-      wake.forEach((w) => { w.x -= 1.2 + Math.abs(vel) * 300; w.r += .15; w.a *= .96; }); wake = wake.filter((w) => w.a > .05 && w.x > -20);
       draw(); };
     if (reduce) { boat.onload = draw; draw(); }
     else new IntersectionObserver(([e]) => { if (e.isIntersecting && !run) { run = true; last = 0; requestAnimationFrame(frame); } else if (!e.isIntersecting) run = false; }).observe(box);

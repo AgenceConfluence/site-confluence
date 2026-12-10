@@ -1415,7 +1415,7 @@ html.rm .ab-plus svg{animation:none}
 .g-rating:hover b,.g-rating:focus-visible b{text-decoration:underline}
 .g-stars{color:#F5A623;letter-spacing:2px;font-size:1.05rem}
 .coords .g-rating{margin-top:4px}
-.hero-rating{margin-top:18px}
+
 .form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form-err{margin-top:14px;padding:12px 14px;border-radius:12px;background:#fdecea;color:#8a1c12;font-size:.95rem}
 .form-err a{color:inherit;font-weight:600}
@@ -1476,3 +1476,25 @@ html.rm .ab-plus svg{animation:none}
 @media (max-width:600px){.sm-steps{grid-template-columns:minmax(0,1fr)}.sm-steps li{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:18px}.sm-steps h3{margin:0;flex:1}.sm-steps p{flex-basis:100%}}
 .coords .ct-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:10px}
 .coords .ct-foot .socials{margin:0}
+
+/* ---------- Posts clients (cartes flottantes) ---------- */
+.pc-av-logo{background:#fff;overflow:hidden}
+.pc-av-logo img{width:78%;height:78%;object-fit:contain}
+.pc-ins .bars2{gap:8px}
+.pc-ins .bars2 .wk{flex:1;display:flex;align-items:flex-end;gap:2px;height:100%}
+.pc-ins .bars2 .wk i{flex:1;height:var(--h);border-radius:3px 3px 0 0}
+.pc-ins .bars2 .wk i.imp{background:var(--blue)}
+.pc-ins .bars2 .wk i.por{background:var(--red)}
+
+/* ---------- Hero : vidéo « sable » redimensionnée (et non découpée) pour garder le texte lisible ---------- */
+.hero-film.hero-sable{clip-path:none;inset:42% 4% 12% 60%;border-radius:18px}
+.hero-film.hero-sable video{transform:none}
+@media (max-width:760px){.hero-film.hero-sable{inset:var(--ft,48%) 5% 11% 5%;border-radius:16px}}
+@media (min-width:761px) and (max-width:1100px) and (orientation:portrait){.hero-film.hero-sable{inset:var(--ft,58%) 7% 10% 7%}}
+@media (max-height:500px) and (orientation:landscape){.hero-film.hero-sable{inset:37% 4% 14% 62%;border-radius:14px}}
+@media (max-width:760px){.hero-film.hero-sable{bottom:calc(100% - var(--ft,48%) - min(260px,34vh))}}
+.hero .hero-rating{margin:0 0 18px;position:relative;z-index:3}
+.portrait .pt-bk{position:absolute;inset:0;border-radius:999px 999px 18px 18px;background:var(--blue);z-index:0}
+.p1 .portrait img,.p2 .portrait img{background:transparent}
+/* Mise en avant : gras + surlignage bleu (même style que « complémentarité ») */
+.hl{color:var(--ink);font-weight:600;background:linear-gradient(var(--blue),var(--blue)) 0 88%/100% 38% no-repeat}

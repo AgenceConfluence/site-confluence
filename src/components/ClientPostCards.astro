@@ -1,0 +1,12 @@
+---
+/** Les 4 publications clients qui flottent autour du téléphone (données : src/data/social-showcase.ts). */
+import { CLIENT_POSTS } from "../data/social-showcase";
+---
+{CLIENT_POSTS.map((p) => (
+  <figure class={`float pcard-ig ${p.kind} ${p.slot}`}>
+    <span class="pc-h"><span class="pc-av pc-av-logo"><img src={`/assets/img/${p.logo}`} alt="" loading="lazy"></span><span class="pc-who"><b>{p.handle}</b><small>{p.sub}</small></span><i>···</i></span>
+    {p.kind === "reel"
+      ? <span class="pc-img reel"><img src={`/assets/img/feed/${p.img}.webp`} alt={`Publication réalisée pour ${p.label ?? p.handle}`} loading="lazy"><span class="play"></span>{p.label && <span class="rl">{p.label}</span>}</span>
+      : <><span class="pc-img"><img src={`/assets/img/feed/${p.img}.webp`} alt={`Publication réalisée pour ${p.handle}`} loading="lazy"></span><span class="pc-act"><svg class="ic lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3s-7.4-4.5-9.1-9.1C1.6 7.8 3.8 4.6 7.1 4.6c2 0 3.5 1.1 4.9 2.9 1.4-1.8 2.9-2.9 4.9-2.9 3.3 0 5.5 3.2 4.2 6.6-1.7 4.6-9.1 9.1-9.1 9.1z"/></svg><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 15.6A8.6 8.6 0 1 0 17 19.7L21 21l-.4-5.4z"/></svg><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3 2.5 10.2l7.3 2.9L12.6 21 21.5 3zM9.8 13.1 21.5 3"/></svg><svg class="ic sv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4.6-5.5 4.6z"/></svg></span>{p.caption && <span class="pc-cap"><b>{p.handle}</b> {p.caption}</span>}</>}
+  </figure>
+))}

@@ -7,7 +7,7 @@
 export const SITE_URL = "https://www.agence-confluence.com";
 
 /** Adresse e-mail affichée sur le site. Peut être surchargée par la variable d'environnement CFL_MAIL. */
-export const MAIL: string = import.meta.env.CFL_MAIL || "contact@agence-confluence.com";
+export const MAIL: string = import.meta.env.CFL_MAIL || "confluence.agence@gmail.com";
 
 /** Numéros affichés ; le lien d'appel (tel:) est calculé par `telHref`. */
 export const PHONES = ["06 44 89 71 76", "06 73 07 62 31"];

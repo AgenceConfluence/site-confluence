@@ -375,8 +375,13 @@
       const htl = G.timeline({ scrollTrigger: { trigger: hero, start: "top top", end: "+=230%", scrub: mob ? .6 : 1, pin: true, invalidateOnRefresh: true } })
         .to(lines, { xPercent: (i) => (i % 2 ? 50 : -50), opacity: 0, ease: "power2.in", stagger: .05, duration: 1 }, 0)
         .fromTo(".hero-foot .scroll-cue, .hero-socials, .film-tag", { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: .5, immediateRender: false }, 0)
-        .fromTo(".hero-film", { clipPath: () => getComputedStyle(film).clipPath }, { clipPath: () => innerWidth < 760 ? "inset(2% 3% 2% 3% round 16px)" : "inset(4% 3% 4% 3% round 22px)", ease: "power2.inOut", duration: 1.5, immediateRender: false }, 0)
-        .to(".hero-film video", { scale: 1, ease: "none", duration: 1.5 }, 0)
+        .add(film && film.classList.contains("hero-sable")
+          // vidéo « sable » : le cadre grandit réellement, la vidéo reste centrée et lisible
+          ? G.fromTo(film, { top: () => getComputedStyle(film).top, right: () => getComputedStyle(film).right, bottom: () => getComputedStyle(film).bottom, left: () => getComputedStyle(film).left },
+              { top: () => innerWidth < 760 ? "2%" : "4%", bottom: () => innerWidth < 760 ? "2%" : "4%", left: "3%", right: "3%", ease: "power2.inOut", duration: 1.5, immediateRender: false })
+          : G.timeline()
+              .fromTo(".hero-film", { clipPath: () => getComputedStyle(film).clipPath }, { clipPath: () => innerWidth < 760 ? "inset(2% 3% 2% 3% round 16px)" : "inset(4% 3% 4% 3% round 22px)", ease: "power2.inOut", duration: 1.5, immediateRender: false }, 0)
+              .to(".hero-film video", { scale: 1, ease: "none", duration: 1.5 }, 0), 0)
         // le rond bleu part de sa taille d'arrivée (jamais plus petit), même en remontant
         .fromTo(".hero .s-blue", { scale: 1, xPercent: 0 }, { scale: 1.35, xPercent: 18, ease: "none", duration: 1.5, immediateRender: false }, 0)
         .to(red, { scale: cover, ease: "power2.in", duration: redDur }, redAt)
@@ -552,7 +557,10 @@
 
     // Portraits : l'arche se remplit de bas en haut, le sticker arrive en roulant
     d.querySelectorAll(".portrait").forEach((p) => {
-      G.fromTo(p.querySelector("img"), { clipPath: "inset(100% 0 0 0 round 999px 999px 18px 18px)" }, { clipPath: "inset(0% 0 0 0 round 999px 999px 18px 18px)", ease: "power2.out", scrollTrigger: { trigger: p, start: "top 90%", end: "top 40%", scrub: 1 } });
+      // d'abord le fond bleu, puis la photo qui le recouvre (même effet pour Emilie et Simon)
+      const bk = d.createElement("span"); bk.className = "pt-bk"; bk.setAttribute("aria-hidden", "true"); p.prepend(bk);
+      G.fromTo(bk, { clipPath: "inset(100% 0 0 0 round 999px 999px 18px 18px)" }, { clipPath: "inset(0% 0 0 0 round 999px 999px 18px 18px)", ease: "power2.out", scrollTrigger: { trigger: p, start: "top 95%", end: "top 60%", scrub: 1 } });
+      G.fromTo(p.querySelector("img"), { clipPath: "inset(100% 0 0 0 round 999px 999px 18px 18px)" }, { clipPath: "inset(0% 0 0 0 round 999px 999px 18px 18px)", ease: "power2.out", scrollTrigger: { trigger: p, start: "top 78%", end: "top 35%", scrub: 1 } });
       const st = p.querySelector(".sticker"); st && G.from(st, { scale: 0, rotate: -180, ease: "back.out(2)", scrollTrigger: { trigger: p, start: "top 70%", end: "top 40%", scrub: 1 } });
       const q = p.querySelector(".qr"); q && G.from(q, { scale: 0, ease: "none", scrollTrigger: { trigger: p, start: "top 85%", end: "top 45%", scrub: 1 } });
     });

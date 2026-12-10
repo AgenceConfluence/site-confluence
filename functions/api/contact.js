@@ -4,7 +4,7 @@
  *
  * Variables à définir dans Cloudflare (Pages → Settings → Variables and secrets) :
  *   RESEND_API_KEY  clé API Resend (secret)
- *   CONTACT_TO      adresse qui reçoit les demandes, ex. contact@agence-confluence.com
+ *   CONTACT_TO      adresse qui reçoit les demandes, ex. confluence.agence@gmail.com
  *   CONTACT_FROM    expéditeur vérifié chez Resend, ex. "Site Confluence <site@agence-confluence.com>"
  */
 const NEEDS = { rs: "Réseaux sociaux", site: "Nouveau site", webflow: "Site Webflow existant", autre: "Autre chose" };

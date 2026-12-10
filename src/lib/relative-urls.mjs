@@ -3,6 +3,7 @@
  * en liens relatifs (« ../chemin »). Le site fonctionne ainsi aussi bien
  * en ligne que sur un ordinateur en ouvrant index.html (double-clic).
  * La page 404 garde des liens absolus : elle peut s'afficher à n'importe quelle adresse.
+ * Au passage, les liens vers d'autres sites reçoivent target="_blank".
  */
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -27,6 +28,15 @@ export function toRelative(html, prefix) {
     .replace(/url\('(\/(?!\/)[^']*)'\)/g, (_, url) => `url('${fix(url)}')`);
 }
 
+/** Liens vers d'autres sites : ouverts dans un nouvel onglet, pour ne pas faire quitter le site. */
+export function externalLinksInNewTab(html) {
+  return html.replace(/<a\b([^>]*?)\bhref="(https?:\/\/[^"]+)"([^>]*)>/g, (tag, before, url, after) => {
+    if (/agence-confluence\.com/.test(url) || /\btarget=/.test(before + after)) return tag;
+    const rel = /\brel="/.test(before + after) ? "" : ' rel="noopener"';
+    return `<a${before}href="${url}"${after} target="_blank"${rel}>`;
+  });
+}
+
 export default function relativeUrls() {
   return {
     name: "relative-urls",
@@ -36,9 +46,10 @@ export default function relativeUrls() {
         let count = 0;
         for await (const file of htmlFiles(root)) {
           const rel = path.relative(root, file).split(path.sep);
-          if (rel[0] === "404.html" || rel[0] === "jeu-pornic") continue;
-          const prefix = "../".repeat(rel.length - 1);
-          await writeFile(file, toRelative(await readFile(file, "utf8"), prefix));
+          if (rel[0] === "jeu-pornic") continue;
+          let html = externalLinksInNewTab(await readFile(file, "utf8"));
+          if (rel[0] !== "404.html") html = toRelative(html, "../".repeat(rel.length - 1));
+          await writeFile(file, html);
           count++;
         }
         logger.info(`${count} pages converties en liens relatifs`);

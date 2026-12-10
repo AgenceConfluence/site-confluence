@@ -116,7 +116,7 @@ Anti-spam : champ piège invisible + délai minimal. En cas d'échec, le visiteu
 | Variable | Exemple |
 |---|---|
 | `RESEND_API_KEY` (secret) | clé créée sur resend.com |
-| `CONTACT_TO` | `contact@agence-confluence.com` |
+| `CONTACT_TO` | `confluence.agence@gmail.com` |
 | `CONTACT_FROM` | `Site Confluence <site@agence-confluence.com>` (domaine vérifié chez Resend, réglage DNS) |
 
 Sur GitHub Pages (aperçu), le formulaire ne peut pas fonctionner : il affiche le message de secours.

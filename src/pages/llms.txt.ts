@@ -5,13 +5,11 @@
 import type { APIRoute } from "astro";
 import { SITE_URL, MAIL, PHONES, OFFICE_LINE, HOURS, AREAS, GOOGLE_REVIEWS, SOCIALS } from "../config/site";
 import { getRealisations, caseUrl } from "../lib/realisations";
-import { getPosts, postUrl } from "../lib/blog";
 import { WEB_FAQ } from "../data/services-web";
 import { RS_FAQ } from "../data/reseaux-sociaux";
 
 export const GET: APIRoute = async () => {
   const cases = await getRealisations();
-  const posts = await getPosts();
   const u = (p: string) => `${SITE_URL}${p}`;
   const txt = `# Agence Confluence
 
@@ -39,11 +37,8 @@ ${[...WEB_FAQ, ...RS_FAQ].map((f) => `- ${f.q} ${f.a}`).join("\n")}
 ## Réalisations
 ${cases.map((c) => `- [${c.data.name}](${u(caseUrl(c))}) (${c.data.place}) : ${c.data.lead}`).join("\n")}
 
-## Articles
-${posts.length ? posts.map((p) => `- [${p.data.title}](${u(postUrl(p))}) : ${p.data.description}`).join("\n") : "- Aucun article pour le moment"}
-
 ## Pages
-- [Accueil](${u("/")}) · [À propos](${u("/a-propos/")}) · [Réalisations](${u("/realisations/")}) · [Blog](${u("/blog/")}) · [Mentions légales](${u("/mentions-legales/")})
+- [Accueil](${u("/")}) · [À propos](${u("/a-propos/")}) · [Réalisations](${u("/realisations/")}) · [Mentions légales](${u("/mentions-legales/")})
 `;
   return new Response(txt, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 };

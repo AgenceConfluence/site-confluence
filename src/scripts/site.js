@@ -267,79 +267,140 @@
       idx.textContent = String(i + 1).padStart(2, "0");
       arc.style.transform = `scale(${1 + (i % 3) * .25}) rotate(${i * 30}deg)`;
     };
-    const water = svcSea(media, items);
-    const set2 = (i) => { set(i); water && water.go(i); };
-    const io = new IntersectionObserver((ens) => ens.forEach((en) => { if (en.isIntersecting) set2(items.indexOf(en.target)); }), { rootMargin: "-45% 0px -45% 0px" });
-    items.forEach((it) => io.observe(it)); set(0);
+    const sea = svcSea(media, items);
+    let curI = -1;
+    const set2 = (i) => { if (i === curI) return; curI = i; set(i); sea && sea.go(i); };
+    const grid = d.querySelector(".svc-grid"), list = d.querySelector(".svc-list");
+    if (sea && G && ST && !reduce && grid && list) {
+      // V14 : mini-film épinglé. Le scroll est bloqué, le voilier traverse les 7 escales, un service par escale.
+      MM("(min-width: 861px)", () => {
+        root.classList.add("svc-film");
+        const fit = () => { list.style.height = ""; const h = Math.max(...items.map((it) => it.scrollHeight)); list.style.height = h + "px"; };
+        fit(); addEventListener("resize", fit);
+        const n = items.length;
+        const tr = ST.create({ trigger: grid, start: () => "top " + Math.max(80, (innerHeight - grid.offsetHeight) / 2), end: () => "+=" + innerHeight * .75 * n, pin: true, scrub: true, invalidateOnRefresh: true, anticipatePin: 1,
+          onUpdate: (st) => { const f = st.progress * (n - 1); sea.cam(f); set2(Math.min(n - 1, Math.round(f))); } });
+        set2(0); sea.cam(0);
+        return () => { tr.kill(); root.classList.remove("svc-film"); list.style.height = ""; removeEventListener("resize", fit); };
+      });
+      MM("(max-width: 860px)", () => { items.forEach((it) => it.classList.add("on")); });
+    } else {
+      const io = new IntersectionObserver((ens) => ens.forEach((en) => { if (en.isIntersecting) set2(items.indexOf(en.target)); }), { rootMargin: "-45% 0px -45% 0px" });
+      items.forEach((it) => io.observe(it)); set2(0);
+    }
   }
 
-  /* V13 : petite marine dessinée (style du voilier de l'accueil). Le texte du service flotte dans le ciel,
-     le voilier suit la souris sur la houle, la mer se gonfle sous le curseur, la plage en bas. */
+  /* V14 : mini-film dessiné (style du voilier de l'accueil). Le voilier navigue d'escale en escale au scroll :
+     phare, bouée, port, cible, île, bouée de sauvetage, plage. La souris gonfle la mer et fait pencher le bateau. */
   function svcSea(box, items) {
     if (!matchMedia("(min-width: 861px)").matches) return null;
     const cv = d.createElement("canvas"), cx = cv.getContext("2d");
     if (!cx) return null;
     cv.className = "svc-water"; cv.setAttribute("aria-hidden", "true"); box.insertBefore(cv, box.firstChild); box.classList.add("has-sea");
-    const txt = d.createElement("div"); txt.className = "sea-txt"; txt.setAttribute("aria-hidden", "true"); box.appendChild(txt);
-    const show = (i, anim) => {
-      const it = items[i], tg = it.querySelector(".tagline");
-      const el = d.createElement("div"); el.className = "st-in";
-      el.innerHTML = `<span class="st-n">${String(i + 1).padStart(2, "0")}</span><strong></strong><em></em>`;
-      el.querySelector("strong").textContent = it.querySelector("h3").textContent.trim();
-      el.querySelector("em").textContent = tg ? tg.textContent.trim() : "";
-      [...txt.children].forEach((o) => { o.classList.add("out"); setTimeout(() => o.remove(), 700); });
-      txt.appendChild(el); if (anim) requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("in"))); else el.classList.add("in");
-    };
-    const boat = new Image(); boat.src = "/assets/img/boat.svg";
-    // le chemin absolu est réécrit en relatif au build : on le recalcule depuis la feuille de style du site
-    const css = d.querySelector('link[href*="assets/css/"]'); if (css) boat.src = css.href.replace(/assets\/css\/.*$/, "assets/img/boat.svg");
-    let W = 0, H = 0, dpr = 1, run = false, last = 0, t = 0, mx = .5, tmx = .5, hover = 0, tHover = 0, surge = 0, bx = .5, idx = 0;
+    const hud = d.createElement("div"); hud.className = "sea-hud"; hud.setAttribute("aria-hidden", "true");
+    hud.innerHTML = `<span class="sh-n">01</span><span class="sh-t"></span><span class="sh-dots">${items.map(() => "<i></i>").join("")}</span>`; box.appendChild(hud);
+    const hn = hud.querySelector(".sh-n"), ht = hud.querySelector(".sh-t"), dots = [...hud.querySelectorAll(".sh-dots i")];
+    const boat = new Image(); const css = d.querySelector('link[href*="assets/css/"]'); boat.src = css ? css.href.replace(/assets\/css\/.*$/, "assets/img/boat.svg") : "/assets/img/boat.svg";
+    const R = "#F04438", B = "#C7DCEB", BD = "#a9c6dc", INK = "#202020", P = "#FAFAF8", SAND = "#EBD9BE";
+    let W = 0, H = 0, dpr = 1, run = false, last = 0, t = 0, mx = .5, tmx = .5, my = .5, tmy = .5, hover = 0, tHover = 0, surge = 0, idx = 0;
+    let cam = 0, camT = 0, vel = 0, wake = [];
     const size = () => { const r = box.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); };
     size(); addEventListener("resize", size);
-    box.addEventListener("pointermove", (e) => { const r = box.getBoundingClientRect(); tmx = Math.min(.95, Math.max(.05, (e.clientX - r.left) / r.width)); tHover = 1; });
-    box.addEventListener("pointerleave", () => { tHover = 0; });
-    box.addEventListener("pointerdown", () => { surge = Math.min(1.4, surge + .7); });
-    const SUN = ["#C7DCEB", "#F04438", "#C7DCEB", "#F04438", "#C7DCEB", "#F04438", "#C7DCEB"];
-    // hauteur d'une couche de vague à l'abscisse x (0..1), en px
-    const wave = (k, x) => {
-      const base = H * [.56, .64, .73][k], A = H * [.018, .024, .03][k] * (1 + surge * .9);
-      const ph = t * [.55, .8, 1.05][k] + k * 1.7;
-      let y = base + Math.sin(x * [5.5, 7, 8.5][k] + ph) * A + Math.sin(x * [11, 13, 15][k] - ph * 1.3) * A * .35;
-      const g = Math.exp(-Math.pow((x - mx) / .16, 2)) * hover; y -= g * H * [.02, .035, .05][k]; // la mer se gonfle sous le curseur
+    box.addEventListener("pointermove", (e) => { const r = box.getBoundingClientRect(); tmx = (e.clientX - r.left) / r.width; tmy = (e.clientY - r.top) / r.height; tHover = 1; });
+    box.addEventListener("pointerleave", () => { tHover = 0; tmx = tmy = .5; });
+    box.addEventListener("pointerdown", () => { surge = Math.min(1.6, surge + .8); });
+    const PW = () => W * .9; // largeur d'une escale dans le monde
+    const wave = (k, x) => { // x en px écran
+      const wx = x / W + cam * PW() / W * [.55, .8, 1.05][k];
+      const base = H * [.56, .64, .74][k], A = H * [.016, .022, .028][k] * (1 + surge);
+      const ph = t * [.5, .75, 1][k] + k * 1.7;
+      let y = base + Math.sin(wx * [5.5, 7, 8.5][k] + ph) * A + Math.sin(wx * [11, 13, 15][k] - ph * 1.3) * A * .35;
+      y -= Math.exp(-Math.pow((x / W - mx) / .15, 2)) * hover * H * [.018, .03, .045][k];
       return y;
     };
-    const fill = (k, col) => { cx.beginPath(); cx.moveTo(0, H); for (let i = 0; i <= 60; i++) { const x = i / 60; cx.lineTo(x * W, wave(k, x)); } cx.lineTo(W, H); cx.closePath(); cx.fillStyle = col; cx.fill(); };
-    const crest = (k) => { cx.beginPath(); for (let i = 0; i <= 60; i++) { const x = i / 60; const y = wave(k, x) + 1.5; i ? cx.lineTo(x * W, y) : cx.moveTo(x * W, y); } cx.strokeStyle = "rgba(250,250,248,.9)"; cx.lineWidth = 2.2; cx.setLineDash([W * .05, W * .07]); cx.lineDashOffset = -t * 18 * (k + 1); cx.stroke(); cx.setLineDash([]); };
-    const gull = (x, y, s, f) => { cx.beginPath(); cx.moveTo(x - s, y); cx.quadraticCurveTo(x - s * .5, y - s * (.5 + f * .4), x, y); cx.quadraticCurveTo(x + s * .5, y - s * (.5 + f * .4), x + s, y); cx.strokeStyle = "#202020"; cx.lineWidth = 2; cx.lineCap = "round"; cx.stroke(); };
+    const path = (k) => { cx.beginPath(); cx.moveTo(0, H); for (let i = 0; i <= 64; i++) { const x = i / 64 * W; cx.lineTo(x, wave(k, x)); } cx.lineTo(W, H); cx.closePath(); };
+    const crest = (k) => { cx.beginPath(); for (let i = 0; i <= 64; i++) { const x = i / 64 * W; i ? cx.lineTo(x, wave(k, x) + 1.5) : cx.moveTo(x, wave(k, x) + 1.5); } cx.strokeStyle = "rgba(250,250,248,.9)"; cx.lineWidth = 2.2; cx.setLineDash([W * .05, W * .07]); cx.lineDashOffset = -t * 16 * (k + 1) + cam * PW() * [.55, .8, 1.05][k]; cx.stroke(); cx.setLineDash([]); };
+    const circ = (x, y, r, c) => { cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fillStyle = c; cx.fill(); };
+    const rect = (x, y, w, h, c) => { cx.fillStyle = c; cx.fillRect(x, y, w, h); };
+    const gull = (x, y, s, f) => { cx.beginPath(); cx.moveTo(x - s, y); cx.quadraticCurveTo(x - s * .5, y - s * (.4 + f * .5), x, y); cx.quadraticCurveTo(x + s * .5, y - s * (.4 + f * .5), x + s, y); cx.strokeStyle = INK; cx.lineWidth = 2; cx.lineCap = "round"; cx.stroke(); };
+    // les escales : chacune posée sur l'horizon (couche 0), dessinée en aplats
+    const L = [
+      (x, y, s) => { // phare : voir clair (audit)
+        cx.beginPath(); cx.moveTo(x - s * .14, y); cx.lineTo(x - s * .09, y - s * .9); cx.lineTo(x + s * .09, y - s * .9); cx.lineTo(x + s * .14, y); cx.closePath(); cx.fillStyle = P; cx.fill();
+        for (let k = 0; k < 3; k++) { const a = y - s * (.12 + k * .26), b2 = a - s * .12, wA = s * (.135 - k * .016), wB = s * (.125 - k * .016); cx.beginPath(); cx.moveTo(x - wA, a); cx.lineTo(x - wB, b2); cx.lineTo(x + wB, b2); cx.lineTo(x + wA, a); cx.fill(); cx.fillStyle = R; cx.fill(); cx.fillStyle = P; }
+        rect(x - s * .12, y - s * 1.02, s * .24, s * .12, INK); circ(x, y - s * .96, s * .05, "#FFD37A");
+        cx.beginPath(); cx.moveTo(x - s * .16, y - s * 1.02); cx.lineTo(x, y - s * 1.16); cx.lineTo(x + s * .16, y - s * 1.02); cx.fillStyle = R; cx.fill();
+        const a2 = t * .9; cx.save(); cx.globalAlpha = .22; cx.beginPath(); cx.moveTo(x, y - s * .96); cx.lineTo(x + Math.cos(a2) * s * 2.2, y - s * .96 - s * .25); cx.lineTo(x + Math.cos(a2) * s * 2.2, y - s * .96 + s * .25); cx.fillStyle = "#FFD37A"; cx.fill(); cx.restore();
+        cx.beginPath(); cx.ellipse(x, y + s * .02, s * .42, s * .1, 0, Math.PI, 0); cx.fillStyle = "#8d8a80"; cx.fill(); },
+      (x, y, s) => { // bouée à fanion : on vous accompagne
+        const bo = Math.sin(t * 2) * s * .03; cx.save(); cx.translate(x, y + bo); cx.rotate(Math.sin(t * 1.6) * .08);
+        cx.beginPath(); cx.moveTo(-s * .22, 0); cx.lineTo(-s * .12, -s * .45); cx.lineTo(s * .12, -s * .45); cx.lineTo(s * .22, 0); cx.closePath(); cx.fillStyle = R; cx.fill();
+        rect(-s * .17, -s * .26, s * .34, s * .08, P); rect(-s * .015, -s * .85, s * .03, s * .42, INK);
+        cx.beginPath(); cx.moveTo(s * .015, -s * .85); cx.quadraticCurveTo(s * .2, -s * (.8 + Math.sin(t * 5) * .03), s * .34, -s * .76); cx.lineTo(s * .015, -s * .66); cx.fillStyle = B; cx.fill(); cx.restore(); },
+      (x, y, s) => { // port : on tient la barre (gestion)
+        rect(x - s * .9, y - s * .18, s * 1.8, s * .07, "#b48a5a"); for (let k = -4; k <= 4; k++) rect(x + k * s * .2 - s * .02, y - s * .18, s * .04, s * .3, "#8a6640");
+        [[-.55, R, .75], [-.05, INK, .95], [.48, B, .7]].forEach(([o, c, z], k) => { const bx = x + o * s, by = y - s * .22 + Math.sin(t * 1.8 + k) * s * .02;
+          cx.beginPath(); cx.moveTo(bx - s * .2 * z, by); cx.lineTo(bx + s * .2 * z, by); cx.lineTo(bx + s * .14 * z, by + s * .1 * z); cx.lineTo(bx - s * .14 * z, by + s * .1 * z); cx.fillStyle = INK; cx.fill();
+          rect(bx - s * .008, by - s * .55 * z, s * .016, s * .55 * z, INK); cx.beginPath(); cx.moveTo(bx + s * .01, by - s * .52 * z); cx.lineTo(bx + s * .2 * z, by - s * .04); cx.lineTo(bx + s * .01, by - s * .04); cx.fillStyle = c === INK ? P : c; cx.fill(); });
+        cx.beginPath(); cx.moveTo(x + s * .72, y - s * .18); cx.lineTo(x + s * .72, y - s * .6); cx.strokeStyle = INK; cx.lineWidth = 2; cx.stroke(); },
+      (x, y, s) => { // cible flottante : atteindre vos cibles (campagnes)
+        const bo = Math.sin(t * 1.7) * s * .03; [[.42, R], [.32, P], [.22, R], [.11, P]].forEach(([r, c]) => { cx.beginPath(); cx.ellipse(x, y - s * .18 + bo, s * r, s * r * .9, 0, 0, Math.PI * 2); cx.fillStyle = c; cx.fill(); });
+        circ(x, y - s * .18 + bo, s * .05, R);
+        const fx = x + s * .02 + Math.sin(t * 3) * s * .01; cx.save(); cx.translate(fx, y - s * .2 + bo); cx.rotate(-.7); rect(0, -s * .015, s * .55, s * .03, INK); cx.beginPath(); cx.moveTo(s * .55, -s * .07); cx.lineTo(s * .68, 0); cx.lineTo(s * .55, s * .07); cx.fillStyle = INK; cx.fill(); cx.restore(); },
+      (x, y, s) => { // île et sommet : de nouveaux sommets (formations)
+        cx.beginPath(); cx.moveTo(x - s * 1.1, y + s * .02); cx.lineTo(x - s * .2, y - s * 1.05); cx.lineTo(x + s * .25, y - s * .55); cx.lineTo(x + s * .45, y - s * .75); cx.lineTo(x + s * 1.1, y + s * .02); cx.closePath(); cx.fillStyle = "#7ea18a"; cx.fill();
+        cx.beginPath(); cx.moveTo(x - s * .2, y - s * 1.05); cx.lineTo(x - s * .38, y - s * .82); cx.lineTo(x - s * .24, y - s * .86); cx.lineTo(x - s * .12, y - s * .78); cx.lineTo(x - s * .03, y - s * .84); cx.closePath(); cx.fillStyle = P; cx.fill();
+        rect(x - s * .21, y - s * 1.35, s * .02, s * .32, INK); cx.beginPath(); cx.moveTo(x - s * .19, y - s * 1.35); cx.lineTo(x + s * (.05 + Math.sin(t * 5) * .02), y - s * 1.28); cx.lineTo(x - s * .19, y - s * 1.2); cx.fillStyle = R; cx.fill();
+        cx.beginPath(); cx.ellipse(x, y + s * .02, s * 1.15, s * .1, 0, Math.PI, 0); cx.fillStyle = SAND; cx.fill(); },
+      (x, y, s) => { // bouée de sauvetage : aide à la demande
+        const bo = Math.sin(t * 1.9) * s * .04, cy = y - s * .12 + bo; cx.save(); cx.translate(x, cy); cx.rotate(t * .3);
+        for (let k = 0; k < 8; k++) { cx.beginPath(); cx.arc(0, 0, s * .34, k * Math.PI / 4, (k + 1) * Math.PI / 4); cx.arc(0, 0, s * .17, (k + 1) * Math.PI / 4, k * Math.PI / 4, true); cx.closePath(); cx.fillStyle = k % 2 ? P : R; cx.fill(); }
+        cx.restore(); cx.beginPath(); cx.moveTo(x + s * .3, cy - s * .2); cx.quadraticCurveTo(x + s * .7, cy - s * .9, x + s * .9, cy - s * 1.2); cx.strokeStyle = INK; cx.lineWidth = 2; cx.stroke(); },
+      (x, y, s) => { // plage et parasol : sérénité (remplacement d'urgence)
+        cx.beginPath(); cx.ellipse(x, y + s * .03, s * 1.2, s * .2, 0, Math.PI, 0); cx.fillStyle = SAND; cx.fill();
+        rect(x - s * .01, y - s * .8, s * .025, s * .78, INK);
+        cx.save(); cx.translate(x, y - s * .8); cx.rotate(-.12 + Math.sin(t * 1.2) * .03); for (let k = 0; k < 6; k++) { cx.beginPath(); cx.moveTo(0, 0); cx.arc(0, 0, s * .55, Math.PI + k * Math.PI / 6, Math.PI + (k + 1) * Math.PI / 6); cx.closePath(); cx.fillStyle = k % 2 ? P : R; cx.fill(); } cx.restore();
+        rect(x + s * .2, y - s * .14, s * .5, s * .1, B); rect(x + s * .2, y - s * .2, s * .14, s * .08, BD);
+        circ(x - s * .5, y - s * .1, s * .08, "#FFD37A"); }
+    ];
     const draw = () => {
       cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
-      cx.fillStyle = "#F9F3EB"; cx.fillRect(0, 0, W, H);
-      // soleil
-      const sc = SUN[idx % SUN.length]; cx.beginPath(); cx.arc(W * .78, H * .5 + Math.sin(t * .3) * 4, W * .2, 0, Math.PI * 2); cx.fillStyle = sc; cx.globalAlpha = sc === "#F04438" ? .9 : 1; cx.fill(); cx.globalAlpha = 1;
-      // mouettes
-      gull(W * (.2 + ((t * .018) % 1.2) - .1), H * .5, 9, Math.sin(t * 4) * .5 + .5); gull(W * (.32 + ((t * .018 + .05) % 1.2) - .1), H * .46, 6, Math.sin(t * 4 + 1) * .5 + .5);
-      fill(0, "#C7DCEB"); crest(0);
-      fill(1, "#a9c6dc");
-      // voilier sur la couche du milieu
+      rect(0, 0, W, H, "#F9F3EB");
+      const pmx = (mx - .5) * hover, pmy = (my - .5) * hover;
+      // soleil (parallaxe lente) : bleu puis rouge au coucher, au fil des escales
+      const sx = W * (.78 - cam * .03) - pmx * 14, sy = H * (.42 + cam * .025) - pmy * 8, sr = W * .19;
+      circ(sx, sy, sr, B); cx.save(); cx.globalAlpha = Math.min(1, Math.max(0, (cam - 2) / 4)); circ(sx, sy, sr, R); cx.restore();
+      for (let k = 0; k < 3; k++) gull(W * (((k * .33 + t * .02 - cam * .05) % 1.15 + 1.15) % 1.15 - .05), H * (.3 + k * .07) - pmy * 10, 9 - k * 2, Math.sin(t * 4 + k) * .5 + .5);
+      path(0); cx.fillStyle = B; cx.fill();
+      // escales posées sur l'horizon, défilant avec la caméra
+      const pw = PW(), s = Math.min(W, H) * .3;
+      for (let k = 0; k < items.length; k++) { const x = W * .7 + (k - cam) * pw * .95 - pmx * 20; if (x < -s * 2 || x > W + s * 2) continue; const y = wave(0, x) + 2; L[k % L.length](x, y, s); }
+      crest(0);
+      path(1); cx.fillStyle = BD; cx.fill();
+      // sillage
+      cx.fillStyle = "rgba(250,250,248,.85)"; wake.forEach((w) => { cx.beginPath(); cx.ellipse(w.x, w.y, w.r * 1.6, w.r * .5, 0, 0, Math.PI * 2); cx.globalAlpha = w.a; cx.fill(); }); cx.globalAlpha = 1;
+      // voilier : penche dans le sens de la marche et vers la souris
       if (boat.complete && boat.naturalWidth) {
-        const bw = W * .2, bh = bw * 260 / 240, y = wave(1, bx), sl = Math.atan2(wave(1, bx + .03) - wave(1, bx - .03), W * .06);
-        cx.save(); cx.translate(bx * W, y + bh * .1); cx.rotate(sl); cx.drawImage(boat, -bw / 2, -bh * .92, bw, bh); cx.restore();
+        const bx = W * .3 + pmx * W * .12, bw = W * .2, bh = bw * 260 / 240, y = wave(1, bx), sl = Math.atan2(wave(1, bx + 14) - wave(1, bx - 14), 28) + vel * .9 + pmx * .12;
+        cx.save(); cx.translate(bx, y + bh * .1); cx.rotate(sl); cx.drawImage(boat, -bw / 2, -bh * .92, bw, bh); cx.restore();
+        if (Math.abs(vel) > .004 || Math.random() < .08) wake.push({ x: bx - bw * .45, y: y + 2, r: 3 + Math.random() * 4, a: .9 });
       }
       crest(1);
-      fill(2, "#6f9cc0"); crest(2);
-      // plage
-      cx.beginPath(); cx.moveTo(0, H); cx.lineTo(0, H * .9); for (let i = 0; i <= 30; i++) { const x = i / 30; cx.lineTo(x * W, H * (.88 + .015 * Math.sin(x * 6 + 1))); } cx.lineTo(W, H); cx.closePath(); cx.fillStyle = "#EBD9BE"; cx.fill();
-      cx.fillStyle = "rgba(32,32,32,.18)"; for (let i = 0; i < 26; i++) { const x = (i * 97.3 % 100) / 100, y = .915 + (i * 37.1 % 7) / 100; cx.beginPath(); cx.arc(x * W, y * H, 1.6, 0, Math.PI * 2); cx.fill(); }
-      // écume qui lèche la plage
-      cx.beginPath(); for (let i = 0; i <= 40; i++) { const x = i / 40, y = H * (.875 + .012 * Math.sin(x * 9 - t * 1.4) + .01 * Math.sin(t * .9)); i ? cx.lineTo(x * W, y) : cx.moveTo(x * W, y); } cx.strokeStyle = "#FAFAF8"; cx.lineWidth = 3; cx.stroke();
+      path(2); cx.fillStyle = "#6f9cc0"; cx.fill(); crest(2);
+      cx.beginPath(); cx.moveTo(0, H); for (let i = 0; i <= 30; i++) { const x = i / 30; cx.lineTo(x * W, H * (.9 + .014 * Math.sin(x * 6 + 1 + cam * .9))); } cx.lineTo(W, H); cx.closePath(); cx.fillStyle = SAND; cx.fill();
+      cx.fillStyle = "rgba(32,32,32,.18)"; for (let i = 0; i < 28; i++) { const x = (((i * 97.3 % 100) / 100 - cam * .09) % 1 + 1) % 1, y = .93 + (i * 37.1 % 6) / 100; circ(x * W, y * H, 1.6, "rgba(32,32,32,.18)"); }
+      cx.beginPath(); for (let i = 0; i <= 40; i++) { const x = i / 40, y = H * (.895 + .01 * Math.sin(x * 9 - t * 1.4 + cam) + .008 * Math.sin(t * .9)); i ? cx.lineTo(x * W, y) : cx.moveTo(x * W, y); } cx.strokeStyle = P; cx.lineWidth = 3; cx.stroke();
     };
     const frame = (now) => { if (!run) return; requestAnimationFrame(frame); const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; t += dt;
-      hover += (tHover - hover) * .05; mx += (tmx - mx) * .06; surge *= .975;
-      const target = hover > .05 ? mx : .5 + Math.sin(t * .25) * .25; bx += (target - bx) * .025; draw(); };
+      hover += (tHover - hover) * .05; mx += (tmx - mx) * .06; my += (tmy - my) * .06; surge *= .975;
+      const pc = cam; cam += (camT - cam) * .08; vel = vel * .85 + (cam - pc) * .15;
+      wake.forEach((w) => { w.x -= 1.2 + Math.abs(vel) * 300; w.r += .15; w.a *= .96; }); wake = wake.filter((w) => w.a > .05 && w.x > -20);
+      draw(); };
     if (reduce) { boat.onload = draw; draw(); }
     else new IntersectionObserver(([e]) => { if (e.isIntersecting && !run) { run = true; last = 0; requestAnimationFrame(frame); } else if (!e.isIntersecting) run = false; }).observe(box);
-    show(0, false);
-    return { go(i) { if (i === idx) return; idx = i; surge = Math.min(1.4, surge + .9); show(i, true); } };
+    const label = (i) => { hn.textContent = String(i + 1).padStart(2, "0") + " / " + String(items.length).padStart(2, "0"); ht.textContent = items[i].querySelector("h3").textContent.trim(); dots.forEach((o, k) => o.classList.toggle("on", k === i)); };
+    label(0);
+    return { go(i) { if (i === idx) return; idx = i; surge = Math.min(1.6, surge + .5); label(i); if (reduce) { camT = cam = i; draw(); } }, cam(f) { camT = f; if (!run && !reduce) { cam = f; } } };
   }
 
   /* ---------- Copier / formulaire / notes ---------- */

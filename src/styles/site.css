@@ -1571,10 +1571,17 @@ html.rm .ab-plus svg{animation:none}
 .svc-media .svc-water{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
 .svc-media.has-sea{background:#F9F3EB;box-shadow:0 30px 60px -40px rgba(32,32,32,.35),inset 0 0 0 1px var(--line)}
 .svc-media.has-sea img,.svc-media.has-sea .badge,.svc-media.has-sea .idx,.svc-media.has-sea .arc{visibility:hidden}
-.sea-txt{position:absolute;left:0;right:0;top:0;height:52%;z-index:2;pointer-events:none}
-.st-in{position:absolute;left:8%;right:30%;top:9%;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(26px) rotate(-1.5deg);transition:opacity .6s var(--ease),transform .9s var(--ease)}
-.st-in.in{opacity:1;transform:none}
-.st-in.out{opacity:0;transform:translateY(-22px) rotate(1deg)}
-.st-n{font:700 clamp(2.6rem,4.6vw,4.4rem)/.9 var(--f-display);letter-spacing:-.05em;color:var(--red)}
-.st-in strong{font:700 clamp(1.4rem,2.2vw,2.1rem)/1.05 var(--f-display);letter-spacing:-.03em;color:var(--ink)}
-.st-in em{font:500 clamp(.92rem,1.1vw,1.05rem)/1.35 var(--f-body);font-style:normal;color:var(--red-ink);max-width:30ch}
+.sea-hud{position:absolute;left:18px;right:18px;top:18px;z-index:2;display:flex;align-items:center;gap:12px;pointer-events:none}
+.sea-hud .sh-n{font:700 .82rem/1 var(--f-body);letter-spacing:.08em;color:var(--paper);background:var(--ink);padding:8px 12px;border-radius:999px;font-variant-numeric:tabular-nums}
+.sea-hud .sh-t{font:600 .86rem/1 var(--f-body);background:var(--paper);padding:8px 14px;border-radius:999px;box-shadow:0 0 0 1px var(--line)}
+.sea-hud .sh-dots{margin-left:auto;display:flex;gap:6px}
+.sea-hud .sh-dots i{width:7px;height:7px;border-radius:50%;background:rgba(32,32,32,.2);transition:background .3s,transform .3s}
+.sea-hud .sh-dots i.on{background:var(--red);transform:scale(1.4)}
+/* film épinglé : un seul service visible à la fois, à droite */
+html.svc-film .svc-media{position:relative;top:auto}
+html.svc-film .svc-grid{align-items:center}
+html.svc-film .svc-list{position:relative}
+html.svc-film .svc-item{position:absolute;left:0;right:0;top:50%;transform:translateY(-40%);border:0;padding-block:0;opacity:0;visibility:hidden;transition:opacity .5s var(--ease),transform .7s var(--ease),visibility .5s}
+html.svc-film .svc-item.on{opacity:1;visibility:visible;transform:translateY(-50%)}
+html.svc-film .svc-item:last-child{border:0}
+

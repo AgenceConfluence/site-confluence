@@ -289,20 +289,21 @@
       vec3 col(vec2 u){float m=smoothstep(-.018,.018,(P*1.3-.15+.035*sin(v.x*11.+T*2.6))-v.y);return mix(texture2D(A,u).rgb,texture2D(B,u).rgb,m);}
       void main(){float l=texture2D(H,v-vec2(E.x,0.)).r,r=texture2D(H,v+vec2(E.x,0.)).r,b=texture2D(H,v-vec2(0.,E.y)).r,t=texture2D(H,v+vec2(0.,E.y)).r;
         vec2 n=vec2(l-r,b-t)*2.4;
+        n+=vec2(sin(v.y*5.+v.x*2.+T*.9)*.018+sin(v.y*11.-v.x*4.+T*1.4)*.008,cos(v.y*6.-v.x*1.5+T*.75)*.022+cos(v.x*9.+v.y*3.-T*1.2)*.009);
         vec2 par=(M-.5)*vec2(-.02,.02);
         vec2 u=v+n*.032+par;
-        vec3 deep=vec3(.09,.32,.47),shal=vec3(.55,.80,.90);
-        vec3 c=mix(deep,shal,smoothstep(-.1,1.1,v.y*.7+.25));
-        c+=caus((v+n*.08)*R*vec2(1.,1.25)*5.+20.)*.35*vec3(.8,.95,1.);
+        vec3 deep=vec3(.02,.11,.19),shal=vec3(.07,.33,.40);
+        vec3 c=mix(deep,shal,smoothstep(-.2,1.2,v.y*.8+.15+n.y*1.5));
+        c+=caus((v+n*.08)*R*vec2(1.,1.25)*2.6+20.)*.09*vec3(.6,.9,.95);
         vec2 so=u+vec2(.007,-.011)+n*.02+par*1.6;float sd=(txt(so)+txt(so+vec2(.004,0.))+txt(so-vec2(0.,.004))+txt(so+vec2(-.003,.003)))*.25;
         c*=1.-sd*.3;
         float ta=txt(u);vec3 tc=col(u);
-        c=mix(c,tc*mix(vec3(1.),vec3(.8,.93,1.),.35),ta*.94);
+        c=mix(c,tc*mix(vec3(1.),vec3(.55,.8,.85),.45),ta*.9);
         vec3 N=normalize(vec3(n*5.,1.));
         vec3 L=normalize(vec3((M.x-.5)*1.2-.3,(.5-M.y)*1.2+.5,1.));
-        float sp=pow(max(0.,dot(N,L)),70.);
+        float sp=pow(max(0.,dot(N,L)),110.)*smoothstep(.3,1.,v.y)+pow(max(0.,dot(N,L)),400.)*2.;
         float fo=(1.-smoothstep(0.,.022,abs((P*1.3-.15+.035*sin(v.x*11.+T*2.6))-v.y)))*step(.001,P)*step(P,.999);
-        c+=sp*.7+fo*.6+length(n)*.18;
+        c+=sp*.9*vec3(1.,.95,.85)+fo*.55+length(n)*.1;
         c=mix(c,c*vec3(.75,.88,1.),smoothstep(.45,.95,length((v-.5)*vec2(1.,1.15))));
         gl_FragColor=vec4(c,1.);}`));
     gl.linkProgram(pr); gl.useProgram(pr);
@@ -325,7 +326,7 @@
         x.fillStyle = "#FAFAF8"; x.font = `700 ${TW * .1}px ${disp}`;
         const lines = wrap(x, it.querySelector("h3").textContent.trim(), TW - pad * 2); let y = TH * .48;
         lines.forEach((ln) => { x.fillText(ln, pad, y); y += TW * .105; });
-        const tg = it.querySelector(".tagline"); if (tg) { x.fillStyle = "#202020"; x.font = `500 ${TW * .046}px ${body}`; y += TW * .02; wrap(x, tg.textContent.trim(), TW - pad * 2).forEach((ln) => { x.fillText(ln, pad, y); y += TW * .062; }); }
+        const tg = it.querySelector(".tagline"); if (tg) { x.fillStyle = "#C7DCEB"; x.font = `500 ${TW * .046}px ${body}`; y += TW * .02; wrap(x, tg.textContent.trim(), TW - pad * 2).forEach((ln) => { x.fillText(ln, pad, y); y += TW * .062; }); }
         const t = mk(); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); return t;
       });
       gl.uniform1f(U("R"), r.width / 500);

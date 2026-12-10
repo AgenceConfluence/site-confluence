@@ -8,6 +8,7 @@ import PageHero from "../components/PageHero.astro";
 import Faq from "../components/Faq.astro";
 import GoogleRating from "../components/GoogleRating.astro";
 import Arrow from "../components/icons/Arrow.astro";
+import Monogram from "../components/icons/Monogram.astro";
 import { faqLd } from "../lib/faq";
 import { ORGANIZATION, SITE_URL, breadcrumbLd, OFFICE_LINE, HOURS, AREAS, PHONES, telHref, MAIL, GOOGLE_REVIEWS } from "../config/site";
 
@@ -38,21 +39,22 @@ const jsonLd = [
   <section class="longform" aria-labelledby="lp-local">
     <div class="wrap prose">
       <span class="pill">Ancrés sur la côte</span>
-      <h2 id="lp-local">Une agence de communication digitale <span class="red">au cœur de la Côte de Jade.</span></h2>
+      <h2 id="lp-local" class="loc-sign"><span class="ls-pic" aria-hidden="true"><Monogram /></span><span class="ls-txt"><span class="ls-1">Une agence de communication digitale</span><span class="ls-2">au cœur de la Côte de Jade</span></span></h2>
       <p>L’Agence Confluence est née entre Les Moutiers-en-Retz et Pornic, où ses deux fondateurs, Emilie Dabireau et Simon Mazaud, ont grandi. L’agence est aujourd’hui basée à Pornic. Nous accompagnons les entreprises qui veulent être visibles et trouvées, sur les réseaux sociaux comme sur Google et dans les assistants IA.</p>
       <p>Travailler avec une agence locale, c’est se voir en vrai : un rendez-vous dans vos locaux, une séance photo sur le port, un tournage dans votre boutique ou sur votre chantier. C’est aussi parler à des gens qui connaissent la vie de la côte, le rythme des saisons et ce qui fait venir les clients en juillet comme en novembre.</p>
 
       <h2>Ce que nous faisons pour les entreprises du 44</h2>
       <h3>Réseaux sociaux et publicité Meta</h3>
-      <p>Audit, stratégie, création de contenus, gestion de vos comptes Instagram, Facebook et LinkedIn, et campagnes publicitaires ciblées sur Pornic, la Côte de Jade ou toute la Loire-Atlantique. <a href="/reseaux-sociaux/">Voir nos services réseaux sociaux</a>.</p>
+      <p>Audit, stratégie, création de contenus, gestion de vos comptes Instagram, Facebook et LinkedIn, et campagnes publicitaires. <a href="/reseaux-sociaux/">Voir nos services réseaux sociaux</a>.</p>
       <h3>Création et refonte de sites web</h3>
       <p>Des sites sur mesure conçus avec l’intelligence artificielle, rapides et pensés pour le référencement local, et la maintenance des sites Webflow existants. <a href="/services-web/">Voir nos services web</a>.</p>
       <h3>Référencement local et visibilité dans les IA</h3>
-      <p>Fiche Google Business Profile, avis clients, pages optimisées pour « votre métier + votre ville » et données structurées : nous travaillons pour que votre entreprise apparaisse quand un habitant ou un vacancier cherche vos services, sur Google comme dans ChatGPT, Perplexity ou Gemini.</p>
+      <p>Fiche Google Business Profile, avis clients, pages optimisées pour « votre métier + votre ville » et données structurées : nous travaillons pour que votre entreprise apparaisse quand un habitant ou un vacancier cherche vos services, sur Google comme dans ChatGPT, Claude, Perplexity ou Gemini.</p>
 
       <h2>Les communes où nous intervenons</h2>
-      <p><strong>Sur la Côte de Jade et dans le Pays de Retz :</strong> {AREAS.coteDeJade.join(", ")}.</p>
-      <p><strong>Dans le reste de la Loire-Atlantique :</strong> {AREAS.loireAtlantique.join(", ")} et toutes les communes du département. Nous travaillons aussi à distance avec des clients partout en France.</p>
+      <p><strong>Sur la Côte de Jade et dans le Pays de Retz :</strong> {AREAS.coteDeJade.join(", ")}…</p>
+      <p><strong>Dans le reste de la Loire-Atlantique :</strong> {AREAS.loireAtlantique.join(", ")}…</p>
+      <p><strong>À distance :</strong> partout en France.</p>
 
       <h2>Nous contacter</h2>
       <ul>
@@ -63,7 +65,7 @@ const jsonLd = [
         <li><strong>Fiche Google :</strong> <a href={GOOGLE_REVIEWS.url} target="_blank" rel="noopener">voir les avis</a></li>
       </ul>
       <GoogleRating />
-      <p><a class="btn red" href="#contact" data-magnetic=".2">Parler de mon projet <span class="arr"><Arrow /></span></a></p>
+      <p class="lp-cta"><a class="btn red" href="#contact" data-magnetic=".2">Parler de mon projet <span class="arr"><Arrow /></span></a></p>
     </div>
   </section>
 

@@ -18,7 +18,7 @@ const prints = comp ? (isMail ? comp.prints.slice(0, 1) : comp.prints) : [];
 ---
 {d.mock === "photo" && comp ? (
   <div class={`mk-stage mk-is-photo mx-${d.media}`} style={style} aria-hidden="true"><span class="mk-arc"></span>
-    {prints.map(([name, [w, h]], i) => <figure class={`mx-pr mx-p${i + 1} ${w > h ? "land" : "port"}`}><RlImage name={name} eager={eager} /></figure>)}
+    {prints.map(([name, [w, h]], i) => <figure class={`mx-pr mx-p${i + 1} ${w > h ? "land" : "port"}`} style={`--ar:${w}/${h}`}><RlImage name={name} eager={eager} /></figure>)}
     <div class="mx-ph"><div class="mx-scr">
       {isMail
         ? <div class="mx-mail"><span class="mx-ml-h"><img src={`/assets/img/${d.logo}`} alt=""></span><RlImage name={comp.prints[1][0]} eager={eager} /><i></i><i></i><i class="s"></i><span class="mx-ml-b">Je découvre</span></div>
@@ -33,6 +33,7 @@ const prints = comp ? (isMail ? comp.prints.slice(0, 1) : comp.prints) : [];
       <div class="ls-nav"><ClientLogo logo={d.logo} class="ls-logo" /><i></i><i></i><i></i><span></span></div>
       <div class="ls-hero"><div><i class="h1"></i><i class="h1 s"></i><i></i><i></i><span class="ls-btn"></span></div><span class="ls-pic"></span></div>
       <div class="ls-cards"><span></span><span></span><span></span></div></>}</div></div><div class="lp-base"></div></div>
+    {d.media && <span class="mx-logo mx-logo-wide"><img src={`/assets/img/rl/${clientLogo(r)}`} alt=""></span>}
     <div class="mk-mphone"><div class="ls-nav"><ClientLogo logo={d.logo} class="ls-logo" /><span></span></div><i class="h1"></i><i class="h1 s"></i><i></i><span class="ls-pic"></span></div>
   </div>
 )}

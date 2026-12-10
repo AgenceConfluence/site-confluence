@@ -374,7 +374,7 @@
       const mob = compact(), redAt = 1.95, redDur = .78;
       const htl = G.timeline({ scrollTrigger: { trigger: hero, start: "top top", end: "+=230%", scrub: mob ? .6 : 1, pin: true, invalidateOnRefresh: true } })
         .to(lines, { xPercent: (i) => (i % 2 ? 50 : -50), opacity: 0, ease: "power2.in", stagger: .05, duration: 1 }, 0)
-        .fromTo(".hero-foot .scroll-cue, .hero-socials, .film-tag", { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: .5, immediateRender: false }, 0)
+        .fromTo(".hero-foot .scroll-cue, .hero-socials, .film-tag, .hero .kicker, .hero .hero-rating", { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: .5, immediateRender: false }, 0)
         .add(film && film.classList.contains("hero-sable")
           // vidéo « sable » : le cadre grandit réellement, la vidéo reste centrée et lisible
           ? G.fromTo(film, { top: () => getComputedStyle(film).top, right: () => getComputedStyle(film).right, bottom: () => getComputedStyle(film).bottom, left: () => getComputedStyle(film).left },

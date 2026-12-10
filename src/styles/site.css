@@ -1533,3 +1533,14 @@ html.rm .ab-plus svg{animation:none}
 .lp-cta{margin-top:36px}
 @media (max-width:600px){.longform h2.loc-sign{gap:12px;padding:14px 18px 14px 14px}.loc-sign .ls-pic{width:48px;height:48px}.loc-sign .ls-pic svg{width:28px}}
 .longform h2.loc-sign{display:flex;width:fit-content}
+.game-free{font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.6em}
+
+/* ---------- Réalisations V9 : échelle réaliste ---------- */
+/* imprimés et aperçus de site : à leurs vraies proportions, jamais recadrés */
+.mx-pr.land img,.mx-pr.port img{aspect-ratio:var(--ar);object-fit:contain}
+/* écran du téléphone : capture à la largeur de l'écran (échelle réelle), centrée en hauteur si elle est plus courte */
+.mx-scr{display:flex;flex-direction:column}
+.mx-scr>img{width:100%;height:auto;object-fit:initial;margin-block:auto;flex:none}
+/* logo des maquettes « site » (ex. Ott Finance) */
+.mk-is-site .mx-logo-wide{width:clamp(70px,22cqw,140px);aspect-ratio:2.1/1;border-radius:999px;background:#111;padding:6px 10px}
+.mk-is-site .mx-logo-wide img{object-fit:contain}

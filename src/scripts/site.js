@@ -341,12 +341,16 @@
         cx.beginPath(); cx.moveTo(x - s * .16, y - s * 1.02); cx.lineTo(x, y - s * 1.16); cx.lineTo(x + s * .16, y - s * 1.02); cx.fillStyle = R; cx.fill();
         const a2 = t * .9; cx.save(); cx.globalAlpha = .22; cx.beginPath(); cx.moveTo(x, y - s * .96); cx.lineTo(x + Math.cos(a2) * s * 2.2, y - s * .96 - s * .25); cx.lineTo(x + Math.cos(a2) * s * 2.2, y - s * .96 + s * .25); cx.fillStyle = "#FFD37A"; cx.fill(); cx.restore();
         cx.beginPath(); cx.ellipse(x, y + s * .02, s * .42, s * .1, 0, Math.PI, 0); cx.fillStyle = "#8d8a80"; cx.fill(); },
-      (x, y, s) => { // banc de poissons qui sautent : toucher votre public (campagnes)
-        for (let k = 0; k < 4; k++) { const ph = ((t * .45 + k * .27) % 1), fx = x + (k - 1.5) * s * .32 + (ph - .5) * s * .5, fy = y - Math.sin(ph * Math.PI) * s * (.55 + k % 2 * .2);
-          const ang = Math.cos(ph * Math.PI) * -.9; cx.save(); cx.translate(fx, fy); cx.rotate(ang);
-          cx.beginPath(); cx.ellipse(0, 0, s * .13, s * .055, 0, 0, Math.PI * 2); cx.fillStyle = k % 2 ? R : "#4f7fa6"; cx.fill();
-          cx.beginPath(); cx.moveTo(-s * .11, 0); cx.lineTo(-s * .2, -s * .06); cx.lineTo(-s * .2, s * .06); cx.closePath(); cx.fill(); circ(s * .07, -s * .012, s * .012, P); cx.restore();
-          if (ph < .12 || ph > .88) { const q = ph < .5 ? ph : 1 - ph; cx.beginPath(); cx.arc(fx, y + 2, s * .08 * (1 - q * 8) + 1, Math.PI, 0); cx.strokeStyle = P; cx.lineWidth = 2; cx.stroke(); } } },
+      (x, y, s) => { // raie manta : on prend tout en charge, avec aisance (gestion complète)
+        const per = 4.2, ph = (t % per) / per, jump = ph < .45 ? Math.sin(ph / .45 * Math.PI) : 0;
+        const mx2 = x + Math.sin(t * .5) * s * .15, my2 = y - s * .05 - jump * s * .7 + Math.sin(t * 1.3) * s * .02, w = s * .75, fl = Math.sin(t * 2.6) * s * .16;
+        cx.save(); cx.translate(mx2, my2); cx.rotate(ph < .45 ? Math.cos(ph / .45 * Math.PI) * -.25 : 0);
+        cx.beginPath(); cx.moveTo(0, -s * .22); cx.bezierCurveTo(w * .35, -s * .2, w * .7, -s * .02 + fl, w, s * .04 + fl); cx.bezierCurveTo(w * .6, s * .08 + fl * .4, w * .3, s * .16, 0, s * .2);
+        cx.bezierCurveTo(-w * .3, s * .16, -w * .6, s * .08 + fl * .4, -w, s * .04 + fl); cx.bezierCurveTo(-w * .7, -s * .02 + fl, -w * .35, -s * .2, 0, -s * .22); cx.closePath(); cx.fillStyle = "#2f4a66"; cx.fill();
+        cx.beginPath(); cx.moveTo(0, -s * .12); cx.bezierCurveTo(w * .25, -s * .08, w * .4, s * .04 + fl * .5, w * .5, s * .07 + fl * .6); cx.bezierCurveTo(w * .25, s * .1, w * .1, s * .12, 0, s * .12); cx.bezierCurveTo(-w * .1, s * .12, -w * .25, s * .1, -w * .5, s * .07 + fl * .6); cx.bezierCurveTo(-w * .4, s * .04 + fl * .5, -w * .25, -s * .08, 0, -s * .12); cx.fillStyle = "#e9eef2"; cx.globalAlpha = .9; cx.fill(); cx.globalAlpha = 1;
+        [-1, 1].forEach((e) => { cx.beginPath(); cx.moveTo(e * s * .07, -s * .2); cx.quadraticCurveTo(e * s * .13, -s * .36, e * s * .05, -s * .34); cx.lineWidth = s * .04; cx.strokeStyle = "#2f4a66"; cx.lineCap = "round"; cx.stroke(); circ(e * s * .1, -s * .15, s * .022, P); });
+        cx.beginPath(); cx.moveTo(0, s * .19); cx.quadraticCurveTo(s * .05 * Math.sin(t * 3), s * .45, -s * .03, s * .6); cx.strokeStyle = "#2f4a66"; cx.lineWidth = s * .025; cx.stroke(); cx.restore();
+        const ent = ph < .06 ? 1 - ph / .06 : (ph > .4 && ph < .5 ? 1 - Math.abs(ph - .45) / .05 : 0); if (ent > 0) splash(mx2, wave(0, mx2) + s * .03, s * 1.5, ent); },
       (x, y, s) => { // sous-marin et sonar : repérer vos cibles (campagnes)
         const bo = Math.sin(t * 1.2) * s * .02, sy = y + s * .02 + bo;
         for (let k = 0; k < 3; k++) { const ph = (t * .5 + k / 3) % 1; cx.save(); cx.globalAlpha = (1 - ph) * .7; cx.beginPath(); cx.arc(x + s * .15, sy - s * .62, s * (.1 + ph * 1.1), -Math.PI * .95, -Math.PI * .05); cx.strokeStyle = R; cx.lineWidth = 2.5; cx.stroke(); cx.restore(); }
@@ -459,7 +463,7 @@
         const bx = W * .24 + pmx * W * .1, bw = W * .2, bh = bw * 260 / 240, y = wave(1, bx), sl = Math.atan2(wave(1, bx + 14) - wave(1, bx - 14), 28) + vel * .9 + pmx * .12;
         cx.save(); cx.translate(bx, y + bh * .1); cx.rotate(sl); cx.drawImage(boat, -bw / 2, -bh * .92, bw, bh); cx.restore();
         // dauphins qui suivent le voilier (escale « gestion complète »)
-        const dg = WEB ? 0 : Math.max(0, 1 - Math.abs(cam - 2) * 1.2);
+        const dg = 0;
         if (dg > .02) for (let k = 0; k < 2; k++) { const ph = (t * .55 + k * .5) % 1, dx = bx + bw * (.55 + k * .6) + (ph - .5) * bw * .5, dy = wave(1, dx) - Math.sin(ph * Math.PI) * bh * .45, ds = bw * .5;
           cx.save(); cx.globalAlpha = dg; cx.translate(dx, dy); cx.rotate(Math.cos(ph * Math.PI) * .9 - .1);
           cx.beginPath(); cx.moveTo(-ds * .5, 0); cx.quadraticCurveTo(-ds * .1, -ds * .28, ds * .45, -ds * .02); cx.quadraticCurveTo(ds * .52, ds * .05, ds * .38, ds * .07); cx.quadraticCurveTo(0, ds * .18, -ds * .5, 0); cx.closePath(); cx.fillStyle = "#5f86a8"; cx.fill();

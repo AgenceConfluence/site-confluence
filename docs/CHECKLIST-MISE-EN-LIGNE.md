@@ -12,7 +12,7 @@
 - [ ] Un seul domaine principal (`https://www.agence-confluence.com/`), les autres (.fr, sans www) redirigés en **301**.
 - [ ] HTTPS actif.
 - [ ] Site déclaré dans **Google Search Console**, `sitemap.xml` soumis.
-- [ ] Fiche **Google Business Profile** à jour : adresse Pornic à Pornic, horaires, lien vers le site.
+- [ ] Fiche **Google Business Profile** à jour : zone desservie Pornic (sans adresse de rue), horaires, lien vers le site.
 - [ ] Adresse mise à jour sur PagesJaunes, Societe.com, LinkedIn, Instagram, Facebook (elles indiquent encore Saint-Avé / Vannes).
 - [ ] Les anciennes adresses du site Webflow qui changent sont redirigées en 301 vers les nouvelles.
 

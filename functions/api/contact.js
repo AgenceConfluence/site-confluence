@@ -6,13 +6,23 @@
  *   RESEND_API_KEY  clé API Resend (secret)
  *   CONTACT_TO      adresse qui reçoit les demandes, ex. confluence.agence@gmail.com
  *   CONTACT_FROM    expéditeur vérifié chez Resend, ex. "Site Confluence <site@agence-confluence.com>"
+ *   TURNSTILE_SECRET  (optionnel) clé secrète Cloudflare Turnstile : active la vérification anti-robot
+ *
+ * Sécurité : origine vérifiée (seul le site peut envoyer), taille limitée, champs nettoyés,
+ * aucun paramètre caché (pas de « admin=true » ou équivalent : rien dans la requête ne donne de droits).
  */
 const NEEDS = { rs: "Réseaux sociaux", site: "Nouveau site", webflow: "Site Webflow existant", autre: "Autre chose" };
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+const ALLOWED = /^https:\/\/(www\.)?agence-confluence\.(com|fr)$|^https:\/\/([a-z0-9-]+\.)?site-confluence\.pages\.dev$/;
+
 export async function onRequestPost({ request, env }) {
+  // Seules les pages du site peuvent envoyer le formulaire
+  const origin = request.headers.get("Origin") || "";
+  if (!ALLOWED.test(origin)) return json({ ok: false, error: "origine" }, 403);
+  if (Number(request.headers.get("Content-Length") || 0) > 20000) return json({ ok: false, error: "taille" }, 413);
   let data;
   try { data = await request.formData(); } catch { return json({ ok: false, error: "format" }, 400); }
 
@@ -29,6 +39,13 @@ export async function onRequestPost({ request, env }) {
   const page = clean(data.get("page"), 200);
   if (!nom || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ ok: false, error: "champs" }, 422);
 
+  // Vérification anti-robot Cloudflare Turnstile (si activée)
+  if (env.TURNSTILE_SECRET) {
+    const token = clean(data.get("cf-turnstile-response"), 2048);
+    const v = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token, remoteip: request.headers.get("CF-Connecting-IP") || "" }) }).then((r) => r.json()).catch(() => ({ success: false }));
+    if (!v.success) return json({ ok: false, error: "robot" }, 403);
+  }
+
   if (!env.RESEND_API_KEY || !env.CONTACT_TO || !env.CONTACT_FROM) return json({ ok: false, error: "config" }, 500);
 
   const lines = [["Nom", nom], ["E-mail", email], ["Téléphone", telephone || "—"], ["Besoin", besoin], ["Page", page || "—"]];
@@ -43,3 +60,4 @@ export async function onRequestPost({ request, env }) {
   if (!res.ok) return json({ ok: false, error: "envoi" }, 502);
   return json({ ok: true });
 }
+

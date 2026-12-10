@@ -6,7 +6,7 @@
  */
 import Arrow from "./icons/Arrow.astro";
 import Socials from "./Socials.astro";
-import { MAIL, PHONES, telHref, OFFICE_LINE } from "../config/site";
+import { MAIL, PHONES, telHref, OFFICE_LINE, TURNSTILE_SITEKEY } from "../config/site";
 import GoogleRating from "./GoogleRating.astro";
 
 interface Props { id: string; preselect?: "rs" | "site" }
@@ -41,6 +41,7 @@ const needs = [["rs", "Réseaux sociaux"], ["site", "Nouveau site"], ["webflow",
         </div>
         <div class="field"><label for={`tel-${id}`}>Téléphone <span class="opt">(facultatif)</span></label><input id={`tel-${id}`} name="telephone" type="tel" inputmode="tel" autocomplete="tel"></div>
         <div class="field"><label for={`msg-${id}`}>Votre demande en quelques lignes</label><textarea id={`msg-${id}`} name="message" required placeholder="Votre activité, ce que vous aimeriez changer, vos délais éventuels…" aria-describedby={`e-msg-${id}`}></textarea><small class="err" id={`e-msg-${id}`}>Quelques mots suffisent pour que l’on prépare notre échange.</small></div>
+        {TURNSTILE_SITEKEY && <div class="cf-turnstile" data-sitekey={TURNSTILE_SITEKEY} data-appearance="interaction-only" data-language="fr"></div>}
         <div class="send"><button class="btn red" type="submit" data-magnetic=".2">Envoyer ma demande <span class="arr"><Arrow /></span></button><span class="send-note">Gratuit et sans engagement</span></div>
         <p class="form-legal">Vos données servent uniquement à vous répondre (<a href="/politique-de-confidentialite/">confidentialité</a>).</p>
         <p class="form-err" hidden role="alert">L’envoi n’a pas abouti. Écrivez-nous directement à <a href={`mailto:${MAIL}`}>{MAIL}</a> ou appelez le <a href={telHref(PHONES[0])}>{PHONES[0]}</a>.</p>

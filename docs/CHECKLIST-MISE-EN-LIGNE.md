@@ -26,3 +26,11 @@
 - [ ] Tester le formulaire une fois en ligne.
 - [ ] Vérifier l'aperçu du lien partagé (LinkedIn, WhatsApp) : image et titre.
 - [ ] Noter la date de mise en ligne et l'adresse du dépôt GitHub dans la fiche client.
+
+## Sécurité (à faire dans Cloudflare pendant la mise en ligne)
+- [ ] **Turnstile** : Cloudflare → Turnstile → ajouter le site (mode « Invisible / Managed »). Coller la clé publique dans `PUBLIC_TURNSTILE_SITEKEY` et la clé secrète dans `TURNSTILE_SECRET` (variables du projet Pages).
+- [ ] **Limite d'envois du formulaire** : Security → WAF → Rate limiting rules : chemin `/api/contact`, 5 requêtes / 10 min par IP, action « Block ».
+- [ ] **Bot Fight Mode** activé (Security → Bots).
+- [ ] **SSL/TLS** en « Full (strict) », « Always Use HTTPS » activé.
+- [ ] Dépôt GitHub passé en **privé** une fois Cloudflare branché.
+- [ ] La CSP (Content-Security-Policy) est générée automatiquement à chaque build dans `_headers` : ne pas ajouter de script externe sans l'autoriser dans `src/lib/relative-urls.mjs`.

@@ -8,6 +8,7 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { createHash } from "node:crypto";
 
 async function* htmlFiles(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -53,6 +54,51 @@ export default function relativeUrls() {
           count++;
         }
         logger.info(`${count} pages converties en liens relatifs`);
+      },
+    },
+  };
+}
+
+/**
+ * Politique de sécurité du contenu (CSP) : le navigateur n'exécute que les scripts du site
+ * (et Umami / Turnstile). Les scripts écrits dans les pages sont autorisés un par un, par leur empreinte :
+ * un script injecté par un tiers serait bloqué.
+ */
+export function cspIntegration() {
+  return {
+    name: "confluence-csp",
+    hooks: {
+      "astro:build:done": async ({ dir, logger }) => {
+        const root = fileURLToPath(dir), hashes = new Set();
+        for await (const file of htmlFiles(root)) {
+          const html = await readFile(file, "utf8");
+          for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+            const attrs = m[1];
+            if (/\bsrc=/.test(attrs) || /application\/(ld\+)?json/.test(attrs) || !m[2].trim()) continue;
+            hashes.add(`'sha256-${createHash("sha256").update(m[2], "utf8").digest("base64")}'`);
+          }
+        }
+        const csp = [
+          "default-src 'self'",
+          `script-src 'self' ${[...hashes].join(" ")} https://cloud.umami.is https://challenges.cloudflare.com`,
+          "style-src 'self' 'unsafe-inline'",
+          "img-src 'self' data: blob:",
+          "media-src 'self' blob:",
+          "font-src 'self' data:",
+          "connect-src 'self' https://cloud.umami.is https://api-gateway.umami.dev https://challenges.cloudflare.com",
+          "frame-src https://challenges.cloudflare.com",
+          "worker-src 'self' blob:",
+          "object-src 'none'",
+          "base-uri 'self'",
+          "form-action 'self'",
+          "frame-ancestors 'self'",
+          "upgrade-insecure-requests",
+        ].join("; ");
+        const hp = path.join(root, "_headers");
+        let h = await readFile(hp, "utf8");
+        h = h.replace(/^\/\*\n/m, `/*\n  Content-Security-Policy: ${csp}\n`);
+        await writeFile(hp, h);
+        logger.info(`CSP : ${hashes.size} script(s) intégrés autorisés par empreinte`);
       },
     },
   };

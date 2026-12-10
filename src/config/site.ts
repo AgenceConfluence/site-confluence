@@ -41,6 +41,8 @@ export const SOCIALS = {
 
 /** Mesure d'audience Umami (sans cookie). Laisser vide pour la désactiver. */
 export const UMAMI_WEBSITE_ID: string = import.meta.env.PUBLIC_UMAMI_ID || "";
+/** Clé publique Cloudflare Turnstile (anti-robot invisible du formulaire). Vide = désactivé. */
+export const TURNSTILE_SITEKEY: string = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || "";
 
 /** Communes de la Côte de Jade et villes du 44 servies (données structurées et page locale). */
 export const AREAS = {

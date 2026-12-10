@@ -7,7 +7,7 @@
 import SiteHeader, { type NavKey } from "../components/SiteHeader.astro";
 import ContactSection from "../components/ContactSection.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import { SITE_URL, UMAMI_WEBSITE_ID } from "../config/site";
+import { SITE_URL, UMAMI_WEBSITE_ID, TURNSTILE_SITEKEY } from "../config/site";
 import versions from "../generated/asset-versions.json";
 
 interface Props {
@@ -76,6 +76,7 @@ const fontFaces = [
 <script is:inline src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script is:inline src="/assets/vendor/lenis.min.js" defer></script>
 <script is:inline src={`/assets/js/site.js?v=${versions.js}`} defer></script>
+{TURNSTILE_SITEKEY && <script is:inline async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>}
 {UMAMI_WEBSITE_ID && <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={UMAMI_WEBSITE_ID} data-domains="www.agence-confluence.com"></script>}
 </body>
 </html>

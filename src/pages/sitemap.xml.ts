@@ -1,6 +1,6 @@
 /**
  * sitemap.xml généré automatiquement : une nouvelle réalisation y apparaît toute seule.
- * Pour ajouter une page fixe, l'ajouter à STATIC_PAGES.
+ * Pour ajouter une page fixe, l’ajouter à STATIC_PAGES.
  */
 import type { APIRoute } from "astro";
 import { SITE_URL } from "../config/site";

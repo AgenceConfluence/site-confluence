@@ -1,7 +1,7 @@
 ---
 /**
- * Page d'une réalisation, générée pour chaque fichier de src/content/realisations/.
- * Pour ajouter un client : copier une fiche JSON, l'adapter, ajouter ses visuels. Rien à coder.
+ * Page d’une réalisation, générée pour chaque fichier de src/content/realisations/.
+ * Pour ajouter un client : copier une fiche JSON, l’adapter, ajouter ses visuels. Rien à coder.
  */
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
@@ -12,7 +12,7 @@ import Arrow from "../../components/icons/Arrow.astro";
 import { ORGANIZATION, SITE_URL, breadcrumbLd } from "../../config/site";
 import { getRealisations, caseUrl, caseTitle, caseDescription, clientLogo, media, type Realisation } from "../../lib/realisations";
 
-/** Tant que c'est vrai, les cases de galerie sans visuel affichent une note « à fournir ». */
+/** Tant que c’est vrai, les cases de galerie sans visuel affichent une note « à fournir ». */
 const DRAFT = true;
 const GALLERY_LABELS: Record<string, string> = { reel: "Réel", post: "Post", print: "Catalogue", ad: "Publicité", report: "Reporting", mail: "Email", postcard: "Carte postale", story: "Story", page: "Page du site", mobile: "Version mobile" };
 

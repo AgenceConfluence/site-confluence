@@ -1,6 +1,6 @@
 ---
 /**
- * Bandeau de haut de page : fil d'Ariane, titre H1 (une ligne par entrée),
+ * Bandeau de haut de page : fil d’Ariane, titre H1 (une ligne par entrée),
  * accroche, puces et visuel optionnel (passé dans le slot « visual »).
  * Les lignes du titre peuvent contenir du HTML, ex. '<span class="accent">mot</span>'.
  */
@@ -20,7 +20,7 @@ const hasVisual = Astro.slots.has("visual");
 <section class:list={["page-hero", { alt, "has-vis": hasVisual }]} aria-labelledby="h1">
   <span class="s-blue" aria-hidden="true"></span><span class="s-red" aria-hidden="true"></span>
   <div class="wrap">
-    <nav aria-label="Fil d'Ariane"><ol class="crumbs">{crumbs.map((c) => <li>{c.href ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}</ol></nav>
+    <nav aria-label="Fil d’Ariane"><ol class="crumbs">{crumbs.map((c) => <li>{c.href ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}</ol></nav>
     <h1 id="h1" data-split>{lines.map((line) => <span class="ln"><span set:html={line} /></span>)}</h1>
     {lead && <p class="lead">{lead}</p>}
     {chips.length > 0 && <ul class="chips" aria-label="En bref">{chips.map((c) => <li>{c}</li>)}</ul>}

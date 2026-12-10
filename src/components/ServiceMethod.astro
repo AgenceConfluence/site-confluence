@@ -1,5 +1,5 @@
 ---
-/** Méthode d'un service : étapes en cartes courtes + liste « inclus » optionnelle. */
+/** Méthode d’un service : étapes en cartes courtes + liste « inclus » optionnelle. */
 interface Props { id: string; title: string; steps: { title: string; text: string }[]; included?: string[]; includedTitle?: string }
 const { id, title, steps, included = [], includedTitle = "Toujours inclus" } = Astro.props;
 ---

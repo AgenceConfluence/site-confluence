@@ -2,7 +2,7 @@
 /**
  * Gabarit commun à toutes les pages : <head> (SEO, polices, CSS, JSON-LD),
  * en-tête, bloc contact, pied de page et scripts.
- * Une page n'a qu'à fournir ses métadonnées et son <main>.
+ * Une page n’a qu’à fournir ses métadonnées et son <main>.
  */
 import SiteHeader, { type NavKey } from "../components/SiteHeader.astro";
 import ContactSection from "../components/ContactSection.astro";
@@ -56,7 +56,7 @@ const fontFaces = [
 <meta name="geo.placename" content="Pornic">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
-<!-- Évite le flash de l'intro / des transitions selon les préférences du visiteur -->
+<!-- Évite le flash de l’intro / des transitions selon les préférences du visiteur -->
 <script is:inline>(function(){var h=document.documentElement;try{if(sessionStorage.getItem("cfl-pt")==="1")h.classList.add("pt-in");if(sessionStorage.getItem("cfl-intro")==="1"||sessionStorage.getItem("cfl-pt")==="1"||(sessionStorage.getItem("cfl-anim-session")||localStorage.getItem("cfl-anim"))==="off"||(matchMedia("(prefers-reduced-motion: reduce)").matches&&localStorage.getItem("cfl-anim")!=="on")||matchMedia("(max-width: 899px)").matches)h.classList.add("no-intro");else{h.classList.add("intro-lock");setTimeout(function(){h.classList.remove("intro-lock")},4000)}}catch(e){}})();</script>
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>

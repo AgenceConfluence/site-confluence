@@ -1,20 +1,20 @@
 /**
- * Identité de l'agence : LE fichier à modifier pour changer un numéro, une adresse,
- * un lien de réseau social, la note Google ou les données structurées (JSON-LD) de l'agence.
+ * Identité de l’agence : LE fichier à modifier pour changer un numéro, une adresse,
+ * un lien de réseau social, la note Google ou les données structurées (JSON-LD) de l’agence.
  * Tout le site (en-tête, contact, pied de page, SEO, GEO) lit ces valeurs.
  */
 
 export const SITE_URL = "https://www.agence-confluence.com";
 
-/** Adresse e-mail affichée sur le site. Peut être surchargée par la variable d'environnement CFL_MAIL. */
+/** Adresse e-mail affichée sur le site. Peut être surchargée par la variable d’environnement CFL_MAIL. */
 export const MAIL: string = import.meta.env.CFL_MAIL || "confluence.agence@gmail.com";
 
-/** Numéros affichés ; le lien d'appel (tel:) est calculé par `telHref`. */
+/** Numéros affichés ; le lien d’appel (tel:) est calculé par `telHref`. */
 export const PHONES = ["06 44 89 71 76", "06 73 07 62 31"];
 export const telHref = (phone: string) => `tel:+33${phone.replace(/\s/g, "").slice(1)}`;
 
 /**
- * Localisation publique : la ville seulement. L'agence ne reçoit pas de public,
+ * Localisation publique : la ville seulement. L’agence ne reçoit pas de public,
  * aucune adresse de rue ne doit apparaître sur le site (hors siège social dans les pages légales).
  */
 export const OFFICE = { postalCode: "44210", city: "Pornic" };
@@ -26,7 +26,7 @@ export const LEGAL_SEAT = "32 bis route de l’Olivier, 44760 Les Moutiers-en-Re
 /** Horaires (fiche Google). */
 export const HOURS = { days: "Du lundi au vendredi", from: "08:30", to: "18:00" };
 
-/** Fiche Google : la note s'affiche sur le site et dans les données structurées. À tenir à jour. */
+/** Fiche Google : la note s’affiche sur le site et dans les données structurées. À tenir à jour. */
 export const GOOGLE_REVIEWS = {
   rating: 5,
   count: 7,
@@ -39,7 +39,7 @@ export const SOCIALS = {
   facebook: "https://www.facebook.com/profile.php?id=61579031783549",
 };
 
-/** Mesure d'audience Umami (sans cookie). Laisser vide pour la désactiver. */
+/** Mesure d’audience Umami (sans cookie). Laisser vide pour la désactiver. */
 export const UMAMI_WEBSITE_ID: string = import.meta.env.PUBLIC_UMAMI_ID || "";
 /** Clé publique Cloudflare Turnstile (anti-robot invisible du formulaire). Vide = désactivé. */
 export const TURNSTILE_SITEKEY: string = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || "";
@@ -126,7 +126,7 @@ export const PERSONS = [
   }
 ];
 
-/** Fil d'Ariane au format schema.org. */
+/** Fil d’Ariane au format schema.org. */
 export function breadcrumbLd(items: [name: string, path: string][]) {
   return {
     "@type": "BreadcrumbList",

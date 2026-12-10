@@ -18,7 +18,7 @@ const jsonLd = [
 ---
 <BaseLayout
   title={"Politique de confidentialité | Agence Confluence"}
-  description={"Données personnelles, cookies et droits RGPD : comment l'Agence Confluence traite les informations transmises via son site et son formulaire de contact."}
+  description={"Données personnelles, cookies et droits RGPD : comment l’Agence Confluence traite les informations transmises via son site et son formulaire de contact."}
   path="/politique-de-confidentialite/"
   jsonLd={jsonLd}
   nav="none"
@@ -28,9 +28,9 @@ const jsonLd = [
   <section class="page-hero" aria-labelledby="h1">
     <span class="s-blue" aria-hidden="true"></span><span class="s-red" aria-hidden="true"></span>
     <div class="wrap">
-      <nav aria-label="Fil d'Ariane"><ol class="crumbs"><li><a href="/">Accueil</a></li><li><span aria-current="page">Politique de confidentialité</span></li></ol></nav>
+      <nav aria-label="Fil d’Ariane"><ol class="crumbs"><li><a href="/">Accueil</a></li><li><span aria-current="page">Politique de confidentialité</span></li></ol></nav>
       <h1 id="h1" data-split><span class="ln"><span>Politique de</span></span><span class="ln"><span><span class="accent">confidentialité</span></span></span></h1>
-      <p class="lead">En vigueur au 9 décembre 2026. Comment l’Agence Confluence traite vos données personnelles, conformément au Règlement (UE) 2016/679 (RGPD) et à la loi Informatique et Libertés.</p>
+      <p class="lead">En vigueur au 10 décembre 2026. Comment l’Agence Confluence traite vos données personnelles, conformément au Règlement (UE) 2016/679 (RGPD) et à la loi Informatique et Libertés.</p>
       
       
     </div>
@@ -54,7 +54,7 @@ const jsonLd = [
       <h2>3. Destinataires</h2>
       <p>Vos données sont accessibles uniquement aux deux associés de l’agence, Emilie Dabireau et Simon Mazaud. Elles ne sont jamais vendues, louées ni cédées. Elles peuvent être techniquement traitées par nos prestataires, qui agissent sur nos instructions en tant que sous-traitants :</p>
       <ul>
-        <li><strong>Cloudflare, Inc.</strong> (États-Unis) : hébergement du site et réception des messages du formulaire ;</li>
+        <li><strong>Cloudflare, Inc.</strong> (États-Unis) : hébergement du site, réception des messages du formulaire et vérification anti-robot (Turnstile) ;</li>
         <li><strong>Resend</strong> (Plus Five Five, Inc., États-Unis) : acheminement par e-mail des messages du formulaire vers l’agence, sans conservation au-delà de l’envoi ;</li>
         <li><strong>Umami</strong> (Umami Software, Inc., États-Unis) : mesure d’audience anonyme (voir la section 5) ;</li>
         <li><strong>Google</strong> (service Gmail) : messagerie électronique de l’agence.</li>
@@ -65,7 +65,7 @@ const jsonLd = [
       <p>Ce site <strong>ne dépose aucun cookie</strong> et n’utilise aucun outil de publicité ni de réseau social intégré. C’est pourquoi aucun bandeau de consentement ne s’affiche.</p>
       <p>La fréquentation est mesurée avec <strong>Umami</strong>, configuré sans cookie et sans identifiant : il ne permet pas de vous suivre d’un site à l’autre ni de vous reconnaître d’une visite à l’autre. Cette mesure est dispensée de consentement.</p>
       <p>Pour son fonctionnement, le site enregistre uniquement dans votre navigateur (stockage local) votre préférence d’affichage des animations et l’état de la navigation entre les pages. Ces informations restent sur votre appareil, ne sont transmises à personne et sont strictement nécessaires au service que vous demandez ; elles sont dispensées de consentement (article 82 de la loi Informatique et Libertés). Vous pouvez les effacer à tout moment depuis les réglages de votre navigateur.</p>
-      <p>Les polices, images et vidéos sont hébergées sur le site lui-même : votre navigation ne déclenche aucun appel vers des serveurs tiers, à l’exception du script de mesure d’audience Umami. Les icônes Instagram et LinkedIn sont de simples liens : ces plateformes n’ont connaissance de votre visite que si vous cliquez dessus.</p>
+      <p>Les polices, images et vidéos sont hébergées sur le site lui-même : votre navigation ne déclenche aucun appel vers des serveurs tiers, à l’exception du script de mesure d’audience Umami et de la vérification anti-robot du formulaire (Cloudflare Turnstile), qui contrôle que l’envoi provient bien d’une personne sans déposer de cookie publicitaire. Les icônes Instagram et LinkedIn sont de simples liens : ces plateformes n’ont connaissance de votre visite que si vous cliquez dessus.</p>
       <h2>6. Vos droits</h2>
       <p>Vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité de vos données, ainsi que du droit de définir des directives relatives à leur sort après votre décès. Pour les exercer, écrivez-nous à <a href={`mailto:${MAIL}`}>{MAIL}</a> ou par courrier à notre siège. Nous répondons dans un délai d’un mois ; une pièce d’identité pourra vous être demandée en cas de doute raisonnable sur votre identité.</p>
       <p>Si vous estimez, après nous avoir contactés, que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">cnil.fr/fr/plaintes</a>).</p>

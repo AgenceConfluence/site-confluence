@@ -1,5 +1,5 @@
 ---
-/** Téléphone avec le profil Instagram de l'agence (fil + reel). Données : src/data/social-showcase.ts. */
+/** Téléphone avec le profil Instagram de l’agence (fil + reel). Données : src/data/social-showcase.ts. */
 import Monogram from "./icons/Monogram.astro";
 import { FEED } from "../data/social-showcase";
 ---
@@ -8,6 +8,6 @@ import { FEED } from "../data/social-showcase";
       <div class="ig-head">agence.confluence</div>
       <div class="ig-prof"><span class="ig-av"><Monogram /></span><div class="ig-bio"><b>Agence Confluence</b>Agence de communication digitale<br>Réseaux sociaux &amp; sites web<br>Pornic · Côte de Jade</div></div>
       <div class="ig-btns"><span class="fol">Suivre</span><span>Message</span><span>Contacter</span><span class="sq"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 11.5a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6zM3 20.5c.6-3.6 3.2-5.6 6.5-5.6s5.9 2 6.5 5.6M19 8v6M16 11h6"/></svg></span></div>
-      <div class="ig-hl"><span><i></i>L'agence</span><span><i></i>Réseaux</span><span><i></i>Web</span><span><i></i>Process</span><span><i></i>Clients</span></div>
+      <div class="ig-hl"><span><i></i>L’agence</span><span><i></i>Réseaux</span><span><i></i>Web</span><span><i></i>Process</span><span><i></i>Clients</span></div>
       <div class="ig-grid">{FEED.map((f) => "monogram" in f ? <span class="t"><Monogram /></span> : <img src={`/assets/img/feed/${f.img}.webp`} alt="" loading="lazy">)}</div></div>
       <div class="ig-nav"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.2 12 3.5l8.5 6.7V20.5h-5.6v-5.8H9.1v5.8H3.5z"/></svg><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 17.7a7.1 7.1 0 1 1 0-14.2 7.1 7.1 0 0 1 0 14.2zM15.8 15.8l4.7 4.7"/></svg><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10A3.5 3.5 0 0 1 20.5 7v10a3.5 3.5 0 0 1-3.5 3.5H7A3.5 3.5 0 0 1 3.5 17V7A3.5 3.5 0 0 1 7 3.5zM12 8v8M8 12h8"/></svg><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10A3.5 3.5 0 0 1 20.5 7v10a3.5 3.5 0 0 1-3.5 3.5H7A3.5 3.5 0 0 1 3.5 17V7A3.5 3.5 0 0 1 7 3.5zM3.5 8.5h17M8.5 3.5l3 5M14 3.5l3 5M10.3 11.6v5l4.3-2.5z"/></svg><span class="me"><Monogram /></span></div></div><video class="ig-reel" poster="/assets/media/reel-poster.jpg" muted loop playsinline preload="none"><source src="/assets/media/reel.mp4" type="video/mp4"><source src="/assets/media/reel.webm" type="video/webm"></video></div></div></div>

@@ -1,5 +1,5 @@
 /**
- * llms.txt : résumé de l'agence destiné aux assistants IA (ChatGPT, Claude, Perplexity, Gemini).
+ * llms.txt : résumé de l’agence destiné aux assistants IA (ChatGPT, Claude, Perplexity, Gemini).
  * Généré à partir de src/config/site.ts et des contenus : rien à mettre à jour à la main.
  */
 import type { APIRoute } from "astro";

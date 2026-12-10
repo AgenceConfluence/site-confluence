@@ -1600,3 +1600,8 @@ html.svc-film .svc-item:last-child{border:0}
   html.svc-film .svc-item p.body{margin-top:10px;font-size:.93rem;line-height:1.5}
   .sea-hud{left:12px;right:12px;top:12px}.sea-hud .sh-t{display:none}
 }
+@media (max-width:420px){
+  .sc-rs .pcard-ig,.hero-vis .pcard-ig{width:min(118px,30%)}
+  .sc-rs .f4,.hero-vis .f4{width:min(98px,25%)}
+  .sc-rs .stage,.hero-vis .stage{padding-inline:6px}
+}
